@@ -1,0 +1,339 @@
+<!doctype html>
+<html lang="fr"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>NEXUS</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at top,#193451,#080c19 70%);color:#e8f4ff;font:18px system-ui,sans-serif;text-align:center}
+main{min-height:100dvh;display:grid;place-content:center;gap:12px;padding:12px}
+h1,p{margin:0}h1{font-size:clamp(30px,11vh,65px);letter-spacing:.24em;color:#a9f5ef}
+time{font:bold clamp(36px,17vh,86px) monospace}nav,footer{display:flex;flex-wrap:wrap;justify-content:center;gap:10px}
+button,input{font:inherit;border:1px solid #527686;border-radius:8px;padding:9px;color:inherit;background:#122737;min-height:44px}
+button:active{background:#305769}small{opacity:.8}dialog{color:inherit;background:#101d2e;border:1px solid #527686;border-radius:14px;max-width:94vw;padding:16px}
+dialog::backdrop{background:#000a}form{display:grid;gap:10px}input{width:136px}output{display:block;max-width:360px;white-space:pre-line}nav{flex-wrap:wrap}details{max-width:460px}#machineControls{display:flex;flex-wrap:wrap;gap:6px;justify-content:center}#machineControls select{font:inherit;min-height:44px;color:inherit;background:#122737}dialog{max-height:90dvh;overflow:auto}[hidden]{display:none!important}
+body{background:#080c19 url("nexus-home.jpg") center center/cover no-repeat fixed}
+body.mission{background-image:linear-gradient(#06132322,#06132355),url("nexus-mission.jpg")}
+body:not(.mission) main{justify-content:start;padding-inline:clamp(20px,9vw,140px)}
+main{text-shadow:0 2px 8px #000}
+#soundToggle{position:fixed;top:8px;right:8px;z-index:1;font-size:13px;padding-inline:10px}
+@media (prefers-reduced-motion:no-preference){
+  dialog[open]{animation:panel-in 220ms ease-out}
+  body.mission time{animation:console-glow 3s ease-in-out infinite alternate}
+}
+@keyframes panel-in{from{opacity:0;transform:translateY(7px)}to{opacity:1;transform:translateY(0)}}
+@keyframes console-glow{from{text-shadow:0 0 5px #5ad5ef55}to{text-shadow:0 0 20px #5ad5efaa}}
+#machinePanel{--machine-accent:#69e7ff;max-width:640px;margin:auto}
+#machinePanel[data-machine="16"]{--machine-accent:#f5bb66}
+#machinePanel[data-machine="19"]{--machine-accent:#93f3ba}
+#machinePanel[data-machine="26"]{--machine-accent:#c6a2ff}
+#machinePanel[data-machine="28"]{--machine-accent:#ffd288}
+#machinePanel[data-machine="38"]{--machine-accent:#8eb3ff}
+.machine-console{margin-top:9px;padding:12px;border:1px solid var(--machine-accent);border-radius:9px;background:repeating-linear-gradient(0deg,#ffffff04 0 1px,transparent 1px 6px),linear-gradient(145deg,#0c2538,#060f1b);box-shadow:inset 0 0 22px #030a12}
+.machine-console h2{margin:0 0 9px;font-size:18px;color:var(--machine-accent)}
+#machineControls .machine-cell{display:grid;min-width:80px;flex:1;gap:4px;padding:5px;border-radius:5px;border:1px solid #39596b;background:#091725;color:var(--machine-accent);font-size:12px}
+#machineControls .machine-cell select,#machineControls .machine-cell input{width:100%;min-width:0;border:1px solid #41677a;border-radius:4px;padding:5px;background:#102535;color:#eef7ff;font-size:15px}
+#machinePanel[data-machine="38"] .machine-cell{min-width:102px}
+.machine-meter{height:7px;width:100%;accent-color:var(--machine-accent)}
+.machine-crystal{width:15px;height:24px;margin:0 auto 2px;background:linear-gradient(145deg,#eee0ff,#7753ff 60%,#301a88);clip-path:polygon(50% 0,100% 30%,88% 70%,50% 100%,16% 75%,0 33%);transition:transform .2s ease}
+.machine-crystal[data-tilt="right"]{transform:rotate(32deg)}
+.machine-crystal[data-tilt="left"]{transform:rotate(-32deg)}
+#machinePanel[data-machine="26"] .machine-console{background:radial-gradient(ellipse at 50% 0,#2b2150,#0a1022 72%);padding:clamp(6px,2vh,14px)}
+#machineControls.astralite-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(4px,1vw,10px)}
+.astralite-socket{display:grid;justify-items:center;align-content:center;gap:5px;min-width:0;padding:5px;background:linear-gradient(#191a32,#0a1324);border-color:#675683}
+.astralite-socket[data-position="0"],.astralite-socket[data-position="1"]{border-color:#af94f4}
+.astralite-socket .machine-crystal{width:clamp(22px,7vw,44px);height:clamp(28px,15vh,72px);margin:6px 0;clip-path:none;background:none;position:relative}
+.astralite-socket .machine-crystal::before{content:'';position:absolute;inset:0;clip-path:polygon(53% 0,94% 24%,100% 68%,58% 100%,9% 77%,0 30%);background:conic-gradient(from 40deg at 53% 52%,#bca5ff,#5939a1,#e0d2ff,#7358ea,#dffbff,#bca5ff)}
+.astralite-socket .machine-crystal[data-tilt="right"],.astralite-socket .machine-crystal[data-tilt="left"]{filter:drop-shadow(0 0 9px #ae76ff)}
+.astralite-status{font-size:13px;color:#ebdcff}
+.astralite-instruction{font-size:13px;margin:0 0 8px;color:#d6c8ea}
+@media(prefers-reduced-motion:reduce){.machine-crystal{transition:none}}
+#machinePanel:not([data-machine="26"]) .machine-console{
+ background:radial-gradient(ellipse at top,color-mix(in srgb,var(--machine-accent) 19%,#0b1529),#07101c 72%);
+}
+.console-display{display:flex;align-items:center;justify-content:center;gap:8px;margin:0 0 10px;padding:7px;color:var(--machine-accent);border-bottom:1px solid #486076;font:600 15px monospace}
+.console-lamp{width:8px;height:8px;border-radius:50%;background:currentColor;box-shadow:0 0 11px currentColor}
+.console-choice{width:100%;min-height:44px;padding:4px;border-color:#507389;color:#eef7ff;font-size:14px;overflow-wrap:anywhere}
+.console-choice[data-selected="true"]{border-color:var(--machine-accent);color:var(--machine-accent);background:#183044}
+#machineControls.console-grid{display:grid;width:min(620px,78vw);grid-template-columns:repeat(4,minmax(0,1fr))}
+#machineControls.console-grid .machine-cell{min-width:0}
+#machinePanel[data-machine="19"] #machineControls,#machinePanel[data-machine="38"] #machineControls{grid-template-columns:repeat(3,minmax(0,1fr))}
+#machinePanel[data-machine="28"] #machineControls{grid-template-columns:repeat(2,minmax(0,1fr))}
+#machineControls .console-slider{padding:0;border:0;min-height:32px;accent-color:var(--machine-accent)}
+.nexus-orbit{display:inline-grid;place-items:center;width:32px;height:26px;border:1px solid currentColor;border-radius:50%;transition:transform .25s ease}
+@media(prefers-reduced-motion:reduce){.nexus-orbit{transition:none}}
+@media(max-width:440px){#machineControls.console-grid{width:76vw;gap:4px}.console-choice{font-size:12px}}
+.machine-scene{
+ position:relative;display:flex;align-items:flex-end;min-height:clamp(72px,24vh,180px);
+ margin:-3px -3px 8px;padding:10px 12px;border-radius:8px;
+ border:1px solid #7585a466;background-image:linear-gradient(0deg,#060b18 0%,#060b1800 72%),var(--scene);
+ background-size:cover;background-position:center 47%;overflow:hidden;
+}
+.machine-scene h2{position:relative;margin:0;text-align:left;text-shadow:0 2px 6px #000;color:#f4f8ff;font-size:clamp(16px,4.8vh,25px)}
+#machinePanel[data-machine="07"]{--scene:url("machine-07.jpg")}
+#machinePanel[data-machine="16"]{--scene:url("machine-16.jpg")}
+#machinePanel[data-machine="19"]{--scene:url("machine-19.jpg")}
+#machinePanel[data-machine="26"]{--scene:url("machine-26.jpg")}
+#machinePanel[data-machine="28"]{--scene:url("machine-28.jpg")}
+#machinePanel[data-machine="38"]{--scene:url("machine-38.jpg")}
+@media(max-height:420px){
+ dialog:has(.machine-scene h2:not(:empty)){padding:10px}
+ .machine-scene{min-height:clamp(64px,20vh,84px);padding:6px 9px}
+ .console-display{margin-bottom:5px;padding:4px}
+}
+#machinePanel[data-machine="07"] .console-choice{
+ font-size:clamp(32px,8vmin,54px);
+ line-height:1;
+ min-height:clamp(50px,12vmin,76px);
+ color:#d9faff;
+ font-family:system-ui,sans-serif;
+}
+#machinePanel[data-machine="07"] .console-choice[data-selected="true"]{
+ color:#9df5ff;text-shadow:0 0 8px #53b5dd77;
+}
+@media(max-height:420px){
+ #machinePanel[data-machine="07"] .machine-scene{min-height:56px}
+ #machinePanel[data-machine="07"] .machine-cell{gap:2px;padding:3px}
+}
+#machinePanel[data-machine="28"] .console-display{
+ display:grid;grid-template-columns:58px minmax(0,1fr);text-align:left;
+ background:#081423;border:1px solid #71664a;border-radius:8px;padding:7px 10px;
+}
+#machinePanel[data-machine="28"] .console-display .console-lamp{display:none}
+#machinePanel[data-machine="28"] .nexus-orbit{
+ grid-row:1;grid-column:1;width:50px;height:50px;
+ border:1px solid #ffd288;background:#142738;color:#fff0c7;
+ perspective:130px;
+}
+.nexus-core-face{
+ display:grid;place-items:center;width:34px;height:34px;border:2px solid #ffdc93;
+ border-radius:6px;background:linear-gradient(145deg,#87673e,#202c3c 70%);
+ color:white;font-size:21px;transition:transform .25s ease;
+}
+#machinePanel[data-machine="28"] .console-choice{font-size:clamp(17px,4.5vmin,23px)}
+.nexus-orientation{font:700 clamp(16px,4.5vmin,23px) system-ui,sans-serif;color:#fff1cb}
+@media(max-height:420px){#machinePanel[data-machine="28"] .machine-scene{min-height:56px}}
+@media(prefers-reduced-motion:reduce){.nexus-core-face{transition:none}}
+#machinePanel[data-machine="28"] .console-display{
+ grid-template-columns:auto minmax(0,1fr);
+}
+#machinePanel[data-machine="28"] .nexus-orbit{
+ --core-size:clamp(38px,12vmin,72px);
+ width:calc(var(--core-size) * 1.65);
+ height:calc(var(--core-size) * 1.65);
+ perspective:calc(var(--core-size) * 5);
+}
+.nexus-core{
+ display:block;position:relative;width:var(--core-size);height:var(--core-size);
+ transform-style:preserve-3d;transform:rotateX(-20deg) rotateY(-27deg);
+ transition:transform .45s ease;
+}
+.nexus-core .nexus-core-face{
+ position:absolute;inset:0;width:100%;height:100%;border-radius:2px;
+ background:linear-gradient(150deg,var(--face-color),#101527);
+ border:2px solid #ffe5ab;
+ backface-visibility:hidden;
+ font-size:clamp(16px,5vmin,30px);
+ transform:rotateX(var(--face-x,0deg)) rotateY(var(--face-y,0deg)) translateZ(calc(var(--core-size) / 2));
+}
+.nexus-core-face:nth-child(1){--face-color:#89642e}
+.nexus-core-face:nth-child(2){--face-y:90deg;--face-color:#216a7a}
+.nexus-core-face:nth-child(3){--face-y:180deg;--face-color:#784794}
+.nexus-core-face:nth-child(4){--face-y:-90deg;--face-color:#8c4031}
+.nexus-core-face:nth-child(5){--face-x:90deg;--face-color:#467859}
+.nexus-core-face:nth-child(6){--face-x:-90deg;--face-color:#4b64a2}
+@media(prefers-reduced-motion:reduce){.nexus-core{transition:none}}
+@media(orientation:portrait){
+ body:not(.mission) main{justify-content:center;padding-inline:14px}
+ main{grid-template-columns:minmax(0,1fr);justify-items:center;padding-top:60px;text-align:center}
+ main h1{font-size:clamp(38px,13vw,68px)}
+ main time{font-size:clamp(36px,13vw,78px)}
+ #actions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));width:min(100%,380px)}
+ dialog{width:min(94vw,480px);padding:10px;max-height:min(90vh,90dvh)}
+ #fields{display:flex;justify-content:center;gap:6px}
+ #fields input{min-width:0;width:min(136px,44%)}
+ #machineControls.console-grid{width:100%}
+ #machinePanel[data-machine="38"] #machineControls{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .machine-scene{min-height:clamp(64px,14vh,130px)}
+ .machine-console{padding:8px}
+ #machineControls .machine-cell{padding:3px;font-size:11px}
+ #machineControls .machine-cell select{font-size:13px}
+}
+#dialog{
+ --dialog-padding:10px;
+ position:fixed;inset:0;margin:auto;padding:var(--dialog-padding);
+ max-height:calc(100vh - 16px);max-height:calc(100dvh - 16px);
+ overflow:hidden;
+}
+#entry{
+ display:flex;flex-direction:column;gap:6px;
+ max-height:calc(100vh - 38px);max-height:calc(100dvh - 38px);
+}
+#entry > #title,#entry > footer{flex:none}
+#dialogBody{min-height:0;overflow:auto;overscroll-behavior:contain}
+#entry > #result{
+ flex:none;margin:0 auto;max-width:100%;max-height:24vh;
+ overflow:auto;font-size:clamp(14px,3.8vmin,18px);
+}
+#entry > #result:empty{display:none}
+#entry > footer{display:flex;flex-wrap:nowrap;gap:6px;padding-top:4px;border-top:1px solid #476174}
+#entry > footer button{min-width:0;font-size:clamp(12px,3.8vmin,16px);padding:5px 8px}
+@media(orientation:landscape) and (max-height:600px){
+ #machinePanel[data-machine="07"] .machine-scene{min-height:clamp(48px,13vh,76px);margin-bottom:4px}
+ #machinePanel[data-machine="07"] .machine-console{padding:6px}
+ #machinePanel[data-machine="07"] .console-display{margin-bottom:4px;padding:3px}
+ #machinePanel[data-machine="07"] .machine-cell{gap:2px;padding:3px}
+}
+#codeKeypad{
+ display:grid;grid-template-columns:repeat(3,minmax(0,1fr));
+ gap:5px;width:min(100%,240px);margin:8px auto 2px;
+}
+#codeKeypad button{font-size:19px;padding:4px;min-height:44px}
+#codeKeypad [data-key="clear"]{font-size:13px}
+#fields input{cursor:pointer;text-align:center}
+#fields input.code-active{border-color:#91ecff;box-shadow:inset 0 0 0 1px #91ecff}
+@media(orientation:landscape) and (max-height:460px){
+ #codeKeypad{grid-template-columns:repeat(6,minmax(0,1fr));width:min(100%,360px)}
+}
+:root{--ice:#8cf5ff;--edge:#36586b;--amber:#ffd290}
+body{background-image:linear-gradient(90deg,#030a15e8,#030a1566 50%,#030a1510),url("nexus-home.jpg")}
+body.mission{background-image:radial-gradient(ellipse at center,#030c17b8,#030a1538),url("nexus-mission.jpg")}
+main h1{
+ letter-spacing:.16em;font-weight:850;line-height:1.02;color:#eefcff;
+ text-shadow:0 0 28px #39d9f478,0 3px 10px #010711;
+}
+body:not(.mission) main h1{font-size:clamp(46px,15vmin,108px)}
+#subtitle{color:#c8e2f1;font-weight:650;letter-spacing:.07em}
+#brief{font-size:14px;color:#b7d1df}
+#version{position:fixed;bottom:8px;right:12px;font:12px monospace;color:#c3d9e8}
+#start,#validate{
+ background:linear-gradient(110deg,#a7f8ff,#5bc8df);border-color:#c2fbff;
+ color:#092231;font-weight:750;text-shadow:none;box-shadow:0 0 22px #65d9ef30;
+}
+#start{padding-inline:22px}
+#clock{
+ font-variant-numeric:tabular-nums;letter-spacing:.035em;line-height:1.08;
+ color:#f0fdff;padding:4px 16px;border-block:1px solid #6bd2e889;
+ background:linear-gradient(90deg,transparent,#041727b8 16%,#041727b8 84%,transparent);
+ box-shadow:0 14px 35px -20px #44c3e1;
+}
+#actions{gap:7px}
+#actions button,#soundToggle,#close,#nextHint{
+ background:linear-gradient(145deg,#152f43,#081827);border-color:var(--edge);color:#effaff;
+ font-weight:650;
+}
+#actions button{min-width:104px;border-bottom:2px solid #6bdeee99}
+#actions button:active,#codeKeypad button:active{background:#23546a}
+#abandon{font-size:13px;color:var(--amber);border-color:#9f724f;background:#171822d9}
+#dialog{
+ background:linear-gradient(155deg,#152e43,#0b1424 65%);
+ border-color:#6bd2e8a8;box-shadow:0 16px 56px #000b,0 0 18px #4eccf027;
+}
+#entry > #title{color:var(--ice);font-size:16px;letter-spacing:.055em}
+#fields input{
+ background:#061925;color:#e3fbff;letter-spacing:.12em;font-family:monospace;
+}
+#fields input::placeholder{letter-spacing:normal;color:#afc4d4;font-family:system-ui,sans-serif;font-size:13px}
+#codeKeypad button{
+ background:linear-gradient(#19374b,#0b1c2c);border-color:#40697c;color:#e0fbff;
+ font-family:monospace;font-weight:700;box-shadow:inset 0 1px #a0dff02c;
+}
+#codeKeypad [data-key="back"],#codeKeypad [data-key="clear"]{color:var(--amber)}
+#entry > #result{color:#e8f7ff}
+#finish{color:#d9fbff;margin-bottom:5px}
+@media(orientation:portrait){
+ body{background-image:linear-gradient(180deg,#030a1540,#030a15d9 55%,#030a1580),url("nexus-home.jpg")}
+ body.mission{background-image:radial-gradient(ellipse at center,#030c17bd,#030a1550),url("nexus-mission.jpg")}
+ #actions button{min-width:0}
+}
+@media(orientation:landscape) and (max-height:400px){
+ main{gap:7px}
+ body.mission main h1{font-size:clamp(25px,8vh,32px)}
+ #clock{font-size:clamp(38px,15vh,60px)}
+ #actions button{min-width:min(100px,20vw);padding:6px}
+}
+#brief{
+ width:min(100%,380px);padding:clamp(8px,2.6vmin,14px);
+ border:1px solid #4b8795;border-inline-start:3px solid #83eeff;border-radius:8px;
+ background:linear-gradient(135deg,#112c40f5,#071423f5);
+ text-align:left;text-shadow:none;color:#edf8ff;
+ font-size:clamp(13px,3.6vmin,16px);line-height:1.4;
+}
+#brief h2{font-size:1.12em;margin:0 0 4px;color:#96f2ff}
+#brief .brief-start{margin-top:5px;color:#ffd290;font-weight:650}
+@media(orientation:landscape) and (max-height:330px){
+ body:not(.mission) main h1{font-size:clamp(34px,12vh,44px)}
+}
+button{
+ --button-light:#74dbe5;
+ border-radius:7px;
+ cursor:pointer;
+ touch-action:manipulation;
+ text-shadow:none;
+}
+button:focus-visible{outline:2px solid #ebfcff;outline-offset:2px}
+#actions button,#soundToggle,#close,#nextHint,#codeKeypad button,
+#machineControls .console-choice,#machineControls .astralite-socket{
+ border:1px solid #476c83;border-bottom:2px solid var(--button-light);
+ background:linear-gradient(180deg,#203c52 0%,#142b3d 46%,#0a1a2a 47%,#102538 100%);
+ box-shadow:inset 0 1px #aedceb24,0 3px 5px #0007;
+}
+#machineControls .console-choice,#machineControls .astralite-socket{--button-light:var(--machine-accent)}
+#machineControls .console-choice[data-selected="true"],
+#machineControls .astralite-socket[data-position]{
+ border-color:var(--button-light);
+ background:linear-gradient(165deg,#27445b,#102738);
+}
+#actions button,#start{
+ display:inline-flex;align-items:center;justify-content:center;gap:clamp(4px,1vw,8px);
+}
+.control-icon{
+ display:inline-grid;place-items:center;flex:none;width:19px;height:19px;
+ border:1px solid currentColor;border-radius:4px;
+ font:700 13px/1 system-ui,sans-serif;color:var(--button-light);
+}
+#actions button[data-mode="Combiner"]{--button-light:#b5a5ff}
+#actions button[data-mode="Accès machine"]{--button-light:#9aebc6}
+#actions button[data-mode="Indices"]{--button-light:#ffd28e}
+#start,#validate{
+ background:linear-gradient(180deg,#c3fbff,#80e6f1 48%,#59c3dc 49%,#82e2ef);
+ border:1px solid #b7f7ff;border-bottom:2px solid #348fa7;
+ box-shadow:inset 0 1px #efffff,0 3px 8px #091e33;
+ color:#09202e;
+}
+#start .control-icon{color:#164b5d}
+#codeKeypad [data-key="back"],#codeKeypad [data-key="clear"]{--button-light:#ffd28e}
+#abandon{border:1px solid #966c47;border-bottom:2px solid #e8a969;background:linear-gradient(#352b2b,#1c1823)}
+#actions button:active,#soundToggle:active,#close:active,#nextHint:active,
+#codeKeypad button:active,#machineControls button:active,#abandon:active{
+ background:#2a5068;box-shadow:inset 0 2px 5px #00101b;
+}
+#start:active,#validate:active{background:#70c4d7;box-shadow:inset 0 2px 5px #20657b}
+@media(max-width:400px){#actions button{font-size:14px;padding-inline:5px}}
+
+#returnEnigm{justify-self:center;max-width:100%;font-size:clamp(12px,3vmin,16px);min-height:36px}
+</style>
+<link rel="stylesheet" href="nexus-webgl.css"><link rel="stylesheet" href="nexus-72.css"><link rel="stylesheet" href="nexus-74.css"><link rel="stylesheet" href="nexus-81.css"><link rel="stylesheet" href="nexus-82.css">
+<button id="soundToggle" type="button" aria-label="Son" aria-pressed="true"><img class="nx-button-icon" src="icons/sound-on.png" alt="" aria-hidden="true"></button><button id="optionsToggle" aria-label="Options" type="button"><img class="nx-button-icon" src="icons/settings.png" alt="" aria-hidden="true"></button><main><div id="nexusContent">
+<h1>NEXUS <span>— Mission K-47</span></h1>
+<p id="subtitle">Le Secret des Anciens</p>
+<div id="visual" aria-hidden="true"><div class="m7-projection"><img src="ui82/m7.png" alt=""><span>M-7</span></div><div id="orbitPanel"><canvas id="orbitGL"></canvas><svg id="orbitFallback" viewBox="0 0 400 240"><g fill="none" stroke="#5bdfff" stroke-width="2"><ellipse cx="200" cy="120" rx="164" ry="65"/><ellipse cx="200" cy="120" rx="132" ry="48"/><path d="M200 25V215M35 120H365M80 76L320 164M80 164L320 76"/><ellipse cx="200" cy="120" rx="30" ry="90"/></g></svg></div><div class="nx-mission-info"><div class="nx-kicker">MISSION K-47</div><h2>Le Secret des Anciens</h2><p>Infiltrez la station orbitale, récupérez le Nexus et échappez au Directoire.</p><div class="nx-status" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></div></div></div><section id="brief" aria-labelledby="brief-title">
+<h2 id="brief-title">Mission K‑47</h2>
+<p>En 3247, vous infiltrez la station orbitale K‑47. Votre mission est de récupérer le Nexus, un artefact des Anciens, avant l’arrivée du commandant suprême du Directoire.</p>
+<p class="brief-start">Commencez par la carte 01.</p>
+</section><button id="start"><img class="nx-button-icon" src="icons/play.png" alt="" aria-hidden="true">Nouvelle mission</button><button id="resumeMission" hidden><img class="nx-button-icon" src="icons/resume.png" alt="" aria-hidden="true">Reprendre</button>
+<p id="finish" hidden style="white-space:pre-line"></p>
+<div id="nxClockFrame"><canvas id="nxClockGL" aria-hidden="true"></canvas><time id="clock" hidden></time></div>
+<nav id="actions" hidden><button data-mode="Code"><img class="nx-button-icon" src="icons/keypad.png" alt="" aria-hidden="true">Code</button><button data-mode="Combiner"><img class="nx-button-icon" src="icons/lock.png" alt="" aria-hidden="true">Combiner</button><button data-mode="Accès machine"><img class="nx-button-icon" src="icons/settings.png" alt="" aria-hidden="true">Machines</button><button data-mode="Indices"><img class="nx-button-icon" src="icons/hint.png" alt="" aria-hidden="true">Indices</button></nav>
+<footer id="controls" hidden><button id="abandon">Abandonner</button></footer>
+</div><small id="version">V0.41</small><button type="button" id="returnEnigm" onclick="if(window.ENIGM)ENIGM.back();else location.href='../index.html'"><img class="nx-button-icon" src="icons/return.png" alt="" aria-hidden="true">Retour à ENIGM</button>
+</main>
+<dialog id="nexusOptions"><div><h2>Options</h2><button id="optionSound" type="button"><img class="nx-button-icon" src="icons/sound-on.png" alt="" aria-hidden="true">Musique et effets</button><button id="optionClose" type="button"><img class="nx-button-icon" src="icons/return.png" alt="" aria-hidden="true">Fermer</button></div></dialog><dialog id="dialog">
+<form id="entry">
+<strong id="title"></strong><div id="dialogBody">
+<div id="fields"><input id="first" readonly inputmode="none" autocomplete="off"><input id="second" readonly inputmode="none" autocomplete="off" aria-label="Deuxième carte" placeholder="Deuxième carte" maxlength="2"></div>
+<div id="codeKeypad" role="group" aria-label="Pavé numérique" hidden><button type="button" data-key="1">1</button><button type="button" data-key="2">2</button><button type="button" data-key="3">3</button><button type="button" data-key="4">4</button><button type="button" data-key="5">5</button><button type="button" data-key="6">6</button><button type="button" data-key="7">7</button><button type="button" data-key="8">8</button><button type="button" data-key="9">9</button><button type="button" data-key="back" aria-label="Effacer le dernier chiffre">⌫</button><button type="button" data-key="0">0</button><button type="submit" id="keyOk">OK</button></div>
+<section id="machinePanel" hidden><input type="hidden" id="machine"><div class="machine-console"><div class="machine-scene"><h2 id="machineTitle"></h2></div><div class="console-display" id="consoleDisplay" hidden></div><p class="astralite-instruction" id="astraliteInstruction" hidden>Orientez les quatre miroirs vers le récepteur central.</p><div id="machineControls"></div></div></section><section id="machineSuccess" hidden aria-live="polite" aria-label="Résultat de la machine"><div class="success-emblem" aria-hidden="true">✓</div><h2 id="successMachine"></h2><p id="successMessage"></p><div class="success-cards"><div><strong>Cartes à prendre</strong><span id="successTake"></span></div><div><strong>Cartes à défausser</strong><span id="successDiscard"></span></div></div></section></div><output id="result" aria-live="polite"></output>
+<footer><button type="button" id="close">Fermer</button><button type="button" id="nextHint" hidden></button><button id="validate">Valider</button></footer>
+</form>
+</dialog>
+<script src="scenario.js"></script>
+<script src="effects.js"></script><script src="mission.js"></script><script src="nexus-webgl.js"></script><script src="nexus-72.js"></script><script src="nexus-82.js"></script><script src="nexus-82-three.js"></script>
+</html>

@@ -1,0 +1,36 @@
+/* V0.33: actual controls, no baked labels or solution values. */
+#codeKeypad{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))!important;width:min(100%,240px)!important;gap:4px}#codeKeypad button{min-height:clamp(28px,6vh,42px);font-size:clamp(14px,3.8vmin,22px)}#keyOk{border-color:#65f4a1!important;color:#c7ffdb!important;background:linear-gradient(#1b6946,#092d25)!important}#dialog:has(#machinePanel:not([hidden])){width:min(96vw,1120px);max-width:96vw;border:2px solid #63dfff;border-radius:12px;background:linear-gradient(145deg,#293b49,#071521 18%,#091e2b 82%,#24394a);box-shadow:0 0 0 3px #142c38,0 0 22px #00bfff66,inset 0 0 18px #3bc7ed66}#machinePanel .machine-console{border:2px solid #429eb9;box-shadow:inset 0 0 15px #057da255;padding:6px;background:linear-gradient(150deg,#071926,#0a2737)}#machinePanel .machine-scene{height:clamp(85px,28vh,245px)!important;background-position:center!important;background-size:cover!important;isolation:isolate;border:1px solid #38dfff}#machinePanel .machine-scene:before{content:'';position:absolute;inset:0;background:linear-gradient(0deg,#020b15b0,transparent 55%);z-index:0}#machinePanel .machine-scene h2{max-width:100%;font-size:clamp(13px,3.6vmin,24px);text-transform:uppercase;letter-spacing:.035em}#machineGL{width:100%;height:100%;background:radial-gradient(ellipse,#061522c9 0%,#0615226b 50%,transparent 80%)}#machineControls .machine-cell,#machineControls .astralite-socket{background:linear-gradient(145deg,#203f50,#061623);border:1px solid #44cbe8;border-radius:6px;box-shadow:inset 0 0 8px #2ad9ff22}#machineControls .console-choice{border-radius:5px!important;background:linear-gradient(#315567,#0c2838 45%,#071622)!important;box-shadow:0 3px 0 #02070a,inset 0 1px 3px #c5f9ff88,0 0 8px #00d9ff44!important}#machinePanel[data-machine='28'] #machineControls,#machinePanel[data-machine='16'] #machineControls{grid-template-columns:repeat(2,minmax(0,1fr))}#dialog:has(#machinePanel:not([hidden])) #validate{background:linear-gradient(#2c8a47,#093e27)!important;border-color:#76ff96!important;color:#e5ffeb!important}#machineControls input[type=range]{accent-color:#54ef90}#machinePanel[data-machine='26'] .astralite-socket{min-height:70px}#machinePanel[data-machine='26'] .machine-crystal{height:clamp(26px,8vh,64px)}#machinePanel .console-display{border-color:#45c7ec;background:#061521;box-shadow:inset 0 0 8px #00d9ff33}#dialog:has(#machinePanel:not([hidden])) #title{font-size:12px;letter-spacing:.15em} @media(orientation:portrait){#machinePanel .machine-scene{height:clamp(95px,23vh,240px)!important}#machinePanel[data-machine='38'] #machineControls,#machinePanel[data-machine='19'] #machineControls{grid-template-columns:repeat(2,minmax(0,1fr))}#machineControls.astralite-grid{grid-template-columns:repeat(2,minmax(0,1fr))}#machinePanel[data-machine='07'] #machineControls{grid-template-columns:repeat(4,minmax(0,1fr))}} @media(orientation:landscape) and (max-height:430px){#machinePanel .machine-scene{height:clamp(60px,23vh,100px)!important}#machineControls .console-choice{min-height:29px}#codeKeypad button{min-height:28px}#machinePanel .machine-console{padding:3px}} 
+
+/* V0.34 — dedicated, compact success screen and independent non-WebGL fallback. */
+#dialog.machine-result{width:min(90vw,540px);max-width:90vw;border:2px solid #65e9af;background:linear-gradient(145deg,#142c38,#071521 55%,#0d2826);box-shadow:0 0 24px #35d4a64d,inset 0 0 20px #23be9833;overflow:hidden}
+#dialog.machine-result #title{text-align:center;color:#8fffc1;font-size:clamp(15px,4vmin,25px);letter-spacing:.06em}
+#dialog.machine-result #result:empty{display:none}
+#machineSuccess{display:grid;gap:clamp(4px,1.3vh,12px);text-align:center;min-width:0;padding:2px}
+#machineSuccess .success-emblem{display:grid;place-items:center;justify-self:center;width:clamp(28px,9vh,58px);height:clamp(28px,9vh,58px);font-size:clamp(20px,7vh,42px);border:2px solid #72efaa;border-radius:50%;color:#9fffc5;background:#0d322c;box-shadow:0 0 14px #4aff9f55}
+#machineSuccess h2{margin:0;font-size:clamp(13px,3.8vmin,22px);color:#aff4ff}
+#machineSuccess p{margin:0;font-size:clamp(12px,3vmin,17px);color:#ddf9ee;overflow-wrap:anywhere}
+.success-cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}
+.success-cards>div{display:grid;gap:4px;padding:clamp(5px,1.8vmin,13px);border:1px solid #418ba0;border-radius:8px;background:#0a2330;min-width:0}
+.success-cards>div+div{border-color:#b58d57;background:#292119;color:#ffe4b2}
+.success-cards strong{font-size:clamp(10px,2.7vmin,15px);line-height:1.2}.success-cards span{font-size:clamp(16px,5vmin,30px);font-weight:bold;overflow-wrap:anywhere}
+#dialog.machine-result footer{justify-content:center}#dialog.machine-result #close{width:min(100%,230px);background:linear-gradient(#2c8a47,#093e27)!important;border-color:#76ff96!important;color:#e5ffeb!important}
+.machine-unlocking .machine-scene{box-shadow:inset 0 0 30px #4dffa8,0 0 12px #4dffa8;animation:unlockPulse78 .8s ease-in-out infinite alternate}
+.machine-unlocking .machine-scene:after{content:'DÉVERROUILLAGE';position:absolute;inset:auto 7px 7px auto;color:#b9ffcf;background:#08251c;padding:3px 6px;font-size:clamp(10px,2.8vmin,14px);z-index:3;pointer-events:none}
+@keyframes unlockPulse78{from{filter:brightness(.92)}to{filter:brightness(1.22)}}
+@media(prefers-reduced-motion:reduce){.machine-unlocking .machine-scene{animation:none}}
+
+/* V0.35: precise energy settings and enlarged success cinematic. */
+.energy-stepper{display:grid;grid-template-columns: minmax(30px,1fr) minmax(40px,1.3fr) minmax(30px,1fr);align-items:center;gap:4px;width:100%}
+#machineControls .energy-stepper button{min-width:0;min-height:36px;padding:2px;font-size:clamp(18px,5vmin,30px);color:#afffd1;border-color:#65dca1}
+#machineControls .energy-stepper input{width:100%;min-width:0;padding:2px;text-align:center;font-size:clamp(14px,4vmin,23px);appearance:textfield}
+.energy-stepper input::-webkit-inner-spin-button,.energy-stepper input::-webkit-outer-spin-button{-webkit-appearance:none;margin:0}
+#machinePanel[data-machine='19'] input[type=range]{width:100%;min-height:28px;touch-action:pan-x}
+#machinePanel[data-machine='19'] input[type=range]::-webkit-slider-thumb{height:24px;width:24px}
+#dialog.unlock-cinematic{width:min(96vw,1120px);max-width:96vw}
+#dialog.unlock-cinematic #machineControls,#dialog.unlock-cinematic #consoleDisplay,#dialog.unlock-cinematic #astraliteInstruction{display:none!important}
+#dialog.unlock-cinematic .machine-scene{height:clamp(100px,62vh,600px)!important;box-shadow:inset 0 0 45px #58ffac88,0 0 24px #50dfff77}
+#dialog.unlock-cinematic .machine-scene:before{background:radial-gradient(ellipse at center,#7df7cd30,transparent 65%);animation:nxGlow79 2.5s ease-in-out infinite alternate}
+#dialog.unlock-cinematic .machine-scene:after{content:'DÉVERROUILLAGE EN COURS';inset:auto 0 8px;display:block;text-align:center;background:#052318d9;color:#baffda;font-size:clamp(12px,4vmin,22px);letter-spacing:.07em;padding:7px;z-index:3}
+#dialog.unlock-cinematic #close:disabled,#dialog.unlock-cinematic #validate:disabled{opacity:.42;filter:grayscale(.85);pointer-events:none;box-shadow:none!important}
+@keyframes nxGlow79{from{opacity:.4}to{opacity:1}}
+@media(prefers-reduced-motion:reduce){#dialog.unlock-cinematic .machine-scene:before{animation:none}}
