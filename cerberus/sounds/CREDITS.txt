@@ -1,0 +1,21 @@
+ENIGM 15.0 - Cerberus / OpenGameArt CC0
+https://creativecommons.org/publicdomain/zero/1.0/
+
+safe: clank1.wav  | BMacZero | https://opengameart.org/content/mechanical-sounds
+archives: elevator_door.wav  | PagDev | https://opengameart.org/content/elevatordoor
+server: loop_generator_1.mp3  | YCbCr | https://opengameart.org/content/generator-loop
+gate: iron_door.ogg  | themightyglider | https://opengameart.org/content/iron-door
+power: continuousspark.wav  | BMacZero | https://opengameart.org/content/electricity-sound-effects-0
+armory: mechanical1.wav  | BMacZero | https://opengameart.org/content/mechanical-sounds
+door: mechanical2.wav  | BMacZero | https://opengameart.org/content/mechanical-sounds
+serum: bubbles-single2.wav  | BMacZero | https://opengameart.org/content/bubble-sound-effects
+16: gorilla.zip grunt | AntumDeluge | https://opengameart.org/content/gorilla-sounds
+37: 03-footstep.ogg  | GboxMikeFozzy | https://opengameart.org/content/footsteps-0
+39: gorilla.zip roar | AntumDeluge | https://opengameart.org/content/gorilla-sounds
+final: alarm.ogg  | EZduzziteh | https://opengameart.org/content/alarm-1
+start: alarm.wav  | Frenchyboy | https://opengameart.org/content/alarm-2
+win: old_elevator_door.mp3  | sinny | https://opengameart.org/content/old-elevator-door
+dead: gorilla.zip snarl | AntumDeluge | https://opengameart.org/content/gorilla-sounds
+wrong: lightclunk1.wav  | BMacZero | https://opengameart.org/content/mechanical-sounds
+Gorilla: original sources J0ck0 (Freesound) and mediacollege.com, per pack page.
+Iron door: derived from forseti1121 / Freesound 319324, per pack page.

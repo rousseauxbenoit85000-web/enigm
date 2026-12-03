@@ -1,0 +1,29 @@
+*{box-sizing:border-box}
+:root{color-scheme:dark;--gold:#e9bd76;--ink:#f4eedc;--art:url('../native/astreval_wall_home_port.jpg')}
+:root:has(body.play){--art:url('../native/astreval_wall_play_port.jpg')}
+@media(orientation:landscape){
+  :root{--art:url('../native/astreval_wall_home_land.jpg')}
+  :root:has(body.play){--art:url('../native/astreval_wall_play_land.jpg')}
+}
+body{margin:0;min-height:100dvh;padding:max(6px,env(safe-area-inset-top)) max(12px,env(safe-area-inset-right)) max(6px,env(safe-area-inset-bottom)) max(12px,env(safe-area-inset-left));display:flex;flex-direction:column;align-items:center;color:var(--ink);background:linear-gradient(#09101950,#08101925,#08101970),var(--art) center/cover fixed #10202a;font:17px Georgia,serif;text-align:center;text-shadow:0 2px 3px #000}
+header{display:flex;justify-content:space-between;width:100%}
+#title{width:min(90vw,540px);height:clamp(72px,23dvh,190px);object-fit:contain}
+#clock{padding:7px 25px;border:2px solid #a47746;border-radius:22px;background:#102633;color:var(--gold);font-size:25px;font-weight:bold}
+main{flex:1;display:grid;align-content:center;justify-items:center;gap:8px;width:min(100%,520px);padding:10px 0}
+footer{align-self:flex-end;font-size:11px;color:var(--gold)}
+h2,p{margin:8px 0;white-space:pre-line}
+.lore{font-size:clamp(24px,5vw,41px);color:#f3dfb2;font-family:cursive}
+button{color:#f8e6bd;background:#182f3d url('../native/astreval_button_blue_v126.png') center/100% 100%;border:0;border-radius:9px;min-height:42px;padding:5px 16px;font:bold 16px Georgia,serif;cursor:pointer;text-shadow:0 1px 2px #000}
+button.primary{background-image:url('../native/astreval_button_green_v126.png')}
+button:disabled{opacity:.5;cursor:default}
+.commands,.pad{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;padding:10px;border:1px solid #a47746;border-radius:12px;background:#102633eb}
+.pad{grid-template-columns:repeat(3,minmax(0,1fr));border:0;padding:5px;background:none}
+.fields{display:flex;justify-content:center;gap:7px}
+.fields button{flex:1;background:#091a22;border:1px solid var(--gold)}
+.fields button[aria-pressed=true]{outline:2px solid #ffdc85;outline-offset:-2px}
+dialog{max-width:min(95vw,440px);max-height:94dvh;color:var(--ink);background:#102633;border:2px solid #a47746;border-radius:12px;text-align:center}
+dialog::backdrop{background:#000a}
+dialog video{display:block;width:min(75vw,380px);max-height:44dvh;margin:8px auto}
+.magic{font-size:clamp(48px,24vmin,140px);color:#fff3ba;animation:glow 1s alternate infinite}
+@keyframes glow{to{text-shadow:0 0 15px #fdcf62,0 0 38px #ff8c35;transform:scale(1.13)}}
+@media(prefers-reduced-motion:reduce){.magic{animation:none}}

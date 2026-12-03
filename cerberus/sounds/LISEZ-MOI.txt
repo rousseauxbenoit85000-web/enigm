@@ -1,0 +1,1 @@
+Audio telecharge avant compilation par PREPARER_SONS_CERBERUS.ps1. Formats WAV, MP3 et OGG natifs. Voir CREDITS.txt.

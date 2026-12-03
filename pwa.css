@@ -1,0 +1,4 @@
+.pwa-tools{position:fixed;z-index:20;right:max(4px,env(safe-area-inset-right));bottom:max(4px,env(safe-area-inset-bottom));display:flex;align-items:center;gap:4px;padding:2px;background:#101015dd;color:#fff;font:11px system-ui;max-width:60vw}
+.pwa-tools button{font:inherit;background:#211e25;color:inherit;border:1px solid #8e7854;border-radius:4px;padding:3px 5px}
+.pwa-tools button[aria-pressed=true]{color:#ffe0a6}
+.pwa-tools span:empty{display:none}

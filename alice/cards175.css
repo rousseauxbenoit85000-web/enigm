@@ -1,0 +1,134 @@
+.card-intro{background:none;border:0;border-radius:0;padding:0!important;box-shadow:none;position:relative;max-width:76vh;}
+.card-intro img{display:block;width:100%;height:auto;max-width:100%;filter:drop-shadow(0 6px 12px #0009)}
+.intro-accessible{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;}
+
+/* Fermeture toujours en haut du clavier, sans empiéter sur ses 12 touches. */
+.overlay.keypad{width:calc(100vw - 24px);max-width:calc(71vh - 54px);max-height:calc(100vh - 16px);}
+@media(min-height:625px){.overlay.keypad{max-width:390px;}}
+.keypad-header{display:flex;align-items:center;justify-content:space-between;gap:6px;min-height:44px;margin:0 0 4px;}
+.keypad-header .keypad-title{flex:1;min-width:0;margin:0;text-align:center;line-height:1.1;font-size:clamp(15px,2.5vh,20px);}
+.keypad-title small{display:block;font-size:.72em;line-height:1.15;margin-top:3px;}
+.overlay.keypad .keypad-close{display:grid;place-items:center;flex:0 0 44px;width:44px;height:44px;min-height:44px;margin:0;padding:0;border:2px solid #e6bd70;border-radius:50%;background:radial-gradient(circle at 35% 25%,#8d3650,#4a1028 72%);box-shadow:inset 0 0 0 2px #a06d3a,0 3px 7px #000a;color:#ffe4a8;font:bold 29px/1 Georgia;}
+.overlay.keypad .keypad-close:active{filter:brightness(1.25)}
+@media(orientation:landscape) and (max-height:430px){.keypad-header .keypad-title{font-size:14px}.keypad-header{min-height:44px}}
+
+
+/* V17.7 : deux numéros dans le cadran du clavier existant. */
+.combine-keypad .keypad-art .entry{font-size:clamp(17px,7vw,27px);letter-spacing:.04em;white-space:nowrap;}
+
+
+
+/* V17.9: one continuous playing card. No raster images, slicing or overlaid heading artwork. */
+body.alice-modal .card-intro{visibility:hidden}
+.stage-heading,.stage-text,.portrait-story h2,.portrait-story p,.keypad-title{font-family:Georgia,"Noto Serif","Times New Roman",serif;font-style:italic;}
+@media(orientation:portrait){.card-intro{width:100%;max-width:500px;flex:none;}}
+.paper-modal,.overlay:not(.keypad){
+  display:flex;flex-direction:column;position:fixed;isolation:isolate;
+  width:calc(100vw - 24px);max-width:480px;max-height:calc(100vh - 24px);
+  padding:22px 35px 22px;overflow:hidden;box-sizing:border-box;
+  background:#f5e1b5;
+  background:radial-gradient(ellipse at 50% 40%,#fff5dc 0%,#f6e5c4 58%,#e0bd85 100%);
+  border:5px double #b18441;border-image:none;border-radius:20px;
+  box-shadow:inset 0 0 0 1px #fff3d4,inset 0 0 18px #98612738,0 0 0 200vmax #08040cbb,0 12px 40px #000b;
+  color:#542035;text-align:center;font-family:Georgia,"Times New Roman",serif;font-style:italic;
+}
+.paper-modal::before,.overlay:not(.keypad)::before,
+.paper-modal::after,.overlay:not(.keypad)::after{
+  content:'A\A ♥';white-space:pre;position:absolute;inset:auto;top:7px;left:8px;z-index:1;
+  border:0;border-image:none;background:none;pointer-events:none;color:#9e2339;
+  font:700 19px/.85 Georgia,serif;text-align:center;
+}
+.paper-modal::after,.overlay:not(.keypad)::after{top:auto;left:auto;bottom:7px;right:8px;transform:rotate(180deg)}
+.paper-modal h2,.overlay:not(.keypad) h2{
+  flex:none;display:block;height:auto;min-height:0;margin:0 0 12px;padding:4px 0 5px;
+  background:none;border:0;color:#6b2039;text-shadow:none;
+  font:bold italic 25px/1.16 Georgia,"Times New Roman",serif;overflow-wrap:break-word;
+}
+.paper-card-body{min-height:0;overflow:auto;overscroll-behavior:contain;padding:2px 2px 5px;scrollbar-width:thin;}
+.paper-modal p,.overlay:not(.keypad) p{color:#542035;font-size:17px;line-height:1.38;margin:8px 0;font-style:italic;}
+.paper-modal .panel-btn,.paper-modal .paper-button,.overlay:not(.keypad) .panel-btn,.overlay:not(.keypad) .paper-button{
+  min-height:44px;margin:6px 0;padding:8px 12px;box-sizing:border-box;
+  background:#f0d7a2;background:linear-gradient(180deg,#fff1ce,#efd5a1 55%,#d4aa6b);
+  border:3px double #a77937;border-radius:12px;box-shadow:inset 0 1px 2px #fff6dc,0 2px 4px #633a2333;
+  font:bold italic 18px/1.15 Georgia,"Times New Roman",serif;color:#56182e;text-shadow:none;
+}
+.paper-modal .panel-btn:focus-visible,.paper-modal .paper-button:focus-visible,.overlay:not(.keypad) .panel-btn:focus-visible{outline:2px solid #6b2039;outline-offset:-3px;}
+.overlay:not(.keypad) .hint-text{background:#ffefd280;border:1px solid #ba8a50;border-radius:8px;padding:9px;color:#4d1727;}
+@media(max-width:350px){.paper-modal,.overlay:not(.keypad){padding:18px 26px}.paper-modal h2,.overlay:not(.keypad) h2{font-size:21px}}
+@media(orientation:landscape) and (max-height:500px){
+  .paper-modal,.overlay:not(.keypad){padding:13px 30px 14px;max-height:calc(100vh - 12px)}
+  .paper-modal h2,.overlay:not(.keypad) h2{font-size:21px;margin-bottom:5px;padding:2px 0 3px}
+  .paper-card-body{padding:1px 2px 3px}
+  .paper-modal .panel-btn,.paper-modal .paper-button,.overlay:not(.keypad) .panel-btn,.overlay:not(.keypad) .paper-button{min-height:36px;font-size:16px;margin:4px 0;padding:5px 12px}
+  .paper-modal p,.overlay:not(.keypad) p{font-size:15px;line-height:1.28;margin:5px 0}
+}
+
+/* V18.0 : carte originale, couronne entiere, aucune image decoupee. */
+.paper-modal,.overlay:not(.keypad){
+  display:block;position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);
+  width:calc(80.56vh - 14.5px);height:calc(100vh - 18px);max-width:548px;max-height:680px;
+  padding:0;border:0;border-radius:0;overflow:hidden;
+  background:transparent url('modal180.webp') center/100% 100% no-repeat;
+  box-shadow:0 0 0 200vmax #08040cbb;
+  color:#542035;text-align:center;
+}
+.paper-modal::before,.paper-modal::after,.overlay:not(.keypad)::before,.overlay:not(.keypad)::after{content:none;display:none}
+.paper-modal h2,.overlay:not(.keypad) h2{
+  position:absolute;left:20%;top:9.1%;width:60%;height:7.8%;margin:0;padding:0;
+  display:flex;align-items:center;justify-content:center;text-align:center;
+  color:#ffe7b0;background:none;border:0;text-shadow:0 2px 2px #300b17;
+  font:bold italic clamp(15px,3.8vh,28px)/1.08 Georgia,"Times New Roman",serif;
+  overflow-wrap:break-word;
+}
+.paper-card-body{position:absolute;left:12%;right:12%;top:22%;bottom:30.3%;min-height:0;
+  overflow:auto;overscroll-behavior:contain;padding:2px 5px;display:flex;flex-direction:column;scrollbar-width:thin;
+}
+.paper-content{margin:auto 0;width:100%;flex:none;}
+.paper-modal p,.overlay:not(.keypad) p{font-size:clamp(13px,3.5vh,20px);line-height:1.28;margin:5px 0;color:#53212c}
+.paper-modal .panel-btn,.paper-modal .paper-button,.overlay:not(.keypad) .panel-btn,.overlay:not(.keypad) .paper-button{
+  position:relative;display:block;width:100%;min-height:35px;margin:5px 0;padding:5px 18px;
+  border:3px double #a77937;border-radius:10px;
+  background:linear-gradient(180deg,#f9e9c2,#edce96 65%,#c9995d);
+  box-shadow:inset 0 1px 3px #fff3d4,0 2px 3px #78503055;
+  font:bold italic clamp(14px,3.3vh,19px)/1.12 Georgia,serif;color:#56182e;
+}
+.paper-content .panel-btn::before,.paper-content .panel-btn::after,.paper-content .paper-button::before,.paper-content .paper-button::after{content:'❧';position:absolute;left:5px;top:50%;transform:translateY(-50%);color:#966124;pointer-events:none;font-size:13px}
+.paper-content .panel-btn::after,.paper-content .paper-button::after{left:auto;right:5px;transform:translateY(-50%) rotate(180deg)}
+.paper-card-footer{position:absolute;left:16%;right:16%;top:70.8%;height:7.9%;display:flex;align-items:center;justify-content:center}
+.paper-modal .paper-card-footer button,.overlay:not(.keypad) .paper-card-footer button{width:100%;height:100%;min-height:0;margin:0;padding:0 6px;background:none;border:0;border-radius:8px;box-shadow:none;font:bold italic clamp(14px,3.5vh,21px)/1.05 Georgia,serif;color:#56182e;white-space:normal;}
+.paper-card-footer button:active{background:#9e612522!important;filter:none}
+.paper-card-footer button:focus-visible{outline:2px solid #6b2039;outline-offset:-2px}
+@media(orientation:landscape){.paper-modal,.overlay:not(.keypad){width:calc(99vh - 18px);max-width:630px;}}
+@media(orientation:portrait){.paper-modal,.overlay:not(.keypad){width:calc(100vw - 18px);height:calc(124.13vw - 22.34px);max-width:548px;max-height:calc(100vh - 18px);}}
+@media(orientation:portrait) and (min-width:566px){.paper-modal,.overlay:not(.keypad){height:680px;}}
+@media(orientation:landscape) and (max-height:430px){.paper-modal h2,.overlay:not(.keypad) h2{font-size:clamp(13px,3.7vh,18px)}.paper-modal .panel-btn,.paper-modal .paper-button,.overlay:not(.keypad) .panel-btn,.overlay:not(.keypad) .paper-button{min-height:28px;margin:3px 0;padding:3px 16px;font-size:14px}.paper-modal .paper-card-footer button,.overlay:not(.keypad) .paper-card-footer button{height:100%;min-height:0;margin:0;padding:0 4px;font-size:14px}.paper-modal .cards,.overlay:not(.keypad) .cards{gap:4px;margin:4px 0}.paper-modal .cards span,.overlay:not(.keypad) .cards span{padding:4px 7px;font-size:13px}}
+@media(orientation:portrait){.paper-modal h2,.overlay:not(.keypad) h2{font-size:clamp(14px,4vw,27px)}.paper-modal p,.overlay:not(.keypad) p{font-size:clamp(13px,3.7vw,20px)}}
+
+/* V18.1 : tous les boutons des cartes utilisent le ruban original detoure. */
+.paper-modal .paper-content .panel-btn,.paper-modal .paper-content .paper-button,
+.overlay:not(.keypad) .paper-content .panel-btn,.overlay:not(.keypad) .paper-content .paper-button{
+  display:block;width:100%;min-height:44px;margin:6px 0;padding:8px 19px;
+  background:transparent url('ribbon181.webp') center/100% 100% no-repeat;
+  border:0;border-radius:0;box-shadow:none;text-shadow:none;
+  font:bold italic clamp(14px,3.3vh,19px)/1.15 Georgia,"Times New Roman",serif;color:#56182e;
+  -webkit-tap-highlight-color:transparent;
+}
+.paper-content .panel-btn::before,.paper-content .panel-btn::after,.paper-content .paper-button::before,.paper-content .paper-button::after{content:none;display:none}
+.paper-modal .paper-content button:active,.overlay:not(.keypad) .paper-content button:active{filter:brightness(.92)}
+@media(orientation:landscape) and (max-height:430px){
+ .paper-modal .paper-content .panel-btn,.paper-modal .paper-content .paper-button,.overlay:not(.keypad) .paper-content .panel-btn,.overlay:not(.keypad) .paper-content .paper-button{min-height:34px;margin:3px 0;padding:5px 16px;font-size:14px}
+}
+/* Aligner la hauteur visuelle des rubans sur le ruban de retour. */
+@media(min-height:431px){
+ .paper-modal .paper-content .panel-btn,.paper-modal .paper-content .paper-button,.overlay:not(.keypad) .paper-content .panel-btn,.overlay:not(.keypad) .paper-content .paper-button{min-height:clamp(36px,9vh,64px)}
+}
+@media(orientation:portrait){
+ .paper-modal .paper-content .panel-btn,.paper-modal .paper-content .paper-button,.overlay:not(.keypad) .paper-content .panel-btn,.overlay:not(.keypad) .paper-content .paper-button{min-height:clamp(36px,11vw,64px)}
+}
+
+/* V18.2 : les trois claviers sont centres dans la surface visible. */
+.overlay.keypad{position:fixed;left:50%;right:auto;top:50%;bottom:auto;transform:translate(-50%,-50%);width:calc(71vh - 43px);max-width:calc(100vw - 24px);width:min(390px,calc(100vw - 24px),calc(71vh - 43px));margin:0;}
+
+/* V18.4 : aucun titre visible au-dessus des claviers ; croix a droite. */
+.keypad-header{display:flex;align-items:center;justify-content:flex-end;min-height:44px;margin:0 0 4px;}
+.overlay.keypad .keypad-close{flex:0 0 44px;}
