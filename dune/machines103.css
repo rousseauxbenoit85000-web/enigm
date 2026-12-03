@@ -1,0 +1,21 @@
+.modelPending103{display:none!important}.machineGLB103{width:100%;margin:0 auto 5px;background:radial-gradient(ellipse,#65411e,#180d06);border:1px solid #b78d43;border-radius:8px;overflow:hidden}.machineGLB103 canvas{display:block;width:100%;height:min(48vh,420px);height:min(48dvh,420px);touch-action:none;cursor:grab}.modelInfo103{font-size:clamp(11px,2.1vh,16px);color:#ffe0a0;margin:3px 8px;line-height:1.2}.lockLoading103{display:none!important}.lockView99.lockLoadingView103[hidden]{display:block!important}.lockLoadingView103[hidden] canvas{visibility:hidden}.lockLoadingView103[hidden]::after{content:'Chargement du verrou…';display:block;position:absolute;inset:0;align-content:center;color:#ffe0a0}.lockLoadingView103{position:relative}#d86stage #d86-sound{left:auto!important;right:12px!important;top:12px!important;width:clamp(36px,5.5vh,52px)!important;height:clamp(36px,5.5vh,52px)!important}@media(orientation:portrait){.machineGLB103 canvas{height:min(45vh,75vw)}}
+
+/* ENIGM 10.6: per-machine finish and responsive controls. */
+.work94[data-card="15"] .modelInfo103{display:none}
+.work94[data-card="22"] .machineGLB103{background:radial-gradient(ellipse,#34474a,#10191d);border-color:#9fc4c6}
+.work94[data-card="22"] .optics94 button{background:linear-gradient(#355357,#14282b)!important;border-color:#a4d5d9!important;color:#efffff!important}
+.work94[data-card="22"] .modelInfo103{color:#defaff}
+.work94[data-card="26"] .machineGLB103{background:radial-gradient(ellipse,#87612d,#21160b);border:2px solid #d5ab61}
+.work94[data-card="36"] .machineGLB103{background:radial-gradient(ellipse,#284e4e,#101e20);border-color:#6fa6a1}
+.work94[data-card="36"] .hydroBranch94{background:linear-gradient(#314447,#17292a);border-color:#80a8a4}
+.work94[data-card="36"] .hydro94 button{background:linear-gradient(#466462,#1a2e2f)!important;border-color:#91b9b4!important}
+.work94[data-card="36"] .modelInfo103{color:#c6f5ed}
+.work94[data-card="46"] .dial94,.work94[data-card="58"] .dial94{background:linear-gradient(145deg,#665438,#211a13);border:2px solid #ad8b54;box-shadow:inset 0 0 0 3px #241d15,0 5px 10px #0008;padding:8px}
+.work94[data-card="46"] .wheel94,.work94[data-card="58"] .wheel94{background:repeating-linear-gradient(0deg,#36291c 0 3px,#705736 4px 5px,#3b2b1d 6px 12px)!important;border:2px solid #d5b578!important;box-shadow:inset 0 8px 12px #000b,inset 0 -8px 12px #000b!important}
+.work94[data-card="46"] .digit94,.work94[data-card="58"] .digit94{font-family:monospace;font-variant-numeric:tabular-nums;color:#f8e9ae;background:#101917;border:1px solid #84968a;box-shadow:inset 0 2px 6px #000;text-shadow:0 0 6px #e8c96a66}
+.work94[data-card="46"] .coordSymbol98{color:#9edfdc;text-shadow:0 0 8px #61b4b2}
+.work94[data-card="58"] .dial94{flex:1 1 0;max-width:145px}
+.work94[data-card="58"] .digit94{color:#ffdc84}
+#duneMachine89[data-card="22"] section,#duneMachine89[data-card="36"] section{overflow-y:auto}
+.work94[data-card="22"] .machineGLB103 canvas,.work94[data-card="36"] .machineGLB103 canvas{height:min(37vh,350px)}
+@media(orientation:portrait){.work94[data-card="22"] .machineGLB103 canvas,.work94[data-card="36"] .machineGLB103 canvas{height:min(38vh,78vw)}}

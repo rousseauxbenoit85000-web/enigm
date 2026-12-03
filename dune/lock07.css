@@ -1,0 +1,12 @@
+.lockView99[hidden]{display:none!important}.lockView99{width:min(100%,650px);margin:0 auto 5px;height:clamp(85px,29vh,235px);background:radial-gradient(circle at top,#8c6b49,#2a1c12 72%);border:2px solid #c9a66b;border-radius:10px;overflow:hidden;box-shadow:inset 0 0 0 2px #3a2718,0 8px 18px #0008}.lockView99 canvas{display:block;width:100%;height:100%;touch-action:none}.lockReady99{display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr));max-width:650px;margin:auto;gap:4px}.lockReady99 .dial94{padding:3px;gap:2px}.lockReady99 .dial94 .wheel94{min-height:24px!important;height:clamp(24px,6vh,42px);background:#24180d!important}.lockReady99 .digit94{font-size:clamp(18px,4vh,30px);background:none}.lockReady99 .wheelArrow94{min-height:22px!important}.lockReady99 .dialLabel94{font-size:11px}@media(orientation:landscape) and (max-height:450px){.lockView99{height:25vh}.lockReady99 .dial94{padding:2px}.lockReady99 .wheelArrow94{min-height:18px!important}.lockReady99 .dialLabel94{font-size:10px}}
+
+.unlockModel99{height:min(45vh,280px);background:radial-gradient(ellipse,#61401e,#180d06)}#machineBody89:has(.unlockModel99:not([hidden])) .unlockCanvas89,#machineBody89:has(.unlockModel99:not([hidden])) .unlockFallback89{display:none!important}
+
+/* V6.8: full-width direct mechanical lock; fallback remains available until GLB is ready. */
+.lockView99:not(.unlockModel99){width:100%;height:min(48vh,420px);height:min(48dvh,420px);margin:0 auto 5px}.lockReady99{display:none!important}.lockView99 canvas{touch-action:none;user-select:none;-webkit-user-select:none;cursor:grab}.lockView99 canvas:active{cursor:grabbing}
+@media(orientation:portrait){.lockView99:not(.unlockModel99){height:min(42vh,52vw);height:min(42dvh,52vw)}}
+@media(orientation:landscape) and (max-height:450px){.lockView99:not(.unlockModel99){height:43vh;height:43dvh}}
+
+.work94[data-card="7"] .dial94{background:linear-gradient(145deg,#665438,#211a13);border:2px solid #ad8b54;box-shadow:inset 0 0 0 3px #241d15,0 5px 10px #0008;padding:8px}
+.work94[data-card="7"] .wheel94{background:repeating-linear-gradient(0deg,#36291c 0 3px,#705736 4px 5px,#3b2b1d 6px 12px)!important;border:2px solid #d5b578!important;box-shadow:inset 0 8px 12px #000b,inset 0 -8px 12px #000b!important}
+.work94[data-card="7"] .digit94{font-family:monospace;font-variant-numeric:tabular-nums;color:#ffdc84;background:#101917;border:1px solid #84968a;box-shadow:inset 0 2px 6px #000;text-shadow:0 0 6px #e8c96a66}

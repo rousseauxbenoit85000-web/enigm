@@ -1,0 +1,13 @@
+/* Dune: compact card lookup, independent of the full machine dialogs. */
+#dialog43:has(#hintPanel){width:min(92vw,360px)!important;max-width:360px!important;box-sizing:border-box;padding:clamp(10px,2.4vh,20px)!important;border:2px solid #d5ab61!important;border-radius:12px!important;background:linear-gradient(145deg,#432918,#1b110b 78%)!important;box-shadow:inset 0 0 0 3px #8a5b2b,0 12px 45px #000b!important}
+#hintPanel{display:grid;gap:clamp(5px,1.3vh,10px);text-align:center;min-width:0;color:#ffe8b8}
+#hintPanel .hintTitle97{margin:0 0 4px;padding:0 0 8px;border-bottom:1px solid #b68b49;font-size:clamp(18px,4vh,25px);color:#ffdc91;letter-spacing:.025em}
+#hintPanel label{font-size:clamp(12px,2.7vh,16px)}
+#hintPanel #card{width:96px!important;min-height:36px;margin:0 auto!important;font-size:clamp(22px,5vh,32px);font-variant-numeric:tabular-nums;background:#120d08!important;border:1px solid #cfa75c!important;border-radius:5px;padding:3px;color:#ffe9bb}
+#hintKeys97{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px;width:min(100%,260px);margin:auto}
+#hintKeys97 button,#hintList button,#dialog43:has(#hintPanel) #close43{background:linear-gradient(155deg,#684423,#2c1b10 65%)!important;border:1px solid #cca05a!important;border-radius:5px!important;box-shadow:inset 0 0 0 1px #e4b46a33,0 2px 3px #0006!important;color:#ffe6b2!important;padding:4px;min-height:clamp(28px,6.6vh,44px);font-size:clamp(15px,3.3vh,21px);line-height:1.15}
+#hintKeys97 .hintConfirm97{background:linear-gradient(#9f6026,#53300f)!important}
+#hintList:empty{display:none}#hintList{display:grid;gap:6px;min-width:0;padding:8px;background:#1a110b;border:1px solid #a87b41;border-radius:5px;text-align:left;font-size:clamp(12px,2.8vh,16px);line-height:1.25;overflow-wrap:anywhere;max-height:30vh;overflow-y:auto}
+#hintList p{margin:0!important;padding:4px 0;border-bottom:1px solid #95662d55}#hintList button{width:100%;font-size:inherit}
+#dialog43:has(#hintPanel) #close43{display:block;width:min(100%,260px);margin:8px auto 0!important}
+@media (orientation:landscape) and (max-height:450px){#dialog43:has(#hintPanel){padding:8px!important}#hintPanel{gap:4px}#hintPanel .hintTitle97{padding-bottom:4px}#hintPanel #card{min-height:26px}#hintList{max-height:24vh}}

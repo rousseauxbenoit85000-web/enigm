@@ -1,0 +1,12 @@
+/* Marges de sécurité du panneau de mission, indépendantes du support cqw. */
+#d86stage.game .mission{box-sizing:border-box!important;padding:clamp(10px,2.4vw,36px)!important;gap:clamp(4px,1vh,12px);overflow-wrap:break-word;min-width:0;justify-content:center;line-height:1.24;font-size:clamp(11px,min(1.6vw,2.65vh),26px)!important}
+#d86stage.game .mission strong{display:block;min-width:0;font-size:clamp(14px,min(2.2vw,3.8vh),34px)!important;line-height:1.12;padding-bottom:clamp(3px,.7vh,9px);overflow-wrap:break-word}
+#d86stage.game .mission span{display:block;min-width:0;line-height:1.24;overflow-wrap:break-word}
+#d86stage.game .status{display:none!important}
+@media(orientation:landscape){#d86stage.game .mission{height:27%!important;padding-block:clamp(6px,1.8vh,22px)!important}}
+@media(max-height:400px) and (orientation:landscape){#d86stage.game .mission{padding:6px clamp(10px,2vw,24px)!important;gap:3px;font-size:clamp(10px,2.7vh,13px)!important}#d86stage.game .mission strong{font-size:clamp(12px,3.6vh,16px)!important;padding-bottom:3px}}
+
+/* V6.3 : panneau portrait et chiffres seuls. */
+@media(orientation:portrait){#d86stage.game .mission{padding:clamp(7px,2.4vw,25px)!important;gap:clamp(3px,.7vh,8px);font-size:clamp(10px,min(3.2vw,2.25vh),24px)!important;line-height:1.16}#d86stage.game .mission strong{font-size:clamp(12px,min(4.2vw,2.8vh),30px)!important;line-height:1.1}#d86stage.game .mission span{line-height:1.16}}
+.dial94 .wheel94{background:linear-gradient(180deg,#372411,#160e08 45%,#302013)!important}.wheel94 .digit94{background:none;padding:0;font-size:clamp(30px,8vh,64px);line-height:1;align-self:center;justify-self:center}.wheel94 .model94{display:none!important}
+@media(orientation:portrait){.groups94 .wheel94 .digit94{font-size:clamp(22px,4.5vh,38px)}}

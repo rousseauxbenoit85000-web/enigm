@@ -1,0 +1,10 @@
+/* Unified validation receipt, above all gameplay layers. */
+#cardResult{z-index:40!important;background:#170c05e8;box-sizing:border-box;padding:8px;overflow:hidden!important}
+#cardResult section{box-sizing:border-box;width:min(94vw,560px);max-width:94vw;max-height:none;overflow:visible;padding:clamp(10px,2.4vh,24px);color:#ffe8b7;display:grid;gap:clamp(6px,1.6vh,16px);text-align:center}
+#cardResult .resultEmblem90{font-size:clamp(26px,7vh,54px);line-height:1;color:#ffdb8d;text-shadow:0 0 16px #f49b32}
+#cardResultTitle{color:#ffdc91;font:700 clamp(16px,3.8vh,29px)/1.15 Georgia,serif;letter-spacing:.04em;margin:0}
+.resultGrid90{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.resultTile90{min-width:0;background:linear-gradient(145deg,#57351a,#261408);border:1px solid #ca9751;box-shadow:inset 0 0 0 2px #38200e;border-radius:5px;padding:clamp(7px,2vh,16px);display:grid;align-content:center;gap:6px;color:#ffdda0;font-size:clamp(13px,2.6vh,20px)}
+#cardResult .resultTile90 strong{font-size:clamp(16px,4.5vh,30px);line-height:1.25;color:#fff0ce;overflow-wrap:anywhere;margin:0}
+#cardResult #continueCards{width:min(100%,300px);justify-self:center;min-height:38px;font-weight:bold}
+@media(max-height:400px) and (orientation:landscape){#cardResult .resultEmblem90{display:none}#cardResult section{gap:6px;padding:10px}#cardResult .resultTile90{padding:7px}}

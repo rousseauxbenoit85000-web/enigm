@@ -1,0 +1,23 @@
+.optics107{background:#17130e;border:1px solid #aa8048;border-radius:9px;overflow:hidden}.optics107 canvas{display:block;width:100%;height:min(55dvh,520px);touch-action:none;cursor:grab}.opticsStatus107{font:600 clamp(12px,2vh,16px) sans-serif;color:#f5d9a0;padding:7px;text-align:center;background:#21180f}.work94[data-card="22"] .instruction94{font-size:clamp(12px,2vh,16px)}@media(orientation:portrait){.optics107 canvas{height:min(52dvh,110vw)}}
+/* V10.8.1: explicit classless-safe layout for Android WebView; no :has() dependency. */
+#duneMachine89[data-card="22"] section{display:grid;grid-template-columns:minmax(0,1fr) auto;grid-template-rows:auto minmax(0,1fr);align-items:center;gap:8px;max-height:calc(100dvh - 16px);overflow:hidden;margin:0}
+#duneMachine89[data-card="22"] #machineTitle89{grid-column:1;grid-row:1;text-align:left;min-width:0}
+#duneMachine89[data-card="22"] #machineClose89{grid-column:2;grid-row:1;position:static;transform:none;width:auto;max-width:none;min-width:88px;min-height:40px;margin:0;padding:6px 12px;align-self:center;justify-self:end}
+#duneMachine89[data-card="22"] #machineBody89{grid-column:1 / -1;grid-row:2;min-height:0;overflow-y:auto;overflow-x:hidden;align-self:stretch;overscroll-behavior:contain;padding-bottom:max(6px,env(safe-area-inset-bottom))}
+#duneMachine89[data-card="22"] .work94{display:flex;flex-direction:column;min-height:100%;gap:8px}
+#duneMachine89[data-card="22"] .body94{display:flex;flex-direction:column;gap:8px;min-width:0}
+.work94[data-card="22"] .actions94{position:sticky;bottom:0;gap:10px;padding:8px 0 max(8px,env(safe-area-inset-bottom));align-items:center;justify-content:center;background:linear-gradient(180deg,#1a130d00 0%,#1a130dcc 28%,#1a130df2 52%,#1a130d 100%);z-index:2;margin-top:auto}
+.work94[data-card="22"] .actions94 button{min-height:44px;font-weight:700;font-size:clamp(14px,2.5vh,18px)}
+.work94[data-card="22"] .actions94 button:last-child{background:linear-gradient(#287a45,#15482c)!important;border-color:#94e5a5!important;color:#fff!important}
+.work94[data-card="22"] .instruction94{color:#fff3d4;font-weight:600}
+.optics107{background:#303b43;border-color:#edc36a}
+@media(orientation:landscape) and (max-height:500px){.optics107 canvas{height:clamp(100px,calc(100dvh - 212px),340px)}.work94[data-card="22"] .instruction94{font-size:12px}.opticsStatus107{padding:4px;font-size:13px}#duneMachine89[data-card="22"] section{gap:6px}#duneMachine89[data-card="22"] #machineClose89{min-height:34px;padding:4px 10px}.work94[data-card="22"] .actions94{padding:5px 0 max(5px,env(safe-area-inset-bottom))}.work94[data-card="22"] .actions94 button{min-height:34px;font-size:14px}}
+
+/* V10.8.2: dedicated rows, no overlay. */
+#duneMachine89[data-mode="work"][data-card="22"] section{height:calc(100vh - 16px);height:calc(100dvh - 16px);align-items:stretch}
+#duneMachine89[data-mode="work"][data-card="22"] #machineBody89{overflow:hidden;padding:0}
+#duneMachine89[data-mode="work"][data-card="22"] .work94{height:100%;min-height:0;display:grid;grid-template-rows:minmax(0,1fr) auto auto}
+#duneMachine89[data-mode="work"][data-card="22"] .body94{min-height:0;overflow:auto}
+#duneMachine89[data-mode="work"][data-card="22"] .optics107{flex:1 0 100px;min-height:100px;display:flex;flex-direction:column}
+#duneMachine89[data-mode="work"][data-card="22"] .optics107 canvas{height:0;min-height:0;flex:1 1 0}
+#duneMachine89[data-mode="work"][data-card="22"] .actions94{position:static;margin:0;background:#21180f}
