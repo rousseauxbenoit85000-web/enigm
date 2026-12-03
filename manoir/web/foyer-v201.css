@@ -1,0 +1,39 @@
+/* ENIGM 20.1 — native HD still; independent stationary exposure overlays. */
+body.manoir-playing::before{background:linear-gradient(180deg,#070403b0 0%,transparent 24%,transparent 69%,#080402d9 100%),url('bibliotheque-v201.webp') center/cover no-repeat!important}
+#manoir-lumieres{display:none;position:fixed;inset:0;pointer-events:none;z-index:0;overflow:hidden}
+body.manoir-playing #manoir-lumieres{display:block}
+#manoir-lumieres .lumiere{position:absolute;inset:0;pointer-events:none;background-position:center;background-size:cover;background-repeat:no-repeat;opacity:.38;animation:manoir-lueur 3.7s ease-in-out infinite}
+#manoir-lumieres .foyer{background-image:url('foyer-lumiere-v201.webp');animation-duration:3.7s}
+#manoir-lumieres .bougie-1{background-image:url('bougie-1-lumiere-v201.webp');animation-duration:2.9s;animation-delay:-.8s}
+#manoir-lumieres .bougie-2{background-image:url('bougie-2-lumiere-v201.webp');animation-duration:4.1s;animation-delay:-2.3s}
+#manoir-lumieres .bougie-3{background-image:url('bougie-3-lumiere-v201.webp');animation-duration:3.2s;animation-delay:-1.6s}
+body.manoir-playing .app{z-index:1}
+@keyframes manoir-lueur{0%,100%{opacity:.22}12%{opacity:.67}23%{opacity:.12}35%{opacity:.83}46%{opacity:.38}59%{opacity:.69}68%{opacity:.25}79%{opacity:.59}90%{opacity:.32}}
+@media (orientation:portrait){body.manoir-playing::before{background-position:86% center!important}#manoir-lumieres .lumiere{background-position:86% center}}
+@media (prefers-reduced-motion:reduce){#manoir-lumieres .lumiere{animation:none;opacity:.38}}
+
+/* V20.3 : exposition locale plus ample, sans mouvement ni changement de cadrage. */
+#manoir-lumieres .foyer-ombre{background-image:url('foyer-ombre-v203.webp');animation:manoir-foyer-ombre 2.45s ease-in-out infinite;opacity:.32}
+#manoir-lumieres .foyer{background-image:url('foyer-lumiere-v203.webp');animation:manoir-foyer-vif 2.45s ease-in-out infinite;opacity:.405}
+@keyframes manoir-foyer-vif{0%,100%{opacity:0.270}13%{opacity:0.9}28%{opacity:0.072}43%{opacity:0.810}57%{opacity:0.180}73%{opacity:0.9}88%{opacity:0.090}}
+@keyframes manoir-foyer-ombre{0%,100%{opacity:.45}13%{opacity:0}28%{opacity:.86}43%{opacity:.06}57%{opacity:.62}73%{opacity:0}88%{opacity:.78}}
+@media (prefers-reduced-motion:reduce){#manoir-lumieres .foyer-ombre,#manoir-lumieres .foyer{animation:none;opacity:0}#manoir-lumieres .foyer{opacity:.342}}
+
+/* V20.6 : clignements du portrait ; seul un masque local des yeux change d'opacite. */
+body.manoir-playing::before{background:url('bibliotheque-v201.webp') center/cover no-repeat!important}
+#manoir-lumieres .portrait-yeux{position:absolute;inset:0;pointer-events:none;background:url('portrait-yeux-v206.png') center/cover no-repeat;opacity:0;animation:manoir-clignement 37s linear infinite}
+#manoir-lumieres .scene-ombre{position:absolute;inset:0;pointer-events:none;background:linear-gradient(180deg,#070403b0 0%,transparent 24%,transparent 69%,#080402d9 100%)}
+@keyframes manoir-clignement{0%,18%,19%,43%,44%,77%,78%,100%{opacity:0}18.29%,18.53%,43.29%,43.53%,77.29%,77.53%{opacity:1}}
+@media (orientation:portrait){body.manoir-playing::before{background-position:86% center!important}#manoir-lumieres .portrait-yeux{background-position:86% center}}
+@media (prefers-reduced-motion:reduce){#manoir-lumieres .portrait-yeux{animation:none;opacity:0}}
+
+/* V20.7 : scintillement adouci des trois bougies, image fixe. */
+#manoir-lumieres .bougie-1{background-image:url('bougie-1-lumiere-v207.webp');animation:manoir-bougie-vive 3.20s ease-in-out -0.43s infinite;opacity:.5}
+#manoir-lumieres .bougie-ombre-1{background-image:url('bougie-1-ombre-v207.webp');animation:manoir-bougie-ombre 3.20s ease-in-out -0.43s infinite;opacity:.25}
+#manoir-lumieres .bougie-2{background-image:url('bougie-2-lumiere-v207.webp');animation:manoir-bougie-vive 4.15s ease-in-out -1.47s infinite;opacity:.5}
+#manoir-lumieres .bougie-ombre-2{background-image:url('bougie-2-ombre-v207.webp');animation:manoir-bougie-ombre 4.15s ease-in-out -1.47s infinite;opacity:.25}
+#manoir-lumieres .bougie-3{background-image:url('bougie-3-lumiere-v207.webp');animation:manoir-bougie-vive 2.85s ease-in-out -0.91s infinite;opacity:.5}
+#manoir-lumieres .bougie-ombre-3{background-image:url('bougie-3-ombre-v207.webp');animation:manoir-bougie-ombre 2.85s ease-in-out -0.91s infinite;opacity:.25}
+@keyframes manoir-bougie-vive{0%,100%{opacity:.42}12%{opacity:.73}26%{opacity:.20}39%{opacity:.65}52%{opacity:.28}63%{opacity:.75}78%{opacity:.23}89%{opacity:.58}}
+@keyframes manoir-bougie-ombre{0%,100%{opacity:.19}12%{opacity:.03}26%{opacity:.55}39%{opacity:.08}52%{opacity:.39}63%{opacity:.02}78%{opacity:.49}89%{opacity:.12}}
+@media (prefers-reduced-motion:reduce){#manoir-lumieres .bougie-1,#manoir-lumieres .bougie-2,#manoir-lumieres .bougie-3{animation:none;opacity:.5}#manoir-lumieres .bougie-ombre-1,#manoir-lumieres .bougie-ombre-2,#manoir-lumieres .bougie-ombre-3{animation:none;opacity:0}}

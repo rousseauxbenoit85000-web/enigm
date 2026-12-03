@@ -1,0 +1,1174 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Manoir">
+<meta name="theme-color" content="#2a2a2a">
+<title>Compagnon du Manoir des Cendres</title>
+<style>
+:root { --text: #FFFFFF; --muted: #C9C9C9; --gold: #E5C766; --ok: #3CE0A4; --bad: #FF6B5E;
+  --sans: Roboto, "Helvetica Neue", Arial, system-ui, sans-serif; --display: 'Cinzel', Georgia, serif; color-scheme: dark; }
+* { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+html, body { height: 100%; }
+body { margin: 0; color: var(--text); font-family: var(--sans); font-size: 17px; line-height: 1.35; -webkit-text-size-adjust: 100%;
+  background:
+    radial-gradient(circle at 50% 50%, rgba(0,0,0,.5) 0 1.1px, transparent 1.7px) 0 0 / 4px 4px,
+    radial-gradient(circle at 50% 50%, rgba(255,255,255,.09) 0 1px, transparent 1.5px) 2px 2px / 4px 4px,
+    linear-gradient(#454545, #2a2a2a); }
+html { background: #2a2a2a; }
+body { -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; overscroll-behavior: none; }
+button, summary { touch-action: manipulation; }
+.app { padding-top: env(safe-area-inset-top); padding-bottom: env(safe-area-inset-bottom); }
+.home { padding-top: calc(24px + env(safe-area-inset-top)); padding-bottom: calc(24px + env(safe-area-inset-bottom)); }
+.sheet { padding-bottom: calc(20px + env(safe-area-inset-bottom)); }
+button { font: inherit; color: inherit; cursor: pointer; }
+button:focus-visible { outline: 3px solid var(--gold); outline-offset: 3px; }
+.app { max-width: 480px; margin: 0 auto; min-height: 100vh; min-height: 100dvh; display: flex; flex-direction: column; position: relative; }
+
+/* ---- accueil ---- */
+.home { min-height: 100vh; min-height: 100dvh; display: flex; flex-direction: column; gap: 14px; padding: 24px 18px 24px; position: relative; isolation: isolate; }
+.home::before { content: ""; position: absolute; inset: 0; z-index: -2; background: #0B0507 var(--homebg) center / cover no-repeat; }
+.home::after { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(to bottom, rgba(11,5,7,0) 30%, rgba(11,5,7,.9) 72%); }
+.home h1 { margin: auto 0 0; font-family: var(--display); font-size: clamp(26px, 4.6vh, 36px); line-height: 1.05; color: var(--gold); text-shadow: 0 2px 8px #000; text-wrap: balance; }
+.home p { margin: 0; color: #E6E6E6; text-shadow: 0 1px 4px #000; }
+.steps { margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 6px; }
+.steps li { display: flex; gap: 10px; align-items: flex-start; background: rgba(0,0,0,.55); border: 1px solid #555; border-radius: 12px; padding: 7px 10px; font-size: 15px; line-height: 1.25; }
+.steps b { flex: none; width: 26px; height: 26px; border-radius: 50%; background: #3CE0A4; color: #062; display: grid; place-items: center; font-size: 14px; }
+.cta { flex: none; border: 0; border-radius: 14px; min-height: 52px; padding: 0 18px; font-weight: 800; font-size: 18px; letter-spacing: .04em; text-transform: uppercase; color: #05231A;
+  background: linear-gradient(#7BFFD0, #14C08A 60%, #0A8A62); box-shadow: 0 3px 0 #064c37, 0 8px 14px rgba(0,0,0,.5); }
+.cta.alt { color: #fff; background: linear-gradient(#6a6a6a, #3a3a3a); box-shadow: 0 3px 0 #111, 0 8px 14px rgba(0,0,0,.5); }
+
+/* ---- jeu ---- */
+.bar { display: flex; justify-content: space-between; align-items: center; padding: 14px 12px 0; }
+.round { width: 54px; height: 54px; border-radius: 50%; border: 0; padding: 0; display: grid; place-items: center;
+  background: radial-gradient(circle at 50% 30%, #fff, #bdbdbd 55%, #7d7d7d); box-shadow: 0 0 0 2px #1b1b1b, 0 4px 8px rgba(0,0,0,.6), inset 0 0 0 3px rgba(255,255,255,.35); }
+.round.red { background: radial-gradient(circle at 50% 30%, #ff8d86, #d9261c 55%, #7c0f09); }
+.round svg { width: 30px; height: 30px; }
+.pill { margin: 6px 18px 0; padding: 9px; border-radius: 999px; background: linear-gradient(#e9e9e9, #6a6a6a 50%, #222); box-shadow: 0 0 0 2px #111, 0 8px 14px rgba(0,0,0,.6); }
+.lcd { border-radius: 999px; text-align: center; font-family: "Arial Black", Roboto, Arial, sans-serif; font-weight: 900; font-size: min(22vw, 12vh, 104px); line-height: 1.12; letter-spacing: .01em; color: #0a0a0a; font-variant-numeric: tabular-nums;
+  background: linear-gradient(115deg, #8d97b5 0%, #f4f6ff 22%, #aab3cf 48%, #e6e9f6 70%, #8d97b5 100%); box-shadow: inset 0 3px 8px rgba(0,0,0,.55), inset 0 -2px 4px rgba(255,255,255,.4); }
+.lcd.warn { background: linear-gradient(115deg, #b59a4a 0%, #fff1c2 22%, #d4b968 48%, #f7e6b0 70%, #b59a4a 100%); }
+.lcd.crit { background: linear-gradient(115deg, #b54a4a 0%, #ffd0cc 22%, #d96a62 48%, #ffc2bc 70%, #b54a4a 100%); color: #200; }
+
+.dial { position: relative; width: min(100%, calc(100vh - 250px)); aspect-ratio: 1; margin: 5% auto 0; }
+.ring { position: absolute; inset: 4.5%; border-radius: 50%; background: conic-gradient(from 20deg, #161616, #7c7c7c, #1c1c1c, #5d5d5d, #121212, #8a8a8a, #1a1a1a, #666, #161616); box-shadow: 0 10px 20px rgba(0,0,0,.6); }
+.ring::after { content: ""; position: absolute; inset: 5.5%; border-radius: 50%; background: radial-gradient(circle at 50% 50%, rgba(255,255,255,.07) 0 1px, transparent 1.5px) 2px 2px / 4px 4px, #262626; box-shadow: inset 0 4px 10px rgba(0,0,0,.8); }
+.hub { position: absolute; left: 50%; top: 50%; width: 36%; aspect-ratio: 1; transform: translate(-50%, -50%); border-radius: 50%; background: conic-gradient(#0e0e0e, #6a6a6a, #151515, #555, #0e0e0e); box-shadow: 0 2px 8px #000; }
+.hub::after { content: ""; position: absolute; inset: 8%; border-radius: 50%; background: #262626; box-shadow: inset 0 4px 8px #000; }
+.slot { position: absolute; width: 22%; transform: translate(-50%, -50%); }
+.slot .lab { position: absolute; bottom: 100%; left: 50%; transform: translateX(-50%); width: 170%; margin-bottom: 3px; text-align: center; font-weight: 800; font-size: clamp(13px, 4.1vw, 19px); line-height: 1.05; text-shadow: 0 2px 3px #000, 0 0 6px #000; pointer-events: none; }
+.key3d { display: block; width: 100%; aspect-ratio: 1; border-radius: 50%; border: 0; padding: 0; position: relative;
+  background: radial-gradient(circle at 50% 25%, #e8e8e8, #8b8b8b 48%, #3d3d3d); box-shadow: 0 0 0 3px #101010, 0 7px 12px rgba(0,0,0,.65), inset 0 0 0 4px rgba(255,255,255,.2); }
+.key3d::before { content: ""; position: absolute; inset: 11%; border-radius: 50%; background: radial-gradient(circle at 50% 22%, #f6f6f6, #a9a9a9 45%, #636363); box-shadow: inset 0 -4px 7px rgba(0,0,0,.35), 0 1px 0 rgba(255,255,255,.4); }
+.key3d svg { position: absolute; inset: 24%; width: 52%; height: 52%; }
+.key3d:active { transform: translateY(2px); filter: brightness(.9); }
+.key3d.green::before { background: radial-gradient(circle at 50% 22%, #b6ffe6, #22d49a 50%, #07795a); }
+.key3d.amber::before { background: radial-gradient(circle at 50% 22%, #ffe7a8, #f0b43a 50%, #946509); }
+.key3d:disabled { opacity: .45; cursor: not-allowed; }
+.badge { position: absolute; right: -4%; top: -4%; min-width: 26px; height: 26px; padding: 0 6px; border-radius: 13px; background: #E5C766; color: #1a1405; font-weight: 800; font-size: 14px; display: grid; place-items: center; box-shadow: 0 2px 4px #000; }
+.chips { margin: auto 0 0; padding: 14px 16px 18px; display: flex; justify-content: center; gap: 8px; flex-wrap: wrap; }
+.chip { font-size: 15px; background: rgba(0,0,0,.45); border: 1px solid #5a5a5a; border-radius: 999px; padding: 3px 12px; color: var(--muted); }
+.chip b { color: #fff; }
+
+/* ---- fiches ---- */
+.overlay { position: fixed; inset: 0; z-index: 20; display: flex; align-items: flex-end; justify-content: center; background: rgba(0,0,0,.72); }
+.overlay.mid { align-items: center; padding: 18px; }
+.sheet { width: 100%; max-width: 480px; max-height: 92dvh; overflow-y: auto; border-radius: 22px 22px 0 0; border: 2px solid #6a6a6a; border-bottom: 0; padding: 14px 14px 20px;
+  background: radial-gradient(circle at 50% 50%, rgba(255,255,255,.06) 0 1px, transparent 1.5px) 0 0 / 4px 4px, linear-gradient(#3a3a3a, #1d1d1d); display: flex; flex-direction: column; gap: 12px; }
+.overlay.mid .sheet { border-radius: 22px; border-bottom: 2px solid #6a6a6a; text-align: center; }
+.sheet-h { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+.sheet-h h2 { margin: 0; font-size: 20px; font-weight: 800; letter-spacing: .06em; text-transform: uppercase; }
+.sheet-h .round { width: 44px; height: 44px; flex: none; } .sheet-h .round svg { width: 22px; height: 22px; }
+.help { margin: 0; color: var(--muted); font-size: 16px; }
+.msg { border-radius: 12px; padding: 10px 12px; background: rgba(0,0,0,.4); border: 1.5px solid #6a6a6a; display: flex; flex-direction: column; gap: 8px; }
+.msg.ok { border-color: var(--ok); } .msg.bad { border-color: var(--bad); }
+.msg .big { display: flex; align-items: center; gap: 12px; text-align: left; }
+.msg .num { flex: none; width: 48px; height: 48px; border-radius: 50%; border: 3px solid var(--gold); display: grid; place-items: center; font-weight: 800; font-size: 20px; color: var(--gold); }
+.msg .what { font-size: 13px; letter-spacing: .12em; text-transform: uppercase; color: var(--muted); }
+.msg .name { font-weight: 800; font-size: 18px; }
+.digits { display: flex; justify-content: center; gap: 8px; padding: 8px; border-radius: 18px; background: linear-gradient(#e9e9e9, #6a6a6a 50%, #222); box-shadow: 0 0 0 2px #111; }
+.digit { flex: 1; max-width: 76px; height: 64px; border-radius: 12px; display: grid; place-items: center; font-family: "Arial Black", Roboto, Arial, sans-serif; font-weight: 900; font-size: 38px; color: #0a0a0a; background: linear-gradient(115deg, #8d97b5, #f4f6ff 30%, #aab3cf 60%, #e6e9f6); box-shadow: inset 0 3px 6px rgba(0,0,0,.5); }
+.pad { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+.k { min-height: 58px; border-radius: 14px; border: 0; font-weight: 900; font-size: 26px; color: #111; background: linear-gradient(#e6e6e6, #9a9a9a 55%, #6a6a6a); box-shadow: 0 3px 0 #111, inset 0 1px 0 rgba(255,255,255,.7); }
+.k:active { transform: translateY(2px); box-shadow: 0 1px 0 #111; }
+.k.ok { background: linear-gradient(#b6ffe6, #22d49a 55%, #07795a); }
+.seg { display: flex; flex-wrap: wrap; gap: 8px; }
+.seg button { border-radius: 12px; border: 2px solid #555; background: rgba(0,0,0,.35); padding: 9px 12px; min-height: 46px; text-align: left; font-weight: 600; }
+.seg button[aria-pressed="true"] { border-color: var(--gold); box-shadow: inset 0 0 0 1px var(--gold); }
+.seg .n { color: var(--gold); font-weight: 800; margin-right: 6px; }
+.objs { display: grid; grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); gap: 10px; }
+.obj { border-radius: 12px; border: 2px solid #555; background: rgba(0,0,0,.35); padding: 10px; display: flex; flex-direction: column; align-items: flex-start; gap: 8px; min-height: 92px; text-align: left; }
+.obj[aria-pressed="true"] { border-color: #FF6B5E; box-shadow: inset 0 0 0 1px #FF6B5E; }
+.val { width: 40px; height: 40px; border-radius: 50%; background: #B3342A; display: grid; place-items: center; font-weight: 800; font-size: 18px; }
+.sum { text-align: center; font-size: 20px; color: var(--muted); } .sum b { color: var(--gold); font-size: 30px; }
+.empty { color: var(--muted); text-align: center; padding: 22px 8px; border: 1.5px dashed #666; border-radius: 12px; }
+.hint { background: rgba(0,0,0,.35); border: 1.5px solid #5a5a5a; border-radius: 14px; padding: 12px; display: flex; flex-direction: column; gap: 10px; }
+.hint h3 { margin: 0; font-size: 16px; font-weight: 800; color: var(--gold); display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.hint p { margin: 0; }
+.hint .read { border-left: 3px solid var(--ok); padding-left: 10px; }
+.hint .lv { font-size: 12px; letter-spacing: .12em; text-transform: uppercase; color: var(--ok); font-weight: 700; }
+.hint .tag { font-size: 11px; letter-spacing: .1em; text-transform: uppercase; background: var(--gold); color: #1a1405; border-radius: 999px; padding: 2px 10px; }
+.btn { border: 0; border-radius: 12px; min-height: 50px; padding: 0 16px; font-weight: 800; font-size: 16px; letter-spacing: .03em; color: #fff; background: linear-gradient(#6a6a6a, #3a3a3a); box-shadow: 0 3px 0 #111; }
+.btn.go { color: #05231A; background: linear-gradient(#7BFFD0, #14C08A 60%, #0A8A62); }
+.btn.danger { color: #fff; background: linear-gradient(#ff7a70, #cf2a20 60%, #8a130c); }
+.card { display: flex; align-items: center; gap: 12px; background: rgba(0,0,0,.35); border: 1px solid #555; border-radius: 12px; padding: 8px 12px; text-align: left; }
+.card .num { flex: none; width: 42px; height: 42px; border-radius: 50%; display: grid; place-items: center; font-weight: 800; border: 3px solid #4CB59B; }
+.card.object .num { border-color: #E7746A; } .card.machine .num { border-color: #E5C766; } .card.text .num { border-color: #aaa; } .card.trap .num { border-color: #FF6B5E; }
+.card .name { font-weight: 800; } .card .what { font-size: 13px; color: var(--muted); letter-spacing: .1em; text-transform: uppercase; }
+.stack { display: flex; flex-direction: column; gap: 8px; }
+.sheet h2.big { font-family: var(--display); font-size: 30px; color: var(--gold); text-transform: none; letter-spacing: 0; margin: 0; }
+.stars { font-size: 38px; letter-spacing: 6px; color: var(--gold); } .stars .off { color: #555; }
+.stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+.stats div { background: rgba(0,0,0,.4); border: 1px solid #555; border-radius: 12px; padding: 10px 4px; }
+.stats b { display: block; font-size: 22px; font-variant-numeric: tabular-nums; } .stats span { font-size: 14px; color: var(--muted); }
+@keyframes shake { 0%,100% { transform: translateX(0); } 25% { transform: translateX(-8px); } 75% { transform: translateX(8px); } }
+.shake { animation: shake .3s 2; }
+
+.tip { flex: 1 0 100%; margin: 0 4px 8px; padding: 10px 12px; border-radius: 12px; background: rgba(0,0,0,.45); border: 1.5px solid var(--gold); font-size: 15px; line-height: 1.4; text-align: left; color: #eee; }
+.tip b { color: var(--gold); }
+/* ---- paysage (téléphone tourné) ---- */
+@media (orientation: landscape) and (max-height: 560px) {
+  .app { max-width: 980px; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); grid-template-rows: auto auto 1fr; align-items: start; column-gap: 12px; padding-left: env(safe-area-inset-left); padding-right: env(safe-area-inset-right); }
+  .app > .home { grid-column: 1 / -1; min-height: 100vh; }
+  .app > .bar { grid-column: 1; grid-row: 1; padding-top: 10px; }
+  .app > .pill { grid-column: 1; grid-row: 2; margin-top: 10px; }
+  .app > .chips { grid-column: 1; grid-row: 3; margin: 0; padding: 14px 8px; align-self: center; }
+  .app > .dial { grid-column: 2; grid-row: 1 / span 3; width: min(100%, calc(100vh - 40px)); margin: 22px auto 8px; align-self: center; }
+  .sheet { max-width: 760px; padding: 8px 12px 10px; }
+  .sheet .help { font-size: 14px; }
+  .sheet-h .round { width: 38px; height: 38px; }
+  .sheet-h h2 { font-size: 17px; }
+  .digit { height: 42px; font-size: 28px; max-width: 60px; }
+  .digits { padding: 5px; }
+  .pad { gap: 5px; }
+  .k { min-height: 38px; font-size: 22px; }
+  .tip { font-size: 13px; padding: 6px 10px; }
+  .sheet { max-height: 96vh; overflow-y: auto; }
+}
+@media (prefers-reduced-motion: reduce) { .shake { animation: none; } }
+@media (max-height: 700px) { .home .intro { display: none; } .steps li { padding: 5px 9px; font-size: 14px; } }
+.story { background: rgba(0,0,0,.6); border: 1px solid #5a5a5a; border-radius: 14px; padding: 12px 14px; display: flex; flex-direction: column; gap: 8px; font-family: "Crimson Pro", Georgia, "Times New Roman", serif; font-size: 17px; line-height: 1.32; color: #EFE8D6; }
+.story p { margin: 0; text-shadow: none; color: #EFE8D6; }
+.story .date { font-family: var(--sans); font-size: 12px; letter-spacing: .14em; text-transform: uppercase; color: var(--gold); }
+.story .goal { color: #fff; font-weight: 600; }
+.how { background: rgba(0,0,0,.45); border: 1px solid #555; border-radius: 12px; padding: 0 10px; }
+.how summary { cursor: pointer; padding: 11px 2px; font-weight: 700; color: var(--gold); letter-spacing: .04em; list-style-position: inside; }
+.how .steps { padding-bottom: 10px; }
+.how .steps li { background: transparent; border: 0; padding: 4px 0; }
+@media (max-height: 700px) { .story { font-size: 15.5px; padding: 10px 12px; gap: 6px; } }
+
+/* Fond du manoir, embarqué hors ligne */
+body { background: #101820; }
+body::before { content: ""; position: fixed; inset: 0; pointer-events: none; background: linear-gradient(rgba(5,10,16,.60),rgba(5,10,16,.78)), url("manoir-fond.jpg") center center / cover no-repeat; }
+.app { isolation: isolate; }
+.home::before { background: #0b1018 url("manoir-fond.jpg") center center / cover no-repeat; }
+
+/* Interface gothique responsive */
+:root { --gold:#e9c78d; --text:#fff1db; }
+body::before { background-image:linear-gradient(rgba(3,8,14,.18),rgba(3,8,14,.78)),url("manoir-fond.jpg"); }
+.app { max-width:600px; }
+button.cta,button.btn,button.k,button.round,button.obj, .seg button,.gothic-key,.pill,.game-title { position:relative; border:2px solid #b38a50; border-radius:9px; color:#fff0d5; background:linear-gradient(125deg,#352b24,#100e0d 48%,#29201b); box-shadow:inset 0 0 0 2px #513a25,inset 0 0 12px #000,0 4px 9px #0009; }
+button.cta::after,button.btn::after,button.k::after,button.round::after,button.obj::after,.seg button::after,.gothic-key::after,.pill::after,.game-title::after { content:""; position:absolute; inset:0; pointer-events:none; background:url("blood-trim.svg") top right / 100% 100% no-repeat; border-radius:inherit; }
+button:disabled { opacity:.45; }
+button[aria-pressed="true"] { outline:2px solid var(--gold); }
+.round svg [fill="#0b0b0b"],.gothic-key svg [fill="#0b0b0b"],.round svg [fill="#2a2a2a"] { fill:#f1d7a7; }
+.round svg [stroke="#0b0b0b"],.gothic-key svg [stroke="#0b0b0b"] { stroke:#f1d7a7; }
+.game-title { margin:12px 18px; padding:13px 8px; text-align:center; font-family:Georgia,serif; font-size:clamp(23px,6vw,36px); line-height:1.08; text-transform:uppercase; text-shadow:0 2px 4px black; }
+.pill { margin: clamp(20px,16vh,160px) 24px 12px; padding:6px; }
+.lcd,.lcd.warn,.lcd.crit { border-radius:5px; background:#130c0c; color:#ff4c40; font-family:Georgia,serif; font-size:clamp(48px,15vw,84px); text-shadow:0 0 12px #d00000; box-shadow:inset 0 0 12px #000; }
+.lcd.warn { color:#ffad65; } .lcd.crit { color:#ff2525; }
+.gothic-menu { display:grid; grid-template-columns:repeat(6,minmax(0,1fr)); gap:10px; padding:0 12px; }
+.gothic-key { grid-column:span 2; min-height:78px; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:4px; padding:8px 3px; font-family:Georgia,serif; font-size:clamp(13px,3.8vw,19px); font-weight:bold; }
+.gothic-key svg { width:32px;height:32px; }
+.gothic-key.wide { grid-column:span 3; }
+.gothic-key .badge { top:3px;right:3px; }
+.chips { margin-top:0; }
+.sheet { background:linear-gradient(#30231d,#100d0d); border-color:#b38a50; }
+.sheet-h h2 { color:var(--gold); font-family:Georgia,serif; }
+@media (orientation:landscape) and (max-height:560px) { .app { max-width:980px; grid-template-rows:auto auto 1fr; } .app>.game-title { grid-column:1;grid-row:2;margin:8px 16px; } .app>.pill { grid-column:1;grid-row:3; margin:10px 16px; align-self:start; } .app>.gothic-menu { grid-column:2;grid-row:1 / span 3; padding-top:12px; } .app>.chips { grid-column:1 / -1;grid-row:4; } .gothic-key { min-height:58px; } .gothic-key svg {width:24px;height:24px;} }
+.app-version { display:block; font: 12px/1.4 system-ui,sans-serif; letter-spacing:1px; color:#e9c78d; text-align:center; text-shadow:0 1px 4px #000; margin:5px 0; text-transform:none; }
+
+/* Fenetres adaptatives : hors du placement implicite de la grille paysage. */
+.app > .overlay, .app > .overlay.mid {
+  position: fixed; inset: 0; grid-area: auto; width: 100%; height: 100%;
+  display: flex; align-items: center; justify-content: center;
+  padding: 10px;
+  padding: calc(10px + env(safe-area-inset-top)) calc(10px + env(safe-area-inset-right)) calc(10px + env(safe-area-inset-bottom)) calc(10px + env(safe-area-inset-left));
+  overflow: hidden;
+}
+.overlay > .sheet, .overlay.mid > .sheet {
+  min-height: 0; min-width: 0; max-height: 100%; margin: 0;
+  flex: 0 1 auto; overflow-y: auto; overscroll-behavior: contain;
+  border: 2px solid #b38a50; border-radius: 16px;
+}
+.overlay > .sheet > * { flex-shrink: 0; }
+.overlay .sheet-h { position: sticky; top: -1px; z-index: 2; background: #30231d; padding: 4px 0; }
+@media (orientation: landscape) {
+  .overlay > .sheet { max-width: 760px; padding: 8px 12px 12px; gap: 8px; }
+}
+
+
+/* V1.1.6 — décor gothique, éléments interactifs indépendants */
+:root{--gold:#e5c28a;--text:#fff1d9;--muted:#d4c2aa;--sans:Georgia,serif;--display:Georgia,serif}
+html{background:#09090e}body{font-family:Georgia,serif;background:#09090e}body::before{background:linear-gradient(90deg,#09070a66,#09070ad9 25%,#09070ac9 75%,#09070a55),url('salon-gauche.webp') left center/auto 100% no-repeat,url('salon-droite.webp') right center/auto 100% no-repeat,url('manoir-fond.jpg') center/cover no-repeat}
+.app{display:flex;flex-direction:column;max-width:1100px;width:100%;min-height:100vh;min-height:100dvh;padding:8px 14px 52px;gap:8px;align-items:stretch}
+.home{min-height:0;flex:1;align-items:center;justify-content:center;text-align:center;padding:8px 0;gap:10px;width:100%}.home::before,.home::after{display:none}.home h1,.game-title{margin:0 auto;width:min(760px,100%);padding:0;background:none;border:0;box-shadow:none;text-transform:none}.home h1 img,.game-title img{display:block;width:100%;max-height:19vh;object-fit:contain;mask-image:linear-gradient(to bottom,#000 85%,transparent);-webkit-mask-image:linear-gradient(to bottom,#000 85%,transparent)}.game-title img{max-height:15vh}.game-title::after{display:none}.app-version{font-size:11px;margin:2px 0}.story{width:min(720px,100%);padding:10px 16px;background:linear-gradient(145deg,#170e10ee,#0c1017e8);border:1px solid #a87c48;border-radius:6px;box-shadow:inset 0 0 0 3px #241b18,0 6px 24px #0008;font-size:clamp(13px,2.4vh,18px);line-height:1.35;gap:7px}.story p{color:#f4dfbf}.story .date{font-family:Georgia,serif;letter-spacing:.1em}.home .cta{width:min(430px,100%);min-height:44px;text-transform:none}.home .how{width:min(720px,100%);background:#100d12b8;border-color:#765b3b}.listen{min-height:32px;font-size:13px;width:fit-content;margin:auto}.listen svg{width:18px;height:18px}
+.app>.bar{position:relative;display:flex;justify-content:flex-end;gap:8px;padding:0;min-height:34px}.bar .round{width:36px;height:36px;border-radius:6px}.bar .round svg{width:20px;height:20px}.app>.pill{width:min(280px,70%);margin:0 auto 6px;padding:3px;background:#100b0d;box-shadow:0 3px 15px #0008;border:1px solid #c09a5e}.lcd,.lcd.warn,.lcd.crit{font-size:clamp(34px,7vh,65px);background:#110d11;color:#efd29b;text-shadow:0 2px 8px #000;box-shadow:none}.lcd.warn{color:#ffc474}.lcd.crit{color:#ff766a}.pill::after{display:none}
+.gothic-menu{width:min(900px,100%);margin:auto auto 0;padding:0;gap:8px;grid-template-columns:repeat(6,minmax(0,1fr))}.gothic-key{min-height:52px;flex-direction:row;gap:7px;font-size:clamp(12px,2.5vh,18px);padding:6px}.gothic-key svg{width:24px;height:24px;flex:none}.gothic-key span{overflow-wrap:anywhere}.gothic-key.wide{grid-column:span 2}.chips{margin:0;padding:4px 0;gap:5px}.tip{font-size:13px;max-width:720px;margin:0 auto 4px;line-height:1.25;background:#0d0a11d9;border:1px solid #84623a}.chip{font-size:12px;border-color:#78613c}
+button.cta,button.btn,button.k,button.round,button.obj,.seg button,.gothic-key{border:1px solid #c09a5e;border-radius:5px;background:linear-gradient(145deg,#432421,#150e13 60%,#21171b);color:#f8dfb5;box-shadow:inset 0 0 0 2px #65442b66,0 3px 12px #0007}button.cta.alt{background:linear-gradient(#2c2930,#100f17)}button.cta::after,button.btn::after,button.k::after,button.round::after,button.obj::after,.seg button::after,.gothic-key::after{display:none}
+.app>.overlay,.app>.overlay.mid{background:#050409b8;padding:12px;align-items:center;justify-content:center}.overlay>.sheet,.overlay.mid>.sheet{width:min(430px,100%);max-width:430px;max-height:100%;border:1px solid #c9a16a;border-radius:8px;background:linear-gradient(150deg,#24181d,#0e0e16 70%);box-shadow:inset 0 0 0 3px #573c2b88,0 10px 35px #000c;padding:12px;gap:8px}.sheet-h{background:#1b141b!important}.sheet-h h2,.sheet h2.big{font-family:Georgia,serif;text-transform:none;color:#f2d3a0;font-size:clamp(18px,4vh,25px)}.sheet .help{font-size:14px;color:#e3cfb2}.sheet .round{width:32px;height:32px}.sheet .round svg{width:18px;height:18px}.sheet .msg,.sheet .empty{background:#110c12;border-color:#8f7048}.digits{background:#120d14;box-shadow:none;padding:4px;border:1px solid #81633d}.digit{background:#281c21;color:#f3d9ac;box-shadow:none;height:42px;font-size:28px}.pad{gap:5px}.k{min-height:38px}.sheet button.btn{min-height:38px}.sheet .stats div{border-color:#8f7048}.sheet .stars{font-size:25px}
+#enigm-return{background:linear-gradient(#3b211e,#140e13)!important;border-color:#c09a5e!important;font-family:Georgia,serif!important;color:#f8dfb5!important;z-index:10!important}
+@media(orientation:portrait){body::before{background:linear-gradient(#08070bd0,#08070bb0),url('manoir-fond.jpg') center/cover no-repeat}.app{max-width:650px;padding-inline:12px;gap:12px}.home{gap:14px}.home h1 img{max-height:none}.game-title img{max-height:18vh}.gothic-menu{grid-template-columns:repeat(2,minmax(0,1fr));margin:12px auto}.gothic-key,.gothic-key.wide{grid-column:span 1;min-height:54px}.story{font-size:clamp(14px,3.8vw,18px)}.chips{margin-top:0}}
+@media(orientation:landscape) and (max-height:450px){.app{gap:3px;padding:4px 10px 36px}.home{gap:4px;padding:0}.home h1 img{max-height:16vh}.story{font-size:12px;padding:5px 10px;gap:3px;line-height:1.2}.home .cta{min-height:32px;font-size:15px}.home .how summary{padding:4px}.game-title img{max-height:12vh}.app-version{font-size:9px}.app>.bar{min-height:28px}.bar .round{width:30px;height:30px}.lcd,.lcd.warn,.lcd.crit{font-size:32px}.gothic-menu{gap:5px}.gothic-key,.gothic-key.wide{min-height:35px;font-size:12px;padding:4px}.gothic-key svg{width:18px;height:18px}.tip{font-size:11px;padding:4px}.chips{padding:0}.overlay>.sheet{padding:8px;gap:5px}.sheet .k{min-height:30px}.sheet .digit{height:32px}.sheet .help{font-size:12px}}
+</style><style>
+/* ENIGM V2.7 — adaptation portrait */
+@media(orientation:portrait){.app{width:100%;max-width:600px;min-width:0;padding-bottom:58px}.home{padding:18px 14px 60px}.pill{margin:24px 16px 12px}.gothic-menu{gap:8px;padding:0 8px}.gothic-key{min-height:74px;font-size:clamp(12px,3.8vw,19px)}.overlay>.sheet{width:100%;max-width:100%;overflow-x:hidden}.sheet button{min-width:0;overflow-wrap:anywhere}}
+</style>
+<style>.home h1 img,.game-title img{mask-image:none!important;-webkit-mask-image:none!important;object-fit:contain!important;height:auto}.home h1 img{max-height:19vh}.game-title img{max-height:14vh}.overlay,.overlay.mid{align-items:center!important;justify-content:center!important;padding:12px!important;background:#050409c9!important;box-sizing:border-box}.overlay>.sheet,.overlay.mid>.sheet{width:min(420px,100%)!important;max-width:420px!important;max-height:calc(100dvh - 24px)!important;overflow:auto;border:1px solid #c9a16a!important;border-radius:8px!important;background:linear-gradient(150deg,#24181d,#0e0e16 70%)!important;box-shadow:inset 0 0 0 3px #573c2b88,0 10px 35px #000c;padding:12px}.overlay[hidden]{display:none!important}#return-layer{z-index:2147483647} @media(orientation:portrait){.home h1 img{max-height:16vh}.app>.pill{margin-inline:auto}}</style><style>.app>.overlay{z-index:100}.sheet .pad{grid-template-columns:repeat(4,minmax(0,1fr));gap:5px}.sheet .k{min-height:44px;touch-action:manipulation}.sheet .digits{flex-shrink:0}.sheet .k:disabled{opacity:.5}@media(orientation:landscape) and (max-height:450px){.sheet .k{min-height:32px}.sheet .digits{padding:3px}.sheet .digit{height:30px}}</style><link rel="stylesheet" href="manoir-v185.css"><link rel="stylesheet" href="modal-v192.css"><link rel="stylesheet" href="paves-v195.css"><link rel="stylesheet" href="gothique-v196.css"><link rel="stylesheet" href="foyer-v201.css"><link rel="stylesheet" href="chauves-souris-v202.css"><link rel="stylesheet" href="ambiance-v212.css"><link rel="stylesheet" href="araignee-v215.css"></head>
+<body>
+<div id="manoir-fenetre-gauche" aria-hidden="true"></div>
+<div id="manoir-fenetre-haute" aria-hidden="true"></div>
+<div id="manoir-lampe-entree" aria-hidden="true"></div>
+<div id="manoir-chauves-souris" aria-hidden="true"><svg viewBox="0 0 1672 941" xmlns="http://www.w3.org/2000/svg" focusable="false">
+<g transform="translate(875 110)"><g class="bat-flight" style="animation-delay:0.8s;animation-duration:12.7s"><g transform="scale(1.05)"><g class="bat-wing bat-left" style="animation-delay:-0.000s"><path d="M-2 0 Q-10 -12 -32 -12 Q-24 -6 -24 6 Q-19 0 -12 10 Q-10 4 -4 9 L-1 5Z"/></g><g class="bat-wing bat-right" style="animation-delay:-0.000s"><path d="M2 0 Q10 -12 32 -12 Q24 -6 24 6 Q19 0 12 10 Q10 4 4 9 L1 5Z"/></g><path d="M-5 -2 L-5 -9 L-1 -5 L1 -5 L5 -9 L5 -2 Q8 3 2 11 L0 8 L-2 11 Q-8 3 -5 -2Z"/></g></g></g>
+<g transform="translate(925 77)"><g class="bat-flight" style="animation-delay:1.5s;animation-duration:12.7s"><g transform="scale(0.78)"><g class="bat-wing bat-left" style="animation-delay:-0.057s"><path d="M-2 0 Q-10 -12 -32 -12 Q-24 -6 -24 6 Q-19 0 -12 10 Q-10 4 -4 9 L-1 5Z"/></g><g class="bat-wing bat-right" style="animation-delay:-0.057s"><path d="M2 0 Q10 -12 32 -12 Q24 -6 24 6 Q19 0 12 10 Q10 4 4 9 L1 5Z"/></g><path d="M-5 -2 L-5 -9 L-1 -5 L1 -5 L5 -9 L5 -2 Q8 3 2 11 L0 8 L-2 11 Q-8 3 -5 -2Z"/></g></g></g>
+<g transform="translate(950 150)"><g class="bat-flight" style="animation-delay:2.1s;animation-duration:12.7s"><g transform="scale(0.9)"><g class="bat-wing bat-left" style="animation-delay:-0.114s"><path d="M-2 0 Q-10 -12 -32 -12 Q-24 -6 -24 6 Q-19 0 -12 10 Q-10 4 -4 9 L-1 5Z"/></g><g class="bat-wing bat-right" style="animation-delay:-0.114s"><path d="M2 0 Q10 -12 32 -12 Q24 -6 24 6 Q19 0 12 10 Q10 4 4 9 L1 5Z"/></g><path d="M-5 -2 L-5 -9 L-1 -5 L1 -5 L5 -9 L5 -2 Q8 3 2 11 L0 8 L-2 11 Q-8 3 -5 -2Z"/></g></g></g>
+<g transform="translate(905 125)"><g class="bat-flight" style="animation-delay:2.8s;animation-duration:12.7s"><g transform="scale(0.65)"><g class="bat-wing bat-left" style="animation-delay:-0.171s"><path d="M-2 0 Q-10 -12 -32 -12 Q-24 -6 -24 6 Q-19 0 -12 10 Q-10 4 -4 9 L-1 5Z"/></g><g class="bat-wing bat-right" style="animation-delay:-0.171s"><path d="M2 0 Q10 -12 32 -12 Q24 -6 24 6 Q19 0 12 10 Q10 4 4 9 L1 5Z"/></g><path d="M-5 -2 L-5 -9 L-1 -5 L1 -5 L5 -9 L5 -2 Q8 3 2 11 L0 8 L-2 11 Q-8 3 -5 -2Z"/></g></g></g>
+<g transform="translate(970 100)"><g class="bat-flight" style="animation-delay:3.3s;animation-duration:12.7s"><g transform="scale(0.72)"><g class="bat-wing bat-left" style="animation-delay:-0.228s"><path d="M-2 0 Q-10 -12 -32 -12 Q-24 -6 -24 6 Q-19 0 -12 10 Q-10 4 -4 9 L-1 5Z"/></g><g class="bat-wing bat-right" style="animation-delay:-0.228s"><path d="M2 0 Q10 -12 32 -12 Q24 -6 24 6 Q19 0 12 10 Q10 4 4 9 L1 5Z"/></g><path d="M-5 -2 L-5 -9 L-1 -5 L1 -5 L5 -9 L5 -2 Q8 3 2 11 L0 8 L-2 11 Q-8 3 -5 -2Z"/></g></g></g>
+</svg></div>
+<div id="manoir-lumieres" aria-hidden="true"><div class="portrait-yeux"></div><div class="scene-ombre"></div><div id="manoir-crane" aria-hidden="true"></div><div id="manoir-araignee" aria-hidden="true"><svg viewBox="0 0 1672 941" xmlns="http://www.w3.org/2000/svg" focusable="false"><defs><radialGradient id="araignee-corps" cx="32%" cy="24%" r="78%"><stop stop-color="#78503a"/><stop offset=".38" stop-color="#32211b"/><stop offset="1" stop-color="#0c0807"/></radialGradient><radialGradient id="araignee-ombre"><stop stop-color="#140a04" stop-opacity=".55"/><stop offset="1" stop-color="#140a04" stop-opacity="0"/></radialGradient></defs><g class="araignee-trajet"><g transform="scale(.86)"><ellipse cx="0" cy="5" rx="25" ry="15" fill="url(#araignee-ombre)"/><g fill="none" stroke-linecap="round" stroke-linejoin="round"><g transform="translate(-9 0)"><g class="patte pas-0"><path d="M0 0 Q-8.0 -8.4 -13.8 -9.0 L-16 -12" stroke="#160e0a" stroke-width="2.7"/><path d="M0 0 Q-8.0 -8.4 -13.8 -9.0 L-16 -12" stroke="#63442e" stroke-width=".65"/></g></g><g transform="translate(-3 0)"><g class="patte pas-1"><path d="M0 0 Q-5.4 -15.4 -9.4 -16.5 L-14 -22" stroke="#160e0a" stroke-width="2.7"/><path d="M0 0 Q-5.4 -15.4 -9.4 -16.5 L-14 -22" stroke="#63442e" stroke-width=".65"/></g></g><g transform="translate(3 0)"><g class="patte pas-0"><path d="M0 0 Q3.8 -15.4 6.6 -16.5 L9 -22" stroke="#160e0a" stroke-width="2.7"/><path d="M0 0 Q3.8 -15.4 6.6 -16.5 L9 -22" stroke="#63442e" stroke-width=".65"/></g></g><g transform="translate(9 0)"><g class="patte pas-1"><path d="M0 0 Q8.0 -7.7 13.8 -8.2 L16 -11" stroke="#160e0a" stroke-width="2.7"/><path d="M0 0 Q8.0 -7.7 13.8 -8.2 L16 -11" stroke="#63442e" stroke-width=".65"/></g></g><g transform="translate(-9 0)"><g class="patte pas-1"><path d="M0 0 Q-8.0 8.4 -13.8 9.0 L-16 12" stroke="#160e0a" stroke-width="2.7"/><path d="M0 0 Q-8.0 8.4 -13.8 9.0 L-16 12" stroke="#63442e" stroke-width=".65"/></g></g><g transform="translate(-3 0)"><g class="patte pas-0"><path d="M0 0 Q-5.4 15.4 -9.4 16.5 L-14 22" stroke="#160e0a" stroke-width="2.7"/><path d="M0 0 Q-5.4 15.4 -9.4 16.5 L-14 22" stroke="#63442e" stroke-width=".65"/></g></g><g transform="translate(3 0)"><g class="patte pas-1"><path d="M0 0 Q3.8 15.4 6.6 16.5 L9 22" stroke="#160e0a" stroke-width="2.7"/><path d="M0 0 Q3.8 15.4 6.6 16.5 L9 22" stroke="#63442e" stroke-width=".65"/></g></g><g transform="translate(9 0)"><g class="patte pas-0"><path d="M0 0 Q8.0 7.7 13.8 8.2 L16 11" stroke="#160e0a" stroke-width="2.7"/><path d="M0 0 Q8.0 7.7 13.8 8.2 L16 11" stroke="#63442e" stroke-width=".65"/></g></g></g><ellipse cx="-8" cy="0" rx="12" ry="9" fill="url(#araignee-corps)" stroke="#1c130e" stroke-width=".8"/><ellipse cx="7" cy="0" rx="7.6" ry="6.4" fill="url(#araignee-corps)"/><path d="M13 -3l3 -2m-3 8l3 2" stroke="#2b1c12" stroke-width="1.5" stroke-linecap="round"/><circle cx="11" cy="-2" r=".75" fill="#b27c4c"/><circle cx="11" cy="2" r=".75" fill="#b27c4c"/></g></g></svg></div><div class="lumiere foyer-ombre"></div><div class="lumiere foyer"></div><div class="lumiere bougie-ombre-1"></div><div class="lumiere bougie-1"></div><div class="lumiere bougie-ombre-2"></div><div class="lumiere bougie-2"></div><div class="lumiere bougie-ombre-3"></div><div class="lumiere bougie-3"></div></div>
+<div class="app" id="app"></div>
+<div id="modal-root"></div>
+<dialog id="coffre-video-dialog" aria-label="Animation du code" style="position:fixed;inset:0;width:100%;height:100%;max-width:none;max-height:none;box-sizing:border-box;margin:0;padding:0;border:0;background:#000;overflow:hidden">
+  <video id="coffre-video" playsinline preload="none" style="display:block;width:100%;height:100%;object-fit:contain;background:#000"></video>
+</dialog>
+<audio id="manoir-porte-reelle" preload="auto" hidden><source src="porte-35.mp3" type="audio/mpeg"><source src="porte-35.ogg" type="audio/ogg"></audio>
+<script>
+(function () {
+  var ICON = {"play": "<polygon points=\"15,9 40,24 15,39\" fill=\"#0b0b0b\"/>", "pause": "<rect x=\"12\" y=\"10\" width=\"9\" height=\"28\" rx=\"2\" fill=\"#0b0b0b\"/><rect x=\"27\" y=\"10\" width=\"9\" height=\"28\" rx=\"2\" fill=\"#0b0b0b\"/>", "bulb": "<g fill=\"none\" stroke=\"#0b0b0b\" stroke-width=\"3.4\" stroke-linecap=\"round\"><circle cx=\"24\" cy=\"20\" r=\"9\"/><path d=\"M20 33h8M21 38h6\"/><path d=\"M24 4v4M8 10l3 3M40 10l-3 3M4 21h4M40 21h4\"/></g><path d=\"M21 28q1-6 3-7q2 1 3 7\" fill=\"none\" stroke=\"#0b0b0b\" stroke-width=\"2.6\"/>", "lock": "<path d=\"M15 22v-6a9 9 0 0 1 18 0v6\" fill=\"none\" stroke=\"#0b0b0b\" stroke-width=\"5\"/><rect x=\"9\" y=\"21\" width=\"30\" height=\"21\" rx=\"3\" fill=\"#0b0b0b\"/><circle cx=\"24\" cy=\"29\" r=\"3.6\" fill=\"#9a9a9a\"/><path d=\"M22.4 31h3.2l1 7h-5.2z\" fill=\"#9a9a9a\"/>", "skull": "<path d=\"M24 5C13 5 7 12 7 21c0 6 3 9 7 11v7h5v-3h3v3h4v-3h3v3h5v-7c4-2 7-5 7-11C41 12 35 5 24 5z\" fill=\"#0b0b0b\"/><circle cx=\"17\" cy=\"22\" r=\"5\" fill=\"#8d8d8d\"/><circle cx=\"31\" cy=\"22\" r=\"5\" fill=\"#8d8d8d\"/><path d=\"M24 27l-3 5h6z\" fill=\"#8d8d8d\"/>", "magnifier": "<circle cx=\"20\" cy=\"20\" r=\"12\" fill=\"none\" stroke=\"#0b0b0b\" stroke-width=\"5\"/><path d=\"M29 29l13 13\" stroke=\"#0b0b0b\" stroke-width=\"7\" stroke-linecap=\"round\"/><path d=\"M13 16q3-5 8-5\" fill=\"none\" stroke=\"#0b0b0b\" stroke-width=\"2.5\" stroke-linecap=\"round\"/>", "gear": "<g fill=\"#0b0b0b\"><circle cx=\"24\" cy=\"24\" r=\"14\"/><rect x=\"20\" y=\"3\" width=\"8\" height=\"10\" rx=\"1.5\" transform=\"rotate(0 24 24)\"/><rect x=\"20\" y=\"3\" width=\"8\" height=\"10\" rx=\"1.5\" transform=\"rotate(45 24 24)\"/><rect x=\"20\" y=\"3\" width=\"8\" height=\"10\" rx=\"1.5\" transform=\"rotate(90 24 24)\"/><rect x=\"20\" y=\"3\" width=\"8\" height=\"10\" rx=\"1.5\" transform=\"rotate(135 24 24)\"/><rect x=\"20\" y=\"3\" width=\"8\" height=\"10\" rx=\"1.5\" transform=\"rotate(180 24 24)\"/><rect x=\"20\" y=\"3\" width=\"8\" height=\"10\" rx=\"1.5\" transform=\"rotate(225 24 24)\"/><rect x=\"20\" y=\"3\" width=\"8\" height=\"10\" rx=\"1.5\" transform=\"rotate(270 24 24)\"/><rect x=\"20\" y=\"3\" width=\"8\" height=\"10\" rx=\"1.5\" transform=\"rotate(315 24 24)\"/></g><circle cx=\"24\" cy=\"24\" r=\"6\" fill=\"#9a9a9a\"/>", "eye": "<path d=\"M3 24Q24 4 45 24Q24 44 3 24z\" fill=\"none\" stroke=\"#0b0b0b\" stroke-width=\"4.5\" stroke-linejoin=\"round\"/><circle cx=\"24\" cy=\"24\" r=\"9\" fill=\"#0b0b0b\"/><circle cx=\"27\" cy=\"21\" r=\"3.2\" fill=\"#9a9a9a\"/>", "wrench": "<path d=\"M33 6a10 10 0 0 0-9 13L7 36a4 4 0 0 0 5 5l17-17a10 10 0 0 0 13-9l-7 5-5-1-1-5z\" fill=\"#2a2a2a\" stroke=\"#0b0b0b\" stroke-width=\"1.5\" stroke-linejoin=\"round\"/>", "sound": "<path d=\"M6 18h8l10-9v30l-10-9H6z\" fill=\"#0b0b0b\"/><path d=\"M31 17q6 7 0 14M36 12q10 12 0 24\" fill=\"none\" stroke=\"#0b0b0b\" stroke-width=\"3.6\" stroke-linecap=\"round\"/>", "mute": "<path d=\"M6 18h8l10-9v30l-10-9H6z\" fill=\"#0b0b0b\"/><path d=\"M31 18l12 12M43 18L31 30\" stroke=\"#0b0b0b\" stroke-width=\"4.5\" stroke-linecap=\"round\"/>", "x": "<path d=\"M12 12l24 24M36 12L12 36\" stroke=\"#0b0b0b\" stroke-width=\"8\" stroke-linecap=\"round\"/>"};
+  ICON.key185='<g fill="none" stroke="#f1d7a7" stroke-width="3.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="32" cy="15" r="9"/><path d="M25 22L7 40m6-6 5 5m1-11 5 5"/></g>'; ICON.rings185='<g fill="none" stroke="#f1d7a7" stroke-width="3.4"><circle cx="17" cy="24" r="12"/><circle cx="31" cy="24" r="12"/></g>';
+  ICON.cards = '<g fill="none" stroke="#f1d7a7" stroke-width="3"><rect x="15" y="7" width="23" height="34" rx="3"/><rect x="7" y="10" width="23" height="34" rx="3" transform="rotate(-15 18 27)"/></g>';
+  ICON.trash = '<g fill="none" stroke="#f1d7a7" stroke-width="3" stroke-linecap="round"><path d="M8 12h32M18 12V7h12v5M12 12l3 30h18l3-30M20 19v15M28 19v15"/></g>';
+  function ico(n) { return '<svg viewBox="0 0 48 48" aria-hidden="true">' + ICON[n] + '</svg>'; }
+
+  /*DATA_START*/
+  var TOTAL = 45 * 60 * 1000;
+  var CODE_PENALTY = 60 * 1000;
+  var TRAP_PENALTY = 3 * 60 * 1000;
+  var HINT_COST = [1, 2, 3].map(function (m) { return m * 60 * 1000; });
+  var LEVEL_NAME = ["Un coup de pouce", "Plus précis", "La solution"];
+
+  // k : scene | object | machine | text | trap ; v : valeur d'un objet combinable
+  var CARDS = {
+    1:  { t: "Hall d'entrée", k: 'scene' },
+    2:  { t: "Salle à manger", k: 'scene' },
+    3:  { t: "Bibliothèque", k: 'scene' },
+    4:  { t: "Grand escalier", k: 'text' },
+    5:  { t: "Horloge du hall", k: 'text' },
+    6:  { t: "Corps de l'agent", k: 'scene' },
+    7:  { t: "Lampe torche", k: 'object', v: 3 },
+    8:  { t: "Radio brisée", k: 'object', v: 7 },
+    9:  { t: "La table dressée", k: 'text' },
+    10: { t: "Portrait et coffre", k: 'machine' },
+    11: { t: "Porte de service", k: 'text' },
+    12: { t: "Les quatre livres", k: 'text' },
+    13: { t: "Le bureau", k: 'machine' },
+    14: { t: "La cheminée", k: 'text' },
+    15: { t: "Lampe allumée", k: 'object' },
+    16: { t: "La cuisine", k: 'scene' },
+    17: { t: "Clé de la cuisine", k: 'object' },
+    18: { t: "Radio réparée", k: 'object' },
+    19: { t: "Journal du Dr Valcourt", k: 'text' },
+    20: { t: "Moitié de clé (A)", k: 'object', v: 9 },
+    21: { t: "Le frigo", k: 'text' },
+    22: { t: "Porte de la cave", k: 'machine' },
+    23: { t: "Le tiroir : piles", k: 'object', v: 12 },
+    24: { t: "Cabane : fusible", k: 'object', v: 11 },
+    25: { t: "Clé de la chapelle", k: 'object' },
+    26: { t: "Le jardin", k: 'scene' },
+    27: { t: "Le puits : demi-clé", k: 'object', v: 16 },
+    28: { t: "Porte de la chapelle", k: 'text' },
+    29: { t: "La chapelle", k: 'scene' },
+    30: { t: "La cave", k: 'scene' },
+    31: { t: "Statues et autel", k: 'machine' },
+    32: { t: "Badge d'accès", k: 'object' },
+    33: { t: "Le laboratoire", k: 'scene' },
+    34: { t: "Le terminal", k: 'machine' },
+    35: { t: "Le placard", k: 'trap' },
+    36: { t: "Armoire à fioles", k: 'machine' },
+    37: { t: "Sérum ÉCLIPSE", k: 'object' },
+    38: { t: "Salle de contrôle", k: 'machine' },
+    39: { t: "Le toit", k: 'machine' },
+    40: { t: "Briefing", k: 'text' }
+  };
+  var KIND = { scene: "Décor", object: "Objet", machine: "Machine", text: "Document", trap: "Piège" };
+  // numéros visibles sur une carte révélée, qui mènent à une autre carte
+  var SPOTS = { 1: [2, 3, 4, 5, 6], 2: [9, 10, 11], 3: [12, 13, 14], 6: [7, 8], 11: [16], 16: [21, 22, 23, 26],
+                26: [24, 27, 28], 28: [29], 29: [31], 30: [33], 33: [34, 35, 36] };
+  // cartes qui doivent être sur la table pour passer
+  var REQ = { 16: [17], 29: [25], 33: [32] };
+  var REQMSG = { 16: "La porte est verrouillée. Il vous faut la clé de la cuisine.",
+                 29: "La porte est verrouillée. Il vous faut la clé de la chapelle.",
+                 33: "La porte blindée attend un badge d'accès." };
+  // machine -> code, cartes révélées ; req : cartes nécessaires pour utiliser le résultat
+  var MACHINES = {
+    10: { code: '1125', gives: [17] },
+    13: { code: '3816', gives: [19, 20] },
+    22: { code: '523',  gives: [30], req: [15] },
+    31: { code: '531',  gives: [32] },
+    34: { code: '2541', gives: [38] },
+    36: { code: '729',  gives: [37] },
+    38: { code: '1423', gives: [39] },
+    39: { code: '1215', final: true, need: [18, 37] }
+  };
+  var MACHINE_ORDER = [10, 13, 22, 31, 34, 36, 38, 39];
+  var COMBOS = { '7-23': 15, '8-24': 18, '20-27': 25 };
+  var STAGE_NOTE = { 22: "Le cadenas cède, mais l'escalier est noir comme de l'encre. Il vous faut de la lumière pour descendre." };
+
+  // Par ordre de priorité : énigmes ouvertes d'abord, exploration ensuite.
+  // needs : cartes à avoir sur la table. solved : machine à résoudre. reveals : cartes à trouver.
+  var HINTS = [
+    { key: 'coffre', t: "Le coffre du portrait (carte 10)", needs: [10], solved: 10, levels: [
+      "Le coffre te parle d'un objet du hall.",
+      "Regarde l'heure figée sur l'horloge (carte 5).",
+      "Il est 11 h 25 : le code est 1125."] },
+    { key: 'coffret', t: "Le coffret du bureau (carte 13)", needs: [13], solved: 13, levels: [
+      "Les quatre livres de l'étagère portent des années et des numéros.",
+      "Classez les livres du plus ancien au plus récent, puis lisez leurs numéros dans cet ordre.",
+      "1862 donne 3, 1874 donne 8, 1887 donne 1, 1901 donne 6 : le code est 3816."] },
+    { key: 'cadenas', t: "Le cadenas de la cave (carte 22)", needs: [22], solved: 22, levels: [
+      "Le docteur notait ses codes près de ce qu'il mangeait.",
+      "Lisez le post-it du frigo : le code suit l'ordre de la journée.",
+      "Matin 5, midi 2, soir 3 : le code est 523. Il faudra aussi une lumière pour descendre."] },
+    { key: 'autel', t: "L'autel de la chapelle (carte 31)", needs: [31], solved: 31, levels: [
+      "Les bougies comptent. Qui a été canonisé en premier ?",
+      "Le journal du docteur donne l'ordre : Anne, puis Marc, puis Jude. Comptez leurs bougies dans cet ordre.",
+      "Anne 5, Marc 3, Jude 1 : le code est 531."] },
+    { key: 'terminal', t: "Le terminal (carte 34)", needs: [34], solved: 34, levels: [
+      "Quatre sceaux sont affichés. Le journal dit que chaque sceau est gravé dans la maison.",
+      "Comptez combien de fois chaque sceau est répété sur les cartes : horloge, table, cheminée, chapelle. Entrez les nombres dans l'ordre de l'écran.",
+      "Lune 2 (horloge), croix 5 (chapelle), soleil 4 (cheminée), trident 1 (table) : le code est 2541."] },
+    { key: 'fioles', t: "L'armoire à fioles (carte 36)", needs: [36], solved: 36, levels: [
+      "Le menu de la salle à manger donne l'ordre du dernier dîner du docteur.",
+      "Entrée bleue, plat rouge, dessert vert. Lisez le numéro de chaque fiole dans cet ordre.",
+      "Bleue 7, rouge 2, verte 9 : le code est 729."] },
+    { key: 'panneau', t: "Le panneau de contrôle (carte 38)", needs: [38], solved: 38, levels: [
+      "Le soleil suit un chemin : lever, sommet, coucher, puis la nuit. Un papier à moitié brûlé en parle.",
+      "Est, Sud, Ouest, puis Nord. Regardez le numéro de chaque bouton.",
+      "Est 1, Sud 4, Ouest 2, Nord 3 : le code est 1423."] },
+    { key: 'radio', t: "L'appel de l'hélicoptère (carte 39)", needs: [39], solved: 39, levels: [
+      "Il existe une fréquence d'urgence connue de tous les pilotes.",
+      "Elle vaut 121,5 MHz. Enlevez la virgule.",
+      "Le code est 1215. Il faut aussi la radio réparée (18) et le sérum (37) en main."] },
+    { key: 'combo15', t: "La lampe et les piles", needs: [7,23], reveals: [15], levels: [
+      "La lampe a besoin d'une source d'énergie.",
+      "Associez la lampe (7) aux piles (23).",
+      "Saisissez les cartes 07 et 23 dans Combiner."] },
+    { key: 'combo18', t: "La radio et le fusible", needs: [8,24], reveals: [18], levels: [
+      "La radio a besoin d'une pièce de rechange.",
+      "Associez la radio (8) au fusible (24).",
+      "Saisissez les cartes 08 et 24 dans Combiner."] },
+    { key: 'combo25', t: "Les deux moitiés de clé", needs: [20,27], reveals: [25], levels: [
+      "Cette moitié de clé attend sa seconde partie.",
+      "Associez les deux moitiés de clé : cartes 20 et 27.",
+      "Saisissez les cartes 20 et 27 dans Combiner."] },
+    { key: 'p11', t: "La porte de service (carte 11)", needs: [11], reveals: [16], levels: [
+      "Cette porte attend un objet précis.",
+      "Un coffre mural de la salle à manger cache une clé.",
+      "Ouvrez le coffre de la carte 10, puis ouvrez la porte avec la clé de la cuisine."] },
+    { key: 'p28', t: "La porte de la chapelle (carte 28)", needs: [28], reveals: [29], levels: [
+      "Cette porte demande une clé à blason.",
+      "La clé se fabrique en assemblant deux moitiés.",
+      "Combinez les moitiés de clé 20 et 27 pour obtenir la clé de la chapelle (25)."] },
+    { key: 'p30', t: "La cave (carte 30)", needs: [30], reveals: [33], levels: [
+      "La porte blindée demande un badge.",
+      "Un autel de la chapelle cache le badge.",
+      "Résolvez l'autel de la chapelle (carte 31) pour obtenir le badge, puis saisissez le 33."] },
+    { key: 'hall', t: "Explorer le hall (carte 1)", needs: [1], reveals: [2, 3, 5, 6], levels: [
+      "Le hall cache plusieurs numéros à repérer.",
+      "Cinq numéros sont inscrits sur la carte. L'un d'eux est une fausse piste.",
+      "Prenez les cartes 2, 3, 5 et 6. Le 4 est une fausse piste."] },
+    { key: 'corps', t: "Le corps de l'agent (carte 6)", needs: [6], reveals: [7, 8], levels: [
+      "L'agent portait du matériel sur lui.",
+      "Deux objets sont à prendre.",
+      "Prenez les cartes 7 (la lampe) et 8 (la radio)."] },
+    { key: 'salle', t: "La salle à manger (carte 2)", needs: [2], reveals: [9, 10, 11], levels: [
+      "La salle à manger a trois points d'intérêt.",
+      "La table, le portrait au mur et une porte de service.",
+      "Prenez les cartes 9, 10 et 11."] },
+    { key: 'biblio', t: "La bibliothèque (carte 3)", needs: [3], reveals: [12, 13, 14], levels: [
+      "La bibliothèque a trois points d'intérêt.",
+      "Les livres, le bureau et la cheminée.",
+      "Prenez les cartes 12, 13 et 14."] },
+    { key: 'cuisine', t: "La cuisine (carte 16)", needs: [16], reveals: [21, 22, 23, 26], levels: [
+      "La cuisine a quatre points d'intérêt.",
+      "Le frigo, la porte de la cave, un tiroir et la porte du jardin.",
+      "Prenez les cartes 21, 22, 23 et 26."] },
+    { key: 'jardin', t: "Le jardin (carte 26)", needs: [26], reveals: [24, 27, 28], levels: [
+      "Le jardin a trois points d'intérêt.",
+      "Une cabane, un puits et la porte d'une chapelle.",
+      "Prenez les cartes 24, 27 et 28."] },
+    { key: 'chapelle', t: "La chapelle (carte 29)", needs: [29], reveals: [31], levels: [
+      "Une seule chose mérite d'être étudiée ici.",
+      "Les statues et l'autel.",
+      "Prenez la carte 31."] },
+    { key: 'labo', t: "Le laboratoire (carte 33)", needs: [33], reveals: [34, 36], levels: [
+      "Le laboratoire a trois points d'intérêt, dont un est dangereux.",
+      "Un terminal, une armoire à fioles et un placard à éviter.",
+      "Prenez les cartes 34 et 36. Évitez la carte 35 : c'est un piège."] }
+  ];
+  /*DATA_END*/
+
+  /* ---------- fond de l'accueil : le manoir dans la nuit ---------- */
+  function manorSVG() {
+    var s = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 800" preserveAspectRatio="xMidYMid slice">';
+    s += '<defs><linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#14070c"/><stop offset=".5" stop-color="#3a1519"/><stop offset="1" stop-color="#120708"/></linearGradient>' +
+      '<radialGradient id="halo"><stop offset="0" stop-color="#ffe9c2" stop-opacity=".55"/><stop offset=".4" stop-color="#e08a5a" stop-opacity=".18"/><stop offset="1" stop-color="#e08a5a" stop-opacity="0"/></radialGradient>' +
+      '<radialGradient id="glow"><stop offset="0" stop-color="#ffc766" stop-opacity=".75"/><stop offset="1" stop-color="#ffc766" stop-opacity="0"/></radialGradient>' +
+      '<linearGradient id="gnd" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#170b0c"/><stop offset="1" stop-color="#050203"/></linearGradient></defs>';
+    s += '<rect width="400" height="800" fill="url(#sky)"/>';
+    for (var i = 0; i < 46; i++) {
+      var x = (i * 97) % 400, y = (i * 53) % 250;
+      s += '<circle cx="' + x + '" cy="' + y + '" r="' + (i % 3 ? 0.6 : 1) + '" fill="#F0E8D4" opacity="' + (0.3 + (i % 5) * 0.12).toFixed(2) + '"/>';
+    }
+    s += '<circle cx="290" cy="150" r="170" fill="url(#halo)"/><circle cx="290" cy="150" r="44" fill="#f3e3c8" opacity=".93"/>' +
+      '<circle cx="277" cy="139" r="8" fill="#d6bf9c" opacity=".6"/><circle cx="303" cy="165" r="10" fill="#d6bf9c" opacity=".5"/><circle cx="300" cy="130" r="4" fill="#d6bf9c" opacity=".5"/>';
+    s += '<ellipse cx="120" cy="120" rx="95" ry="9" fill="#0b0405" opacity=".5"/><ellipse cx="300" cy="220" rx="110" ry="8" fill="#0b0405" opacity=".5"/><ellipse cx="70" cy="280" rx="90" ry="8" fill="#0b0405" opacity=".45"/>';
+    for (var p = -20; p < 420; p += 26) {
+      var h = 60 + ((p + 40) * 37 % 50);
+      s += '<polygon points="' + p + ',520 ' + (p + 13) + ',' + (520 - h) + ' ' + (p + 26) + ',520" fill="#0b0506"/>';
+    }
+    s += '<g fill="#080405">' +
+      '<rect x="64" y="430" width="60" height="90"/><polygon points="58,430 94,398 130,430"/>' +
+      '<rect x="276" y="440" width="60" height="80"/><polygon points="270,440 306,410 342,440"/>' +
+      '<rect x="120" y="380" width="160" height="140"/><polygon points="108,382 200,318 292,382"/>' +
+      '<rect x="178" y="290" width="44" height="100"/><polygon points="172,292 200,236 228,292"/>' +
+      '<rect x="140" y="330" width="12" height="36"/><rect x="250" y="336" width="12" height="32"/></g>';
+    var win = [[138, 408], [170, 408], [214, 408], [246, 408], [138, 452], [246, 452], [192, 262], [80, 456], [100, 456], [294, 462], [314, 462]];
+    win.forEach(function (w, i) {
+      var on = (i % 4 !== 3);
+      if (on) s += '<circle cx="' + (w[0] + 8) + '" cy="' + (w[1] + 12) + '" r="20" fill="url(#glow)"/>';
+      s += '<rect x="' + w[0] + '" y="' + w[1] + '" width="16" height="24" fill="' + (on ? '#ffbf5a' : '#1a0d0d') + '" opacity="' + (on ? (0.7 + (i % 3) * 0.1).toFixed(2) : 1) + '"/>';
+      if (on) s += '<rect x="' + (w[0] + 7.4) + '" y="' + w[1] + '" width="1.4" height="24" fill="#080405"/><rect x="' + w[0] + '" y="' + (w[1] + 11.3) + '" width="16" height="1.4" fill="#080405"/>';
+    });
+    s += '<circle cx="200" cy="500" r="30" fill="url(#glow)"/><path d="M188 520 V492 a12 12 0 0 1 24 0 V520 Z" fill="#ffb347" opacity=".85"/>' +
+      '<rect x="180" y="518" width="40" height="4" fill="#050203"/><rect x="176" y="522" width="48" height="4" fill="#050203"/>';
+    s += '<ellipse cx="200" cy="520" rx="260" ry="16" fill="#e8d9c8" opacity=".08"/>';
+    s += '<rect y="520" width="400" height="280" fill="url(#gnd)"/><polygon points="184,800 216,800 207,524 193,524" fill="#3a2418" opacity=".55"/>';
+    s += '<ellipse cx="200" cy="560" rx="300" ry="18" fill="#e8d9c8" opacity=".07"/><ellipse cx="120" cy="610" rx="220" ry="14" fill="#e8d9c8" opacity=".05"/>';
+    s += '<g fill="#030102"><rect y="574" width="400" height="3"/><rect y="612" width="400" height="3"/>';
+    for (var f = 0; f < 400; f += 16) {
+      if (f > 164 && f < 232) continue;
+      s += '<rect x="' + f + '" y="562" width="3" height="70"/><polygon points="' + (f - 1.5) + ',562 ' + (f + 1.5) + ',550 ' + (f + 4.5) + ',562"/>';
+    }
+    s += '<rect x="160" y="552" width="6" height="80"/><rect x="232" y="552" width="6" height="80"/></g>';
+    s += '<g stroke="#030102" fill="none" stroke-linecap="round"><path d="M-10 700 Q10 640 28 590 Q30 540 16 500" stroke-width="16"/><path d="M28 590 Q58 570 70 530" stroke-width="9"/><path d="M16 500 Q40 485 52 455" stroke-width="7"/><path d="M20 545 Q-5 520 -10 490" stroke-width="6"/></g>';
+    s += '<g fill="#050203"><path d="M60 80 q6 -6 12 0 q6 -6 12 0 q-6 3 -12 2 q-6 1 -12 -2z"/><path d="M330 70 q5 -5 10 0 q5 -5 10 0 q-5 3 -10 2 q-5 1 -10 -2z"/><path d="M235 205 q6 -6 12 0 q6 -6 12 0 q-6 3 -12 2 q-6 1 -12 -2z"/></g>';
+    return s + '</svg>';
+  }
+  try { document.documentElement.style.setProperty('--homebg', 'url("data:image/svg+xml,' + encodeURIComponent(manorSVG()) + '")'); } catch (e) {}
+
+  /* ---------- voix : lecture de l'histoire ---------- */
+
+  /* ---------- ambiance sonore (synthétisée, aucun fichier audio) ---------- */
+  var Sound = (function () {
+    var ctx = null, master = null, wet = null, noiseBuf = null;
+    var muted = false, active = false, evTimer = null, beatNext = 0;
+    try { muted = localStorage.getItem('manoir-muted') === '1'; } catch (e) {}
+
+    function mkNoise(sec) {
+      var b = ctx.createBuffer(1, ctx.sampleRate * sec, ctx.sampleRate), d = b.getChannelData(0);
+      for (var i = 0; i < d.length; i++) d[i] = Math.random() * 2 - 1;
+      return b;
+    }
+    function mkImpulse(sec) {
+      var n = ctx.sampleRate * sec, b = ctx.createBuffer(2, n, ctx.sampleRate);
+      for (var c = 0; c < 2; c++) { var d = b.getChannelData(c); for (var i = 0; i < n; i++) d[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / n, 2.6); }
+      return b;
+    }
+    function build() {
+      var AC = window.AudioContext || window.webkitAudioContext;
+      if (!AC) return false;
+      ctx = new AC();
+      var comp = ctx.createDynamicsCompressor();
+      master = ctx.createGain(); master.gain.value = 0;
+      master.connect(comp); comp.connect(ctx.destination);
+      var conv = ctx.createConvolver(); conv.buffer = mkImpulse(3.5);
+      wet = ctx.createGain(); wet.gain.value = 0.7; wet.connect(conv); conv.connect(master);
+      noiseBuf = mkNoise(4);
+      // drone grave : seconde mineure + sub, filtre qui respire lentement
+      var lp = ctx.createBiquadFilter(); lp.type = 'lowpass'; lp.frequency.value = 220; lp.Q.value = 4;
+      var droneGain = ctx.createGain(); droneGain.gain.value = 0.34;
+      lp.connect(droneGain); droneGain.connect(master); droneGain.connect(wet);
+      [[55, 'sawtooth', 0.22], [58.3, 'sawtooth', 0.18], [27.5, 'sine', 0.5], [110.4, 'triangle', 0.08]].forEach(function (o) {
+        var osc = ctx.createOscillator(), g = ctx.createGain();
+        osc.type = o[1]; osc.frequency.value = o[0]; g.gain.value = o[2];
+        osc.connect(g); g.connect(lp); osc.start();
+      });
+      var lfo = ctx.createOscillator(), lg = ctx.createGain();
+      lfo.frequency.value = 0.045; lg.gain.value = 110; lfo.connect(lg); lg.connect(lp.frequency); lfo.start();
+      // vent dans les arbres : bruit filtré
+      var ns = ctx.createBufferSource(); ns.buffer = noiseBuf; ns.loop = true;
+      var bp = ctx.createBiquadFilter(); bp.type = 'bandpass'; bp.frequency.value = 420; bp.Q.value = 0.8;
+      var ng = ctx.createGain(); ng.gain.value = 0.10;
+      ns.connect(bp); bp.connect(ng); ng.connect(master); ng.connect(wet); ns.start();
+      var l2 = ctx.createOscillator(), l2g = ctx.createGain(); l2.frequency.value = 0.07; l2g.gain.value = 230;
+      l2.connect(l2g); l2g.connect(bp.frequency); l2.start();
+      var l3 = ctx.createOscillator(), l3g = ctx.createGain(); l3.frequency.value = 0.11; l3g.gain.value = 0.07;
+      l3.connect(l3g); l3g.connect(ng.gain); l3.start();
+      return true;
+    }
+    function env(g, t, a, peak, d) {
+      g.gain.setValueAtTime(0.0001, t);
+      g.gain.exponentialRampToValueAtTime(peak, t + a);
+      g.gain.exponentialRampToValueAtTime(0.0001, t + a + d);
+    }
+    function pan(node, p) {
+      if (ctx.createStereoPanner) { var s = ctx.createStereoPanner(); s.pan.value = p; node.connect(s); return s; }
+      return node;
+    }
+    function bell(t, f, vol) {
+      [1, 1.5, 2.4, 3.1].forEach(function (m, i) {
+        var o = ctx.createOscillator(), g = ctx.createGain();
+        o.type = 'sine'; o.frequency.value = f * m; env(g, t, 0.01, vol / (i + 1.3), 5 + i);
+        o.connect(g); g.connect(master); g.connect(wet); o.start(t); o.stop(t + 10);
+      });
+    }
+    function creak(t, vol) {
+      var o = ctx.createOscillator(), f = ctx.createBiquadFilter(), g = ctx.createGain();
+      o.type = 'sawtooth'; o.frequency.setValueAtTime(95 + Math.random() * 40, t);
+      o.frequency.linearRampToValueAtTime(52 + Math.random() * 20, t + 1.6);
+      f.type = 'bandpass'; f.frequency.value = 700; f.Q.value = 7;
+      env(g, t, 0.3, vol, 1.4); o.connect(f); f.connect(g);
+      var p = pan(g, Math.random() * 1.6 - 0.8); p.connect(master); p.connect(wet); o.start(t); o.stop(t + 2.2);
+    }
+    function groan(t, vol) {
+      var o = ctx.createOscillator(), f = ctx.createBiquadFilter(), g = ctx.createGain(), tr = ctx.createOscillator(), tg = ctx.createGain();
+      o.type = 'sawtooth'; o.frequency.setValueAtTime(82, t); o.frequency.linearRampToValueAtTime(46, t + 2.2);
+      f.type = 'bandpass'; f.frequency.value = 320; f.Q.value = 3.5;
+      tr.frequency.value = 6.5; tg.gain.value = 0.5; tr.connect(tg); tg.connect(g.gain);
+      env(g, t, 0.5, vol, 2); o.connect(f); f.connect(g);
+      var p = pan(g, Math.random() * 1.6 - 0.8); p.connect(master); p.connect(wet);
+      o.start(t); o.stop(t + 3); tr.start(t); tr.stop(t + 3);
+    }
+    function whisper(t, vol) {
+      for (var k = 0; k < 4; k++) {
+        var s = ctx.createBufferSource(); s.buffer = noiseBuf; s.loop = true;
+        var f = ctx.createBiquadFilter(), g = ctx.createGain(); f.type = 'bandpass'; f.frequency.value = 2200 + Math.random() * 2600; f.Q.value = 9;
+        env(g, t + k * 0.32, 0.08, vol, 0.28); s.connect(f); f.connect(g);
+        var p = pan(g, -0.9 + (t % 2) * 1.8 + Math.random() * 0.2); p.connect(master); p.connect(wet);
+        s.start(t + k * 0.32, Math.random() * 3); s.stop(t + k * 0.32 + 0.5);
+      }
+    }
+    function boom(t, vol) {
+      var o = ctx.createOscillator(), g = ctx.createGain();
+      o.type = 'sine'; o.frequency.setValueAtTime(70, t); o.frequency.exponentialRampToValueAtTime(30, t + 0.9);
+      env(g, t, 0.02, vol, 1.3); o.connect(g); g.connect(master); g.connect(wet); o.start(t); o.stop(t + 1.6);
+    }
+    // V21.2: dedicated clock and door sound cues (local Web Audio synthesis).
+    function doorNoise(t, duration, freq, q, vol, attack) {
+      var source=ctx.createBufferSource(), filter=ctx.createBiquadFilter(), gain=ctx.createGain();
+      source.buffer=noiseBuf; source.loop=true; filter.type='bandpass'; filter.frequency.value=freq; filter.Q.value=q;
+      env(gain,t,attack,vol,duration-attack); source.connect(filter);filter.connect(gain);gain.connect(master);gain.connect(wet);source.start(t);source.stop(t+duration+.03);
+    }
+    // V21.6 : enregistrement local de porte, aucune synthese pour ce signal.
+    var recordedDoor = document.getElementById('manoir-porte-reelle');
+    function stopDoor() {
+      if (!recordedDoor || typeof recordedDoor.pause !== 'function') return;
+      try { recordedDoor.pause(); recordedDoor.currentTime=0; } catch(e) {}
+    }
+    function doorOpen() {
+      if (!active || muted || document.hidden || !recordedDoor || typeof recordedDoor.play !== 'function') return;
+      stopDoor();
+      try { recordedDoor.volume=.95; var play=recordedDoor.play(); if(play && play.catch) play.catch(function(e){console.warn('Manoir: lecture porte impossible',e);}); }
+      catch(e) { console.warn('Manoir: lecture porte impossible',e); }
+    }
+    function doorSlam(t) {
+      boom(t,.55); doorNoise(t,.24,270,0.7,.45,.008);doorNoise(t+.012,.15,1750,1.2,.23,.004);
+      doorNoise(t+.07,.28,520,2,.13,.01);thump(t+.08,.20);
+    }
+    function clockGong(t) {
+      // V21.4 : gong de bronze grave, partiels inharmoniques et longue resonance.
+      // Somme des amplitudes nominales : +20 % par rapport au gong V21.3.
+      var base=.22*1.2, low=.15*1.2;
+      [ [123.47,base], [61.735,low] ].forEach(function(pair,j){
+        [1,1.48,2.38,3.17].forEach(function(m,i){
+          var at=t+j*.018, o=ctx.createOscillator(), g=ctx.createGain();
+          o.type='sine';o.frequency.value=pair[0]*m;
+          env(g,at,.014, pair[1]/(i+1.3),7.2+i*.85);
+          o.connect(g);g.connect(master);g.connect(wet);o.start(at);o.stop(at+11);
+        });
+      });
+      doorNoise(t,.19,1450,2.1,.054,.005);
+    }
+    function scheduleEvent() {
+      if (!active) return;
+      var t = ctx.currentTime + 0.05, r = Math.random();
+      if (r < 0.2) bell(t, [196, 233, 174.6][Math.floor(Math.random() * 3)], 0.07);
+      else if (r < 0.42) creak(t, 0.10);
+      else if (r < 0.62) groan(t, 0.12);
+      else if (r < 0.82) whisper(t, 0.045);
+      else boom(t, 0.35);
+      evTimer = setTimeout(scheduleEvent, 6000 + Math.random() * 11000);
+    }
+    function thump(t, vol) {
+      var o = ctx.createOscillator(), g = ctx.createGain();
+      o.type = 'sine'; o.frequency.setValueAtTime(62, t); o.frequency.exponentialRampToValueAtTime(34, t + 0.16);
+      env(g, t, 0.01, vol, 0.2); o.connect(g); g.connect(master); o.start(t); o.stop(t + 0.35);
+    }
+    function fade(v, sec) {
+      if (!master) return;
+      var t = ctx.currentTime;
+      master.gain.cancelScheduledValues(t); master.gain.setValueAtTime(master.gain.value, t);
+      master.gain.linearRampToValueAtTime(v, t + sec);
+    }
+    return {
+      start: function () {
+        stopDoor();
+        try { if (!ctx && !build()) return; ctx.resume(); } catch (e) { return; }
+        active = true; fade(muted ? 0 : 0.55, 2.5);
+        clearTimeout(evTimer); evTimer = setTimeout(scheduleEvent, 2500);
+      },
+      pause: function () { stopDoor(); active = false; clearTimeout(evTimer); fade(0, 0.6); },
+      toggle: function () {
+        muted = !muted;
+        if(muted) stopDoor();
+        try { localStorage.setItem('manoir-muted', muted ? '1' : '0'); } catch (e) {}
+        if (ctx && active) fade(muted ? 0 : 0.55, 0.4);
+        return muted;
+      },
+      isMuted: function () { return muted; },
+      suspend: function () { stopDoor(); if (ctx) { try { ctx.suspend(); } catch (e) {} } },
+      resumeIfActive: function () { if (ctx && active) { try { ctx.resume(); } catch (e) {} } },
+      time: function (ms) {
+        // battement de coeur : apparaît sous 10 min, s'accélère sous 3 min
+        if (!ctx || !active || muted || ms > 10 * 60000) return;
+        var gap = ms > 3 * 60000 ? 1.15 : 0.75, now = ctx.currentTime;
+        if (beatNext < now) beatNext = now + 0.05;
+        while (beatNext < now + 0.4) {
+          var v = ms > 3 * 60000 ? 0.38 : 0.55;
+          thump(beatNext, v); thump(beatNext + 0.22, v * 0.7);
+          beatNext += gap;
+        }
+      },
+      cue: function(kind) {
+        if(kind==='door-open'){doorOpen();return;}
+        if (!ctx || !active || muted || document.hidden) return;
+        function playCue() {
+          if (!ctx || !active || muted || document.hidden) return;
+          var t=ctx.currentTime+.05;
+          if(kind==='gong') clockGong(t);
+          else if(kind==='door-slam') doorSlam(t);
+        }
+        if(ctx.state==='suspended' || ctx.state==='interrupted') {
+          try { var resumed=ctx.resume(); if(resumed && resumed.then) resumed.then(playCue).catch(function(){}); else playCue(); } catch(e) {}
+        } else playCue();
+      },
+      sting: function (kind) {
+        if(kind==='lose'||kind==='win') stopDoor();
+        if (!ctx) return;
+        try { ctx.resume(); } catch (e) {}
+        var t = ctx.currentTime + 0.02;
+        if (muted) return;
+        if (kind === 'bad') { boom(t, 0.6); creak(t, 0.12); }
+        else if (kind === 'ok') { bell(t, 261.6, 0.05); }
+        else if (kind === 'lose') { active = false; clearTimeout(evTimer); boom(t, 0.9); groan(t + 0.1, 0.2); whisper(t + 0.5, 0.09); bell(t + 1.2, 130.8, 0.12); fade(0.15, 3); }
+        else if (kind === 'win') { active = false; clearTimeout(evTimer); [196, 246.9, 293.7].forEach(function (f, i) { bell(t + i * 0.5, f, 0.07); }); fade(0.12, 4); }
+      }
+    };
+  })();
+
+  var STORE = 'manoir-companion-v1';
+
+  function fresh() {
+    return { started: false, remaining: TOTAL, running: false, over: null, revealed: [40, 1], discarded: [], waitingDiscards: [], solved: [], pending: [],
+             hints: {}, cuesPlayed: [], arm: null, hintCount: 0, errors: 0, modal: null, machine: null, entry: '', pick: [], msg: null, tick: 0 };
+  }
+  var S = fresh();
+  var last = 0;
+
+  function save() { try { localStorage.setItem(STORE, JSON.stringify(S)); } catch (e) {} }
+  function load() {
+    try {
+      var raw = localStorage.getItem(STORE);
+      if (!raw) return null;
+      var d = JSON.parse(raw);
+      if (!d || !d.started || d.over) return null;
+      if (!Array.isArray(d.discarded)) d.discarded = [];
+      d.waitingDiscards = d.waitingDiscards || [];
+      d.cuesPlayed = Array.isArray(d.cuesPlayed) ? d.cuesPlayed : [];
+      return d;
+    } catch (e) { return null; }
+  }
+  function clearSave() { try { localStorage.removeItem(STORE); } catch (e) {} }
+
+  var $app = document.getElementById('app');
+  var $modalRoot = document.getElementById('modal-root');
+  function esc(s) { return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;'); }
+  function fmt(ms) {
+    var s = Math.max(0, Math.ceil(ms / 1000));
+    var m = Math.floor(s / 60), r = s % 60;
+    return (m < 10 ? '0' : '') + m + ':' + (r < 10 ? '0' : '') + r;
+  }
+  function has(n) { return S.revealed.indexOf(n) >= 0; }
+  // Keep discovery history separate from physical cards still in play.
+  function updateDiscards(state) {
+    var h = function(n) { return state.revealed.indexOf(n) >= 0; };
+    var solved = function(n) { return state.solved.indexOf(n) >= 0; };
+    var out = [];
+    function drop(n, ready) {
+      if (ready && h(n) && state.discarded.indexOf(n) < 0) { state.discarded.push(n); out.push(n); }
+    }
+    drop(40, h(1)); drop(4, true); drop(35, true);
+    Object.keys(COMBOS).forEach(function(key) {
+      key.split('-').forEach(function(n) { drop(Number(n), h(COMBOS[key])); });
+    });
+    [[10,10],[12,13],[13,13],[21,22],[31,31],[34,34],[36,36],[38,38]].forEach(function(p) { drop(p[0], solved(p[1])); });
+    drop(5, solved(10) && solved(34));
+    drop(9, solved(34) && solved(36));
+    drop(14, solved(34) && solved(38));
+    drop(19, solved(31) && solved(34));
+    drop(29, h(31) && solved(34));
+    drop(22, h(30)); drop(15, h(30));
+    [[11,16],[17,16],[28,29],[25,29],[32,33]].forEach(function(p) { drop(p[0], h(p[1])); });
+    [1,2,3,6,16,26,30,33].forEach(function(n) {
+      drop(n, (SPOTS[n] || []).filter(function(x) { return x !== 35 && x !== 4; }).every(h));
+    });
+    return out;
+  }
+  function activeCard(n) { return has(n) && S.discarded.indexOf(n) < 0; }
+  function announceDiscards(success) {
+    if (!success) return;
+    S.waitingDiscards = Array.from(new Set((S.waitingDiscards || []).concat(updateDiscards(S))));
+    var out = S.waitingDiscards; S.waitingDiscards = [];
+    if (out.length) {
+      if (!S.msg) S.msg = {kind:'info', text:''};
+      S.msg.discarded = out;
+    }
+  }
+  function timerClass() { return S.remaining <= 3 * 60000 ? 'crit' : S.remaining <= 10 * 60000 ? 'warn' : ''; }
+  function cardsMsg(list, lead) { return { kind: 'ok', cards: list, lead: lead }; }
+  function lose() { S.remaining = 0; S.over = 'lose'; S.running = false; S.modal = null; }
+  var TIMED_CUES = [[35,'door-open'],[30,'gong'],[22,'door-slam'],[15,'gong']];
+  function timedCues(before) {
+    if (!S.started || !S.running || S.over || S.remaining <= 0) return;
+    var played=S.cuesPlayed || (S.cuesPlayed=[]), crossed=[];
+    TIMED_CUES.forEach(function(cue){
+      var threshold=cue[0]*60000;
+      if(before>threshold && S.remaining<=threshold && played.indexOf(cue[0])<0){played.push(cue[0]);crossed.push(cue[1]);}
+    });
+    // If a time penalty crosses several thresholds, avoid piling up sounds.
+    if(crossed.length){save();Sound.cue(crossed[crossed.length-1]);}
+  }
+  function penalty(ms) {
+    var before=S.remaining;
+    S.remaining -= ms;
+    if (S.remaining <= 0) lose(); else timedCues(before);
+  }
+  // révèle une carte ; renvoie la liste des cartes à prendre (dont celles qui attendaient une condition)
+  function reveal(n) {
+    var out = [];
+    if (!has(n)) { S.revealed.push(n); out.push(n); }
+    var again = true;
+    while (again) {
+      again = false;
+      S.pending.slice().forEach(function (p) {
+        if (!has(p.n)) { S.revealed.push(p.n); out.push(p.n); S.pending = S.pending.filter(function (q) { return q !== p; }); again = true; }
+      });
+    }
+    S.pending = S.pending.filter(function(p){return !has(p.n);});
+    return out;
+  }
+
+  /* ---------- actions ---------- */
+  // Physical cards are explored outside the app. Infer only the necessary path on success.
+  function physicalPath(n, known, visiting) {
+    if (known.indexOf(n) >= 0) return true;
+    if (visiting.indexOf(n) >= 0 || !CARDS[n] || n === 4 || n === 35) return false;
+    var chain = visiting.concat(n);
+    // Keys, machine rewards and combined objects must actually be earned, never inferred.
+    var parents = Object.keys(SPOTS).map(Number).filter(function(p) { return SPOTS[p].indexOf(n) >= 0; });
+    for (var i = 0; i < parents.length; i++) {
+      var trial = known.slice();
+      if (physicalPath(parents[i], trial, chain) && (REQ[n] || []).every(function(r) { return trial.indexOf(r) >= 0; })) {
+        if (trial.indexOf(n) < 0) trial.push(n);
+        known.splice.apply(known, [0, known.length].concat(trial)); return true;
+      }
+    }
+    return false;
+  }
+  var codeVideos = {
+    '1125': 'coffre_1125_V7_HD_bruite.mp4',
+    '3816': 'coffret_3816_HD_bruite.mp4',
+    '523': 'porte_523_V3_HD_bruite.mp4',
+    '2541': '2541_hd_bruite.mp4',
+    '531': '531_Autel_HD_bruite.mp4'
+  };
+  var coffreDialog = document.getElementById('coffre-video-dialog');
+  var coffreVideo = document.getElementById('coffre-video');
+  var coffreTimeout;
+
+  function finishCoffre() {
+    if (!coffreDialog.open) return;
+    clearTimeout(coffreTimeout);
+    coffreVideo.pause();
+    coffreVideo.removeAttribute('src');
+    coffreVideo.load();
+    coffreDialog.close();
+    delete S.coffreResult;
+    save();
+    scrollToResult();
+  }
+
+  function playCoffre() {
+    clearTimeout(coffreTimeout);
+    coffreTimeout = setTimeout(finishCoffre, 15000);
+    coffreVideo.play().catch(finishCoffre);
+  }
+
+  if (coffreDialog.showModal) {
+    coffreDialog.addEventListener('cancel', function (e) { e.preventDefault(); });
+    coffreVideo.addEventListener('ended', finishCoffre);
+    coffreVideo.addEventListener('error', finishCoffre);
+  }
+
+  function doCode() {
+    var entry = S.entry; S.entry = '';
+    if (!/^[0-9]{3,4}$/.test(entry)) { S.msg = {kind:'bad',text:'Saisissez un code de 3 ou 4 chiffres.'}; return; }
+    var m = MACHINE_ORDER.find(function(n) { return MACHINES[n].code === entry; });
+    if (!m) { S.errors++; penalty(CODE_PENALTY); S.msg={kind:'bad',text:'Code faux. Vous perdez 1 minute.',shake:true}; Sound.sting('bad'); return; }
+    if (S.solved.indexOf(m)>=0) { S.msg={kind:'info',text:'Ce code a déjà été validé.'}; return; }
+    var known=S.revealed.slice(), M=MACHINES[m];
+    // V21.3 : les réponses correctes ne sont plus verrouillées par la progression.
+    // Conserver l'historique utile aux défausses, sans bloquer une réponse.
+    if (!physicalPath(m,known,[]) && known.indexOf(m)<0) known.push(m);
+    S.revealed=known; S.solved.push(m);
+    if (M.final) { S.over='win'; S.running=false; S.modal=null; S.msg={kind:'ok',text:'Évacuation réussie.'}; return; }
+    var got=[];
+    M.gives.forEach(function(g){got=got.concat(reveal(g));});
+    S.msg=cardsMsg(got,got.length>1?'Code juste. Prenez les cartes':'Code juste. Prenez la carte');
+    if (codeVideos[entry] && coffreDialog.showModal) return codeVideos[entry];
+    Sound.sting('ok');
+  }
+  function doCombine() {
+    var cards=(S.comboCards || ['', '']).map(Number);
+    if (!cards.every(function(n){return Number.isInteger(n) && n>=1 && n<=40;}) || cards[0]===cards[1]) { S.msg={kind:'bad',text:'Saisissez deux numéros de carte différents, de 01 à 40.'}; return; }
+    var pair=cards.slice().sort(function(a,b){return a-b;}).join('-'), to=COMBOS[pair];
+    if (!to) { S.msg={kind:'info',text:'Il ne se passe rien.'}; return; }
+    if (has(to)) { S.msg={kind:'info',text:'Cette combinaison a déjà été validée.'}; return; }
+    var known=S.revealed.slice(), cards=pair.split('-').map(Number);
+    cards.forEach(function(n){if (!physicalPath(n,known,[]) && known.indexOf(n)<0) known.push(n);});
+    S.revealed=known;
+    var got=reveal(to); S.msg=cardsMsg(got,got.length>1?'Combinaison juste. Prenez les cartes':'Combinaison juste. Prenez la carte'); Sound.sting('ok');
+  }
+
+  function hintOf(key) { return HINTS.filter(function (h) { return h.key === key; })[0]; }
+  function doHint(key) {
+    var h = hintOf(key);
+    var n = S.hints[key] || 0;
+    if (!h || n >= h.levels.length) return;
+    if (n === h.levels.length - 1 && S.arm !== key) { S.arm = key; return; }
+    S.arm = null;
+    S.hints[key] = n + 1;
+    S.hintCount++;
+    penalty(HINT_COST[Math.min(n, HINT_COST.length - 1)]);
+  }
+  function availableMachines() { return MACHINE_ORDER.filter(function (n) { return has(n) && S.solved.indexOf(n) < 0; }); }
+  function availableHints() {
+    return HINTS.filter(function (h) {
+      if (h.key === 'combo' ? [15,18,25].every(has) : !h.needs.every(function(n){return S.discarded.indexOf(n)<0 && physicalPath(n,S.revealed.slice(),[]);})) return false;
+      if (h.solved && S.solved.indexOf(h.solved) >= 0) return false;
+      if (h.reveals && h.reveals.every(has)) return false;
+      return true;
+    }).map(function (h) { return h.key; });
+  }
+  function combinables() {
+    return Object.keys(CARDS).map(Number).filter(function (n) { return CARDS[n].v && activeCard(n); });
+  }
+  function startGame() { S = fresh(); Sound.lastOver = null; S.started = true; S.running = true; last = Date.now(); Sound.start(); save(); render(); }
+
+  /* ---------- vues ---------- */
+  function msgHtml() {
+    var m = S.msg;
+    if (!m) return '';
+    var discardNote = m.discarded && m.discarded.length ? '<div class="msg" role="status"><b>Défaussez les cartes :</b> ' + m.discarded.join(', ') + '</div>' : '';
+    if (m.cards) {
+      var rows = m.cards.map(function (n) {
+        var c = CARDS[n];
+        return '<div class="big"><div class="num">' + n + '</div><div><div class="what">' + esc(m.lead) + ' · ' + KIND[c.k] + '</div><div class="name">' + esc(c.t) + '</div></div></div>';
+      }).join('');
+      return '<div class="msg ' + (m.kind === 'bad' ? 'bad' : 'ok') + (m.shake ? ' shake' : '') + '" role="status">' + rows + '</div>' + discardNote;
+    }
+    return '<div class="msg ' + (m.kind === 'bad' ? 'bad' : '') + (m.shake ? ' shake' : '') + '" role="status">' + esc(m.text) + '</div>' + discardNote;
+  }
+  function homeView() {
+    var saved = load();
+    return '<main class="home"><h1><span class="manoir-wordmark">Le Manoir<br><span>des Cendres</span></span></h1>' +
+      '<section class="story" aria-label="L\'histoire"><div class="date">Forêt de Valcourt · 18 h 02</div>' +
+      '<p>Équipe Lynx, vous êtes déposés par hélicoptère devant le manoir Valcourt, une ancienne demeure transformée en laboratoire secret. Plus aucune nouvelle depuis hier : l\'équipe de reconnaissance ne répond plus.</p>' +
+      '<p>La porte claque derrière vous. Le manoir est infesté. Quelque part sous la maison, le docteur Valcourt a mis au point <i>le sérum ÉCLIPSE</i>, la seule chose capable d\'arrêter ce qui se répand.</p>' +
+      '<p class="goal">Récupérez le sérum, trouvez la sortie et rejoignez le toit. Votre pilote repart dans 45 minutes.</p></section>' +
+      '<div class="home-actions">'+(saved ? '<button class="cta" data-act="resume">'+ico('play')+' Reprendre la partie</button><button class="cta alt" data-act="start">Nouvelle partie</button>' : '<button class="cta" data-act="start">'+ico('play')+' Nouvelle partie</button>')+'</div>' +
+      '</main>';
+  }
+  function keypad(len, okAct) {
+    var digits = '';
+    for (var i = 0; i < len; i++) digits += '<div class="digit">' + (S.entry[i] || '') + '</div>';
+    var keys = '';
+    for (var k = 1; k <= 9; k++) keys += '<button class="k" data-act="key" data-k="' + k + '" data-len="' + len + '">' + k + '</button>';
+    keys += '<button class="k" data-act="key" data-k="0" data-len="' + len + '">0</button><button class="k erase" data-act="back" aria-label="Effacer">⌫</button><button class="k ok" data-act="' + okAct + '">' + (okAct === 'combine' ? 'Combiner' : 'Valider') + '</button>';
+    return '<div class="digits" aria-live="polite">' + digits + '</div><div class="pad">' + keys + '</div>';
+  }
+  function codeModal() {
+    var digits = '<div class="code-digit code-value" aria-label="Code saisi">' + esc(S.entry) + '</div>';
+    var keys = [1,2,3,4,5,6,7,8,9];
+    var pad = '';
+    for (var k = 0; k < keys.length; k++) pad += '<button type="button" class="code-key" data-act="key" data-k="' + keys[k] + '" data-len="4">' + keys[k] + '</button>';
+    pad += '<button type="button" class="code-action delete" data-act="back" aria-label="Effacer">⌫</button>';
+    pad += '<button type="button" class="code-key" data-act="key" data-k="0" data-len="4">0</button>';
+    pad += '<button type="button" class="code-action ok" data-act="code">OK</button>';
+    return '<div class="overlay ref-overlay"><div class="code-ui code-entry-ui" role="dialog" aria-label="Saisie d’un code">' +
+      '<button type="button" class="code-close" data-act="close" aria-label="Fermer">×</button>' +
+      '<div class="code-title">Saisie d’un code</div>' +
+      '<div class="code-body"><div class="code-right"><div class="code-digits" aria-live="polite">' + digits + '</div><div class="code-pad">' + pad + '</div></div></div>' +
+      (S.msg ? '<div class="code-msg">' + msgHtml() + '</div>' : '') +
+      '</div></div>';
+  }
+
+  function comboModal() {
+    var cards = (S.comboCards || ['', '']).slice();
+    var active = S.comboField == null ? 0 : S.comboField;
+
+    var keys = [1,2,3,4,5,6,7,8,9];
+    var pad = '';
+    for (var k = 0; k < keys.length; k++) pad += '<button type="button" class="combo-key" data-act="key" data-k="' + keys[k] + '" data-len="2">' + keys[k] + '</button>';
+    pad += '<button type="button" class="combo-action delete" data-act="back" aria-label="Effacer">⌫</button>';
+    pad += '<button type="button" class="combo-key" data-act="key" data-k="0" data-len="2">0</button>';
+    pad += '<button type="button" class="combo-action ok" data-act="comboSet">OK</button>';
+    return '<div class="overlay ref-overlay"><div class="combo-ui" role="dialog" aria-label="Combiner des cartes">' +
+      '<button type="button" class="combo-close" data-act="close" aria-label="Fermer">×</button>' +
+      '<div class="combo-title">Combiner des cartes</div>' +
+      '<div class="combo-top">' +
+        '<div class="combo-card-deco"></div>' +
+        '<button type="button" class="combo-slot' + (active === 0 ? ' active' : '') + '" data-act="comboFocus" data-field="0"><div class="combo-slot-label">Carte n°</div><div class="combo-slot-value">' + (cards[0] || '– –') + '</div></button>' +
+        '<div class="combo-plus">+</div>' +
+        '<button type="button" class="combo-slot' + (active === 1 ? ' active' : '') + '" data-act="comboFocus" data-field="1"><div class="combo-slot-label">Carte n°</div><div class="combo-slot-value">' + (cards[1] || '– –') + '</div></button>' +
+        '<div class="combo-card-deco right"></div>' +
+      '</div>' +
+      '<div class="combo-pad">' + pad + '</div>' +
+      '<button type="button" class="combo-submit" data-act="combine">Combiner</button>' +
+      (S.msg ? '<div class="combo-msg">' + msgHtml() + '</div>' : '') +
+      '</div></div>';
+  }
+
+  function hintEntryModal() {
+    var digits = '';
+    for (var i = 0; i < 2; i++) digits += '<div class="code-digit">' + (S.entry[i] || '') + '</div>';
+    var keys = [1,2,3,4,5,6,7,8,9];
+    var pad = '';
+    for (var k = 0; k < keys.length; k++) pad += '<button type="button" class="code-key" data-act="key" data-k="' + keys[k] + '" data-len="2">' + keys[k] + '</button>';
+    pad += '<button type="button" class="code-action delete" data-act="back" aria-label="Effacer">⌫</button>';
+    pad += '<button type="button" class="code-key" data-act="key" data-k="0" data-len="2">0</button>';
+    pad += '<button type="button" class="code-action ok" data-act="hintCard">OK</button>';
+    return '<div class="overlay ref-overlay"><div class="code-ui hint-ui" role="dialog" aria-label="Demander un indice">' +
+      '<button type="button" class="code-close" data-act="close" aria-label="Fermer">×</button>' +
+      '<div class="code-title">Indices</div>' +
+      '<div class="hint-help">Saisissez le numéro de la carte</div>' +
+      '<div class="hint-fields">' + digits + '</div>' +
+      '<div class="code-pad hint-pad">' + pad + '</div>' +
+      (S.msg ? '<div class="code-msg">' + msgHtml() + '</div>' : '') +
+      '</div></div>';
+  }
+
+  function modalBody() {
+    var m = S.modal;
+    if (m === 'code') return ["Saisie d’un code", keypad(4, 'code') + msgHtml()];
+
+    if (m === 'hint' || m === 'seen') {
+      var out = '<p class="help">Saisissez le numéro de la carte (01 à 40).</p>';
+      return ["Demander un indice", out + keypad(2, 'hintCard') + msgHtml()];
+    }
+    if (m === 'hintDetail') {
+      var h = hintOf(S.hintKey), n = h ? (S.hints[h.key] || 0) : 0, txt = '';
+      if (!h) return ["Indices", '<p class="help">Aucun indice pour cette carte.</p>'];
+      for (var i = 0; i < n; i++) txt += '<div class="read"><span class="lv">' + LEVEL_NAME[i] + '</span><p>' + esc(h.levels[i]) + '</p></div>';
+      var btn = '';
+      if (n < h.levels.length) {
+        var cost = HINT_COST[n] / 60000, armed = S.arm === h.key;
+        var label = armed ? 'Confirmer : voir la solution' : n === 0 ? 'Lire un indice' : n === 2 ? 'Voir la solution' : 'Indice plus précis';
+        btn = '<button class="btn ' + (armed ? 'danger' : '') + '" data-act="hint" data-key="' + h.key + '">' + label + ' (−' + cost + ' min)</button>';
+      }
+      return ["Carte " + String(S.hintCard).padStart(2,'0'), '<section class="hint">' + txt + btn + '</section><button class="btn" data-act="open" data-m="hint">Autre carte</button>'];
+    }
+    return null;
+  }
+  function modalHtml() {
+    var m = S.modal;
+    if (!m || S.over) return '';
+    if (m === 'code') return codeModal();
+    if (m === 'combo') return comboModal();
+    if (m === 'hint' || m === 'seen') return hintEntryModal();
+    if (m === 'penalty') {
+      return '<div class="overlay mid"><div class="sheet" role="dialog"><h2 class="big">Pénalité</h2><p class="help">Retirer 1 minute au chronomètre ?</p>' +
+        '<button class="btn danger" data-act="applyPenalty">Appliquer −1 min</button><button class="btn" data-act="close">Annuler</button></div></div>';
+    }
+    if (m === 'quit') {
+      return '<div class="overlay mid"><div class="sheet" role="dialog"><h2 class="big">Quitter la partie ?</h2><p class="help">La partie en cours sera perdue.</p>' +
+        '<button class="btn danger" data-act="quit">Quitter</button><button class="btn" data-act="close">Continuer</button></div></div>';
+    }
+    var b = modalBody();
+    if (!b) return '';
+    return '<div class="overlay"><div class="sheet" role="dialog" aria-label="' + esc(b[0]) + '"><div class="sheet-h"><h2>' + esc(b[0]) + '</h2>' +
+      '<button class="round red" data-act="close" aria-label="Fermer">' + ico('x') + '</button></div>' + b[1] + '</div></div>';
+  }
+  function overEndHtml() {
+    if (S.over === 'win') {
+      var left = S.remaining, stars = left >= 25 * 60000 ? 5 : left >= 15 * 60000 ? 4 : left >= 8 * 60000 ? 3 : left >= 3 * 60000 ? 2 : 1;
+      var st = '';
+      for (var i = 1; i <= 5; i++) st += '<span class="' + (i <= stars ? '' : 'off') + '">★</span>';
+      return '<div class="overlay mid"><div class="sheet"><h2 class="big">Évacuation réussie</h2><p class="help">Le sérum ÉCLIPSE est entre de bonnes mains. L\'hélicoptère décolle pendant que le manoir s\'enfonce dans la nuit.</p><div class="stars" aria-label="' + stars + ' étoiles sur 5">' + st + '</div>' +
+        '<div class="stats"><div><b>' + fmt(left) + '</b><span>restantes</span></div><div><b>' + S.errors + '</b><span>erreurs</span></div><div><b>' + S.hintCount + '</b><span>indices</span></div></div>' +
+        msgHtml() + '<button class="btn go" data-act="again">Rejouer</button></div></div>';
+    }
+    if (S.over === 'lose') {
+      return '<div class="overlay mid"><div class="sheet"><h2 class="big">Trop tard</h2><p class="help">Le pilote a perdu espoir et repris l\'air. Le manoir garde ses secrets, et ses morts.</p>' +
+        '<div class="stats"><div><b>' + S.revealed.length + '</b><span>cartes</span></div><div><b>' + S.errors + '</b><span>erreurs</span></div><div><b>' + S.hintCount + '</b><span>indices</span></div></div>' +
+        '<button class="btn go" data-act="again">Rejouer</button></div></div>';
+    }
+    return '';
+  }
+  function slot(x, y, label, act, m, icon, extra, badge) {
+    var dis = !S.running && act === 'open';
+    return '<div class="slot" style="left:' + x + '%;top:' + y + '%"><div class="lab">' + label + '</div>' +
+      '<button class="key3d ' + (extra || '') + '" data-act="' + act + '"' + (m ? ' data-m="' + m + '"' : '') + (dis ? ' disabled' : '') + ' aria-label="' + esc(label.replace(/<br>/g, ' ')) + '">' + ico(icon) + (badge ? '<span class="badge">' + badge + '</span>' : '') + '</button></div>';
+  }
+  function gothicKey(label,act,m,icon,wide,count) {
+    var dis=!S.running && act==='open' && m!=='cards' && m!=='discard';
+    return '<button class="gothic-key'+(wide?' wide':'')+'" data-act="'+act+'" data-m="'+m+'"'+(dis?' disabled':'')+'>'+ico(icon)+'<span>'+esc(label)+'</span>'+'</button>';
+  }
+  function gameView() {
+    return '<div class="bar"><button class="round" data-act="mute" aria-label="Son">'+ico(Sound.isMuted()?'mute':'sound')+'</button><button class="round red" data-act="open" data-m="quit" aria-label="Quitter">'+ico('x')+'</button></div>'+ 
+    '<h1 class="game-title"><span class="manoir-wordmark">Le Manoir<br><span>des Cendres</span></span><span class="app-version">Version 2.0</span></h1><div class="pill"><div class="lcd '+timerClass()+'" id="timer" role="timer" aria-label="Temps restant">'+fmt(S.remaining)+'</div></div><div class="gothic-menu">'+
+    gothicKey('Code','open','code','key185',true)+gothicKey('Combiner','open','combo','rings185',true)+
+    gothicKey('Indices','open','hint','bulb',true)+
+    gothicKey(S.running?'Pause':'Démarrer',S.running?'pause':'play','',S.running?'pause':'play',true)+''+
+    '</div>';
+  }
+  function render() {
+    document.body.classList.toggle('manoir-playing', S.started);
+    $app.innerHTML = S.started ? gameView() : homeView();
+    $modalRoot.innerHTML = S.started ? modalHtml()+overEndHtml() : '';
+    if (S.over && Sound.lastOver !== S.over) { Sound.lastOver = S.over; Sound.sting(S.over); }
+  }
+  function updateTimer() {
+    var t = document.getElementById('timer');
+    if (!t) return;
+    t.textContent = fmt(S.remaining);
+    t.className = 'lcd ' + timerClass();
+  }
+
+  /* ---------- événements ---------- */
+  function handleClick(e) {
+    var b = e.target.closest('[data-act]');
+    if (!b || b.disabled) return;
+    var a = b.getAttribute('data-act');
+    if (coffreDialog.open) return;
+    var codeVideoFile;
+    var beforeSolved = S.solved.length, beforeRevealed = S.revealed.length;
+    if (a === 'start') { startGame(); return; }
+    if (a === 'resume') { S = load() || fresh(); S.running = true; last = Date.now(); S.modal = S.coffreResult ? 'code' : null; S.msg = S.coffreResult || null; delete S.coffreResult; Sound.start(); save(); render(); scrollToResult(); return; }
+    if (a === 'again') { clearSave(); S = fresh(); render(); return; }
+    if (a === 'quit') { clearSave(); S = fresh(); render(); return; }
+    if (a === 'play') { S.running = true; last = Date.now(); Sound.start(); }
+    else if (a === 'pause') { S.running = false; Sound.pause(); }
+    else if (a === 'mute') { Sound.toggle(); }
+    else if (S.over) { return; }
+    else if (a === 'open') {
+      var m = b.getAttribute('data-m');
+      if (m === 'num' || m === 'cards' || m === 'discard' || (!S.running && m !== 'quit')) return;
+      S.modal = m; S.msg = null; S.entry = ''; S.pick = []; S.arm = null; S.comboCards=['','']; S.comboField=m==='combo'?0:null;
+    }
+    else if (a === 'close') { S.modal = null; S.msg = null; S.entry = ''; S.pick = []; S.arm = null; S.comboField = null; }
+    else if (a === 'applyPenalty') { S.errors++; penalty(CODE_PENALTY); S.modal = null; Sound.sting('bad'); }
+    else if (a === 'key') { if(S.modal==='combo'){var f=S.comboField==null?0:S.comboField; var v=S.comboCards[f]||''; if(v.length<2) { var next=v+b.getAttribute('data-k'); S.comboCards[f]=next; if(f===0 && next.length===2 && Number(next)>=1 && Number(next)<=40) S.comboField=1; }} else if (S.entry.length < Number(b.getAttribute('data-len'))) S.entry += b.getAttribute('data-k'); S.msg = null; }
+    else if (a === 'back') { if(S.modal==='combo'){var f=S.comboField==null?0:S.comboField; S.comboCards[f]=(S.comboCards[f]||'').slice(0,-1);}else S.entry=S.entry.slice(0,-1); S.msg=null; }
+    
+    else if (a === 'machine') { S.machine = Number(b.getAttribute('data-n')); S.entry = ''; S.msg = null; }
+    else if (a === 'code') { codeVideoFile = doCode(); }
+    else if (a === 'pick') {
+      var n = Number(b.getAttribute('data-n')), i = S.pick.indexOf(n);
+      if (i >= 0) S.pick.splice(i, 1); else if (S.pick.length < 2) S.pick.push(n); else S.pick = [n];
+      S.msg = null;
+    }
+    else if (a === 'comboFocus') { S.comboField=Number(b.getAttribute('data-field')); S.msg=null; }
+    else if (a === 'comboSet') { var f=S.comboField==null?0:S.comboField; var v=S.comboCards[f]||''; if (/^[0-9]{1,2}$/.test(v)&&Number(v)>=1&&Number(v)<=40) { S.comboCards[f]=String(Number(v)).padStart(2,'0'); S.comboField=1-f; S.msg=null; } else { S.msg={kind:'bad',text:'Numéro de carte de 01 à 40.'}; } }
+    else if (a === 'combine') { doCombine(); }
+    else if (a === 'hintCard') {
+      var num = Number(S.entry), h = HINTS.find(function(x){return x.needs.indexOf(num) >= 0;});
+      if (!CARDS[num]) S.msg = {kind:'info',text:'Saisissez un numéro de carte de 01 à 40.'};
+      else if (!h) S.msg = {kind:'info',text:'Aucun indice spécifique pour cette carte.'};
+      else { S.hintCard = num; S.hintKey = h.key; S.modal = 'hintDetail'; S.arm = null; S.msg = null; }
+    }
+    else if (a === 'hint' && S.modal === 'hintDetail' && b.getAttribute('data-key') === S.hintKey) { doHint(S.hintKey); }
+    if (a === 'code' || a === 'combine') announceDiscards((a === 'code' && S.solved.length > beforeSolved) || (a === 'combine' && S.revealed.length > beforeRevealed));
+    if (codeVideoFile) S.coffreResult = S.msg;
+    save(); render();
+    if (codeVideoFile) {
+      coffreVideo.muted = Sound.isMuted();
+      coffreVideo.src = codeVideoFile;
+      try {
+        coffreDialog.showModal();
+        playCoffre();
+      } catch (e) {
+        if (coffreDialog.open) finishCoffre();
+        else { coffreVideo.removeAttribute('src'); coffreVideo.load(); delete S.coffreResult; save(); scrollToResult(); }
+      }
+    } else if (a === 'code' || a === 'combine') {
+      scrollToResult();
+    }
+  }
+
+  function scrollToResult() {
+    if (!S.msg || !$modalRoot.querySelector) return;
+    var result = $modalRoot.querySelector('.code-msg,.combo-msg');
+    if (result && result.scrollIntoView) result.scrollIntoView({block:'end'});
+  }
+  $app.addEventListener('click', handleClick);
+  $modalRoot.addEventListener('click', handleClick);
+
+  setInterval(function () {
+    if (!S.started || !S.running || S.over) { last = Date.now(); return; }
+    var now = Date.now();
+    var before=S.remaining;
+    S.remaining -= now - last;
+    last = now;
+    S.tick++;
+    if (S.remaining <= 0) { finishCoffre(); lose(); save(); render(); return; }
+    timedCues(before);
+    updateTimer();
+    Sound.time(S.remaining);
+    if (S.tick % 20 === 0) save();
+  }, 250);
+
+  document.addEventListener('touchend', function () { if (S.started && S.running) Sound.resumeIfActive(); }, { passive: true });
+  document.addEventListener('visibilitychange', function () {
+    if (document.hidden) {
+      Sound.suspend();
+      if (coffreDialog.open) {
+        clearTimeout(coffreTimeout);
+        coffreVideo.pause();
+      }
+    } else {
+      Sound.resumeIfActive();
+      if (coffreDialog.open) playCoffre();
+    }
+  });
+  render();
+})();
+</script>
+<button type="button" id="enigm-return" style="position:fixed;bottom:8px;right:8px;z-index:2147483647;background:#171717;color:#e5c58b;border:1px solid #a68a54;border-radius:7px;padding:7px 12px;font:600 12px sans-serif" onclick="document.getElementById('return-layer').hidden=false">↩ ENIGM</button><div id="return-layer" hidden class="overlay mid"><div class="sheet" role="dialog" aria-modal="true"><h2 class="big">Retour à ENIGM ?</h2><p class="help">Revenir au lanceur ?</p><button class="btn go" onclick="if(window.EnigmLauncher&&EnigmLauncher.leave)EnigmLauncher.leave();else location.href='../../index.html'">Confirmer</button><button class="btn" onclick="document.getElementById('return-layer').hidden=true">Annuler</button></div></div><script src="fenetre-gauche-v208.js"></script><script src="ambiance-v212.js"></script></body>
+</html>

@@ -1,0 +1,20 @@
+/* V20.2: stationary background; vector silhouettes only, aligned with the cover crop. */
+#manoir-chauves-souris{position:fixed;inset:0;overflow:hidden;pointer-events:none;z-index:0;display:block}
+#manoir-chauves-souris svg{position:absolute;left:50%;top:50%;width:100vw;height:56.2799vw;max-width:none;transform:translate(-50%,-50%);fill:#07090e;overflow:visible}
+body:not(.manoir-playing) .app{z-index:1}
+body.manoir-playing #manoir-chauves-souris{display:none}
+#manoir-chauves-souris .bat-flight{opacity:0;animation:manoir-bat-flight 12.7s linear infinite}
+#manoir-chauves-souris .bat-wing{transform-origin:0 0;animation:manoir-bat-wing .36s ease-in-out infinite}
+@keyframes manoir-bat-flight{0%{opacity:0;transform:translate(0,0) rotate(-8deg)}4%{opacity:1}12%{transform:translate(-65px,8px) rotate(3deg)}20%{transform:translate(-140px,-10px) rotate(-9deg)}28%{transform:translate(-214px,-2px) rotate(3deg)}36%{transform:translate(-286px,-25px) rotate(-8deg);opacity:1}43%{transform:translate(-355px,-45px) rotate(-10deg);opacity:0}100%{opacity:0;transform:translate(-355px,-45px)}}
+@keyframes manoir-bat-wing{0%,100%{transform:scaleY(1)}50%{transform:scaleY(-.58)}}
+@media (max-aspect-ratio:1672/941){#manoir-chauves-souris svg{width:177.6833vh;height:100vh}}
+/* Portrait: keep the moon visible, and use the exact same horizontal crop for the vector layer. */
+@media (orientation:portrait){body:not(.manoir-playing)::before{background-position:45% center!important}#manoir-chauves-souris svg{left:45%;transform:translate(-45%,-50%)}}
+@media (prefers-reduced-motion:reduce){#manoir-chauves-souris{display:none}}
+
+/* V20.8 : extinction locale aleatoire de la fenetre gauche ; fond fixe. */
+#manoir-fenetre-gauche{position:fixed;inset:0;pointer-events:none;z-index:0;background:url('fenetre-gauche-ombre-v208.webp') center/cover no-repeat;opacity:0;transition:opacity .32s ease-in-out}
+#manoir-fenetre-gauche.eteinte{opacity:1}
+body.manoir-playing #manoir-fenetre-gauche{display:none}
+@media (orientation:portrait){#manoir-fenetre-gauche{background-position:45% center}}
+@media (prefers-reduced-motion:reduce){#manoir-fenetre-gauche{display:none}}

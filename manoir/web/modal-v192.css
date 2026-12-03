@@ -1,0 +1,15 @@
+/* V19.2 : calque modal hors grille ; aucun filtre de composition GPU. */
+#modal-root{position:relative;z-index:1000}
+.overlay,.overlay.mid{backdrop-filter:none!important;-webkit-backdrop-filter:none!important;filter:none!important;top:0!important;right:0!important;bottom:0!important;left:0!important;position:fixed!important;display:flex;align-items:center!important;justify-content:center!important;overflow:auto!important;padding:10px!important;background:rgba(4,4,5,.73)!important}
+#modal-root>.overlay{z-index:1000!important;width:auto!important;height:auto!important;grid-area:auto;box-sizing:border-box}
+#modal-root>.overlay>.sheet,#return-layer>.sheet{width:100%!important;max-width:510px!important;max-height:calc(100vh - 20px)!important;flex:0 1 auto;min-height:0;min-width:0;margin:0;overflow-y:auto!important;visibility:visible!important;opacity:1!important;position:relative;background-color:#15171a!important}
+#modal-root>.overlay>.sheet>*{flex-shrink:0}
+#modal-root .ref-wrap{width:94vw;max-width:640px;max-height:calc(100vh - 20px);overflow-y:auto;flex:0 1 auto;min-width:0;visibility:visible!important;opacity:1!important}
+#modal-root .ref-panel{height:0;aspect-ratio:auto;container-type:normal;position:relative;flex:0 0 auto;overflow:hidden}
+#modal-root .ref-code{padding-top:63.1713555%}
+#modal-root .ref-combo{padding-top:64.4278607%}
+#modal-root .ref-panel button.ref-control{font:400 25px Georgia,serif!important;font-size:clamp(16px,5vw,36px)!important}
+#modal-root .ref-result{flex:none;max-height:25vh;overflow:auto}
+@media (orientation:landscape){#modal-root .ref-wrap{width:130vh;max-width:94vw;max-width:min(94vw,640px)}#modal-root .ref-panel button.ref-control{font-size:clamp(16px,5vh,36px)!important}}
+#return-layer[hidden]{display:none!important}
+.manoir-playing .pill .lcd::before,.manoir-playing .pill .lcd::after{content:none!important;display:none!important}

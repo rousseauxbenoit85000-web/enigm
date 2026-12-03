@@ -1,0 +1,150 @@
+/* V19.7 : cases au-dessus du clavier pour code, combinaison et saisie de carte indice. */
+#modal-root .code-ui,#modal-root .combo-ui{width:100%;max-width:760px;max-height:calc(100vh - 20px);padding:26px 36px 30px;gap:14px;position:relative;isolation:isolate;border:0;border-radius:4px;background:#1a1715 url('gothique-v196/metal.webp') repeat;background-size:150px 510px;box-shadow:0 12px 40px #000e;color:#ffe8b5;font-family:Georgia,'Times New Roman',serif;display:flex;flex-direction:column;align-items:stretch}
+#modal-root .code-ui:before,#modal-root .combo-ui:before{content:'';position:absolute;inset:0;pointer-events:none;border:32px solid transparent;border-image:url('gothique-v196/frame.png') 100 stretch;z-index:-1}
+#modal-root .code-title,#modal-root .combo-title{border:0;background:url('gothique-v196/title.webp') center/100% 100% no-repeat;padding:13px 20px;margin:0 40px;color:#ffe7b0;font:bold 29px/1.1 Georgia,serif;text-shadow:0 2px 3px #000;min-height:56px;display:flex;align-items:center;justify-content:center;text-align:center}
+#modal-root .code-close,#modal-root .combo-close{position:absolute;top:22px;right:22px;width:42px;height:42px;border:3px ridge #d3a66b;background:radial-gradient(circle at 35% 20%,#b22c19,#5a0707 75%);box-shadow:0 3px 6px #000,inset 0 0 0 1px #e6bf77;color:#ffe3a2;font:bold 30px Georgia,serif;border-radius:999px}
+#modal-root .code-body{display:grid;grid-template-columns:minmax(0,125px) minmax(0,1fr);align-items:flex-start;gap:18px}
+#modal-root .code-lock{display:block;min-height:0;aspect-ratio:186/377;background:url('gothique-v196/crest.webp') center/contain no-repeat}
+#modal-root .code-lock>*{display:none}
+#modal-root .code-right{display:flex;flex-direction:column;align-items:center;gap:12px;min-width:0}
+#modal-root .code-digits,#modal-root .hint-fields{display:grid;grid-template-columns:repeat(4,minmax(0,62px));justify-content:center;gap:10px;padding:8px 0;border-top:1px solid #bc9258;border-bottom:1px solid #bc9258;border-radius:0;background:none;width:100%;max-width:390px}
+#modal-root .hint-fields{grid-template-columns:repeat(2,minmax(0,72px));max-width:190px;margin:0 auto}
+#modal-root .code-digit,#modal-root .combo-slot-value{background:url('gothique-v196/parchment.webp') center/100% 100% no-repeat;border:0;box-shadow:0 3px 6px #0008;border-radius:7px;color:#2b1d0d;font:bold 34px Georgia,serif;height:62px;display:grid;place-items:center}
+#modal-root .code-pad,#modal-root .combo-pad{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));max-width:460px;gap:8px;width:100%;margin:0 auto}
+#modal-root button.code-key,#modal-root button.combo-key,#modal-root button.code-action,#modal-root button.combo-action,#modal-root button.combo-submit{background:transparent url('gothique-v196/key.webp') center/100% 100% no-repeat;border:0;border-radius:0;box-shadow:none;text-shadow:0 2px 3px #000,0 0 1px #e9c280;color:#ffe2a6;font:bold 34px/1 Georgia,serif;min-height:58px;padding:6px;appearance:none;-webkit-appearance:none;display:grid;place-items:center}
+#modal-root button.code-action,#modal-root button.combo-action{font-size:27px}
+#modal-root button.code-action.ok,#modal-root button.combo-action.ok,#modal-root button.combo-submit{background:transparent url('gothique-v196/red-key.webp') center/100% 100% no-repeat;color:#ffe4ae}
+#modal-root .combo-top{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;max-width:460px;width:100%;margin:0 auto}
+#modal-root .combo-card-deco,#modal-root .combo-plus{display:none}
+#modal-root .combo-slot{width:100%;display:flex;flex-direction:column;align-items:stretch;gap:5px;border:0;background:none;padding:0;box-shadow:none;outline:none!important}
+#modal-root .combo-slot-label{display:grid;place-items:center;min-height:52px;background:url('gothique-v196/key.webp') center/100% 100% no-repeat;color:#ffe3ac;font:bold 20px Georgia,serif;text-shadow:0 2px 2px #000}
+#modal-root .combo-slot-value{width:100%;height:62px;font-size:30px}
+#modal-root .combo-slot.active .combo-slot-value{outline:2px solid #ffdc8b;outline-offset:2px;box-shadow:0 0 13px #ffc55a8a}
+#modal-root button.combo-submit{max-width:460px;width:100%;font-size:27px;background-image:url('gothique-v196/title.webp');margin:0 auto}
+#modal-root .code-msg,#modal-root .combo-msg{width:100%}
+#modal-root .hint-ui{max-width:620px}
+#modal-root .hint-help{color:#ffe6ba;text-align:center;font-size:18px;line-height:1.25;margin-top:2px;text-shadow:0 1px 2px #000}
+#modal-root .hint-pad{max-width:420px}
+@media (max-width:600px) and (orientation:portrait){#modal-root .code-ui,#modal-root .combo-ui{padding:18px 20px 24px;gap:10px}#modal-root .code-ui:before,#modal-root .combo-ui:before{border-width:22px}#modal-root .code-title,#modal-root .combo-title{margin:0 26px 0 0;font-size:21px;min-height:48px;padding:10px}#modal-root .code-close,#modal-root .combo-close{right:12px;top:15px;width:33px;height:33px;font-size:23px}#modal-root .code-body{grid-template-columns:1fr}#modal-root .code-lock{display:none}#modal-root .code-digits{grid-template-columns:repeat(4,minmax(0,1fr));max-width:320px}#modal-root .code-digit,#modal-root .combo-slot-value{height:52px;font-size:28px}#modal-root .combo-top{grid-template-columns:1fr 1fr;gap:10px}#modal-root .combo-slot-label{width:100%;min-height:40px;font-size:17px}#modal-root .combo-slot-value{height:49px;font-size:25px}#modal-root button.combo-submit{min-height:48px}#modal-root button.code-key,#modal-root button.combo-key,#modal-root button.code-action,#modal-root button.combo-action{min-height:53px;font-size:29px}}
+@media (orientation:landscape) and (max-height:560px){#modal-root .code-ui,#modal-root .combo-ui{max-width:700px;padding:15px 25px 18px;gap:7px}#modal-root .code-ui:before,#modal-root .combo-ui:before{border-width:23px}#modal-root .code-title,#modal-root .combo-title{min-height:40px;font-size:22px;padding:8px;margin:0 38px}#modal-root .code-close,#modal-root .combo-close{width:32px;height:32px;top:12px;right:16px;font-size:23px}#modal-root .code-body{grid-template-columns:80px minmax(0,1fr);gap:10px}#modal-root .code-right{display:flex;gap:8px}#modal-root .code-digits,#modal-root .hint-fields{padding:4px 0;gap:6px}#modal-root .code-digit,#modal-root .combo-slot-value{height:42px;font-size:25px}#modal-root .code-pad,#modal-root .combo-pad{gap:5px}#modal-root button.code-key,#modal-root button.combo-key,#modal-root button.code-action,#modal-root button.combo-action,#modal-root button.combo-submit{min-height:42px;font-size:25px}#modal-root .combo-slot-label{min-height:42px;font-size:17px}#modal-root .combo-top{gap:10px}#modal-root .hint-help{font-size:15px}}
+@media (min-width:601px) and (min-height:561px){#modal-root .code-ui:before,#modal-root .combo-ui:before{border-width:46px}}
+
+/* V19.8: code seul, sans ecusson; reduction de largeur de 20 %. */
+#modal-root .code-entry-ui{width:80%;max-width:608px;min-width:0;align-items:stretch}
+#modal-root .code-entry-ui .code-body{display:block;width:100%;min-width:0}
+#modal-root .code-entry-ui .code-right{display:flex;flex-direction:column;align-items:center;width:100%;min-width:0}
+#modal-root .code-entry-ui .code-digits{width:100%;max-width:390px;grid-template-columns:repeat(4,minmax(0,62px));justify-content:center;margin:0 auto}
+#modal-root .code-entry-ui .code-pad{width:100%;margin:0 auto}
+@media (orientation:landscape) and (max-height:560px){#modal-root .code-entry-ui{max-width:560px}}
+@media (max-width:600px) and (orientation:portrait){#modal-root .code-entry-ui{padding-inline:14px}#modal-root .code-entry-ui .code-title{margin:0 20px;min-height:44px;font-size:clamp(15px,4.2vw,21px);padding:8px}#modal-root .code-entry-ui .code-close{right:6px;top:8px;width:28px;height:28px;font-size:20px}#modal-root .code-entry-ui .code-digits{grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}}
+
+/* V19.9 : reduction de 20 % des fenetres de saisie Indices et Combiner. */
+#modal-root .hint-ui{width:80%;max-width:496px;min-width:0}
+#modal-root .combo-ui{width:80%;max-width:608px;min-width:0}
+@media (orientation:landscape) and (max-height:560px){
+  #modal-root .hint-ui,#modal-root .combo-ui{max-width:560px}
+}
+@media (max-width:600px) and (orientation:portrait){
+  #modal-root .hint-ui,#modal-root .combo-ui{padding-inline:14px}
+  #modal-root .hint-ui .code-title,#modal-root .combo-ui .combo-title{margin:0 20px;min-height:44px;font-size:clamp(15px,4.2vw,21px);padding:8px}
+  #modal-root .hint-ui .code-close,#modal-root .combo-ui .combo-close{right:6px;top:8px;width:28px;height:28px;font-size:20px}
+}
+
+
+/* V21.6 travail : corrige la fenetre Combiner pour afficher tout le texte du resultat. */
+#modal-root .combo-ui{overflow-y:auto;overscroll-behavior:contain;padding-bottom:18px}
+#modal-root .combo-msg{width:100%;max-height:30vh;overflow:auto;padding-bottom:6px}
+#modal-root .combo-msg .msg{margin-bottom:0}
+@media (orientation:landscape){
+  #modal-root .combo-ui{max-height:calc(100vh - 10px)}
+  #modal-root .combo-top{gap:10px}
+  #modal-root .combo-slot-label{min-height:44px;font-size:18px}
+  #modal-root .combo-slot-value{height:52px;font-size:27px}
+  #modal-root .combo-pad{gap:6px}
+  #modal-root button.combo-key,#modal-root button.combo-action,#modal-root button.combo-submit{min-height:39px;font-size:24px}
+  #modal-root button.combo-submit{font-size:24px}
+}
+@media (orientation:landscape) and (max-height:560px){
+  #modal-root .combo-msg{max-height:22vh}
+  #modal-root .combo-slot-value{height:40px;font-size:23px}
+  #modal-root .combo-slot-label{min-height:38px;font-size:16px}
+  #modal-root button.combo-key,#modal-root button.combo-action,#modal-root button.combo-submit{min-height:36px;font-size:21px}
+}
+
+
+/* V21.6 travail : code compact */
+#modal-root .code-entry-ui{
+  width:68%;max-width:516px;max-height:calc(100vh - 28px);max-height:calc(100dvh - 28px);
+  padding:15px 22px 18px;gap:8px;overflow-y:auto;overflow-x:hidden;overscroll-behavior:contain;
+}
+#modal-root .code-entry-ui>*{flex-shrink:0}
+#modal-root .code-entry-ui:before{border-width:24px}
+#modal-root .code-entry-ui .code-title{min-height:44px;padding:8px 10px;margin:0 27px;font-size:23px}
+#modal-root .code-entry-ui .code-close{top:9px;right:9px;width:32px;height:32px;font-size:23px}
+#modal-root .code-entry-ui .code-right{gap:7px}
+#modal-root .code-entry-ui .code-digits{max-width:300px;grid-template-columns:repeat(4,minmax(0,1fr));gap:7px;padding:4px 0}
+#modal-root .code-entry-ui .code-digit{height:44px;font-size:28px}
+#modal-root .code-entry-ui .code-pad{max-width:360px;gap:6px}
+#modal-root .code-entry-ui button.code-key,#modal-root .code-entry-ui button.code-action{min-height:44px;font-size:27px;padding:3px}
+#modal-root .code-entry-ui .code-msg{margin:0;overflow-wrap:anywhere;flex-shrink:0}
+#modal-root .code-entry-ui .code-msg .msg{padding:7px 9px;gap:5px;font-size:15px}
+#modal-root .code-entry-ui .code-msg .num{width:36px;height:36px;font-size:17px}
+#modal-root .code-entry-ui .code-msg .what{font-size:11px}
+#modal-root .code-entry-ui .code-msg .name{font-size:16px}
+@media (max-width:600px) and (orientation:portrait){
+  #modal-root .code-entry-ui{padding:12px 12px 15px;max-width:430px}
+  #modal-root .code-entry-ui .code-title{margin:0 20px;min-height:40px;font-size:clamp(15px,4vw,21px);padding:6px}
+  #modal-root .code-entry-ui .code-close{top:7px;right:6px;width:28px;height:28px;font-size:20px}
+  #modal-root .code-entry-ui .code-digit{height:40px;font-size:25px}
+}
+@media (orientation:landscape) and (max-height:560px){
+  #modal-root .code-entry-ui{max-width:476px;padding:9px 16px 12px;gap:5px}
+  #modal-root .code-entry-ui .code-title{min-height:34px;font-size:19px;padding:5px 8px}
+  #modal-root .code-entry-ui .code-close{top:6px;right:7px;width:28px;height:28px;font-size:20px}
+  #modal-root .code-entry-ui .code-right{gap:5px}
+  #modal-root .code-entry-ui .code-digits{max-width:260px;padding:3px 0;gap:5px}
+  #modal-root .code-entry-ui .code-digit{height:33px;font-size:23px}
+  #modal-root .code-entry-ui .code-pad{max-width:320px;gap:4px}
+  #modal-root .code-entry-ui button.code-key,#modal-root .code-entry-ui button.code-action{min-height:36px;font-size:22px}
+}
+
+/* V21.6 travail : champ unique pour les codes de 3 ou 4 chiffres. */
+#modal-root .code-entry-ui .code-digits{grid-template-columns:minmax(0,1fr);max-width:230px;border:0;padding:0;gap:0}
+#modal-root .code-entry-ui .code-value{width:100%;font-variant-numeric:tabular-nums;letter-spacing:.14em;padding:0 12px;min-width:0}
+
+/* V21.7 : combinaison compacte, mêmes proportions que la fenêtre Code. */
+#modal-root .combo-ui{width:68%;max-width:516px;max-height:calc(100vh - 28px);max-height:calc(100dvh - 28px);padding:15px 22px 18px;gap:8px;overflow-y:auto;overflow-x:hidden;overscroll-behavior:contain}
+#modal-root .combo-ui>*{flex-shrink:0}
+#modal-root .combo-ui:before{border-width:24px}
+#modal-root .combo-ui .combo-title{min-height:44px;padding:8px 10px;margin:0 27px;font-size:23px}
+#modal-root .combo-ui .combo-close{top:9px;right:9px;width:32px;height:32px;font-size:23px}
+#modal-root .combo-ui .combo-top{max-width:360px;gap:8px}
+#modal-root .combo-ui .combo-slot{gap:3px;min-width:0}
+#modal-root .combo-ui .combo-slot-label{min-height:30px;font-size:16px}
+#modal-root .combo-ui .combo-slot-value{height:40px;font-size:26px}
+#modal-root .combo-ui .combo-pad{max-width:360px;gap:6px}
+#modal-root .combo-ui button.combo-key,#modal-root .combo-ui button.combo-action,#modal-root .combo-ui button.combo-submit{min-height:40px;font-size:25px;padding:3px}
+#modal-root .combo-ui button.combo-submit{max-width:360px;font-size:21px}
+#modal-root .combo-ui .combo-msg{max-height:none;overflow:visible;margin:0;padding:0;overflow-wrap:anywhere;flex-shrink:0}
+#modal-root .combo-ui .combo-msg .msg{padding:7px 9px;gap:5px;font-size:15px}
+#modal-root .combo-ui .combo-msg .num{width:36px;height:36px;font-size:17px}
+#modal-root .combo-ui .combo-msg .what{font-size:11px}
+#modal-root .combo-ui .combo-msg .name{font-size:16px}
+@media (max-width:600px) and (orientation:portrait){
+ #modal-root .combo-ui{padding:12px 12px 15px;max-width:430px}
+ #modal-root .combo-ui .combo-title{margin:0 20px;min-height:40px;font-size:clamp(15px,4vw,21px);padding:6px}
+ #modal-root .combo-ui .combo-close{top:7px;right:6px;width:28px;height:28px;font-size:20px}
+}
+@media (orientation:landscape) and (max-height:560px){
+ #modal-root .combo-ui{max-width:476px;padding:9px 16px 12px;gap:5px}
+ #modal-root .combo-ui .combo-title{min-height:34px;font-size:19px;padding:5px 8px}
+ #modal-root .combo-ui .combo-close{top:6px;right:7px;width:28px;height:28px;font-size:20px}
+ #modal-root .combo-ui .combo-top{max-width:320px;gap:6px}
+ #modal-root .combo-ui .combo-slot-label{min-height:25px;font-size:14px}
+ #modal-root .combo-ui .combo-slot-value{height:30px;font-size:23px}
+ #modal-root .combo-ui .combo-pad{max-width:320px;gap:4px}
+ #modal-root .combo-ui button.combo-key,#modal-root .combo-ui button.combo-action,#modal-root .combo-ui button.combo-submit{min-height:32px;font-size:22px}
+ #modal-root .combo-ui button.combo-submit{max-width:320px;font-size:19px}
+}
+/* Un seul défilement dans chaque fenêtre, y compris le texte des résultats. */
+#modal-root .code-entry-ui .code-msg{max-height:none;overflow:visible}
