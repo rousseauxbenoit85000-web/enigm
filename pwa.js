@@ -42,7 +42,7 @@
   window.addEventListener('pageshow', playIntro);
   document.addEventListener('visibilitychange', playIntro);
   window.addEventListener('DOMContentLoaded', async () => {
-    document.getElementById('launcherVersion').textContent = 'ENIGM · V21.9 PWA';
+    document.getElementById('launcherVersion').textContent = 'ENIGM · V22.0 PWA';
     const panel = document.createElement('aside');
     panel.className = 'pwa-tools';
     panel.innerHTML = '<button type="button" aria-pressed="false">Musique</button><button type="button" hidden>Installer</button><span role="status"></span>';
