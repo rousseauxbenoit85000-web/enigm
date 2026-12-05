@@ -9,7 +9,7 @@ const prefix = (process.env.ENIGM_PREFIX || '').replace(/\/$/, '');
 const types = {
   '.html':'text/html; charset=utf-8', '.js':'text/javascript; charset=utf-8', '.css':'text/css; charset=utf-8',
   '.webmanifest':'application/manifest+json', '.json':'application/json', '.png':'image/png', '.webp':'image/webp',
-  '.jpg':'image/jpeg', '.svg':'image/svg+xml', '.mp4':'video/mp4', '.ogg':'audio/ogg', '.wav':'audio/wav',
+  '.jpg':'image/jpeg', '.jpeg':'image/jpeg', '.mjs':'text/javascript; charset=utf-8', '.woff2':'font/woff2', '.svg':'image/svg+xml', '.mp4':'video/mp4', '.ogg':'audio/ogg', '.wav':'audio/wav',
   '.txt':'text/plain; charset=utf-8', '.mp3':'audio/mpeg', '.glb':'model/gltf-binary',
 };
 const server = http.createServer(async (req, res) => {
@@ -20,7 +20,7 @@ const server = http.createServer(async (req, res) => {
     path = path.slice(prefix.length);
     if (path.endsWith('/')) path += 'index.html';
     const target = resolve(join(root, path));
-    const type = types[extname(target)];
+    const type = types[extname(target).toLowerCase()];
     if (!target.startsWith(root + sep) || !type) { res.writeHead(404).end(); return; }
     if (!['GET','HEAD'].includes(req.method)) { res.writeHead(405).end(); return; }
     file = await fs.open(target,'r');

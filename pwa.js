@@ -33,23 +33,38 @@
   const intro = new Audio(new URL('native/enigm_intro.ogg', base));
   intro.loop = true;
   intro.volume = 0.35;
-  let enabled = false;
+  const muteKey = 'fr.enigm.pwa.launcher.music.muted';
+  let enabled = true;
+  try { enabled = localStorage.getItem(muteKey) !== '1'; } catch (_) {}
+  let active = true;
   function playIntro() {
-    if (enabled && !document.hidden) intro.play().catch(() => {});
-    else intro.pause();
+    if (!enabled || !active || document.hidden) {
+      intro.pause();
+    } else if (intro.paused) {
+      intro.play().catch(() => {});
+    }
   }
-  window.addEventListener('pagehide', () => intro.pause());
-  window.addEventListener('pageshow', playIntro);
+  window.addEventListener('pagehide', () => { active = false; playIntro(); });
+  window.addEventListener('pageshow', () => { active = true; playIntro(); });
   document.addEventListener('visibilitychange', playIntro);
+  // If autoplay is blocked, start on the first ordinary trusted interaction.
+  for (const event of ['pointerup', 'click', 'keydown']) {
+    document.addEventListener(event, e => {
+      if (e.isTrusted && !e.target.closest?.('[data-enigm-music]')) playIntro();
+    }, true);
+  }
   window.addEventListener('DOMContentLoaded', async () => {
-    document.getElementById('launcherVersion').textContent = 'ENIGM · V22.0 PWA';
+    document.getElementById('launcherVersion').textContent = 'ENIGM · v2.3.25 PWA';
     const panel = document.createElement('aside');
     panel.className = 'pwa-tools';
-    panel.innerHTML = '<button type="button" aria-pressed="false">Musique</button><button type="button" hidden>Installer</button><span role="status"></span>';
+    panel.innerHTML = '<button type="button" data-enigm-music aria-pressed="false">Musique</button><button type="button" hidden>Installer</button><span role="status"></span>';
     document.body.append(panel);
     const [sound, install, status] = panel.children;
+    sound.setAttribute('aria-pressed', String(enabled));
+    playIntro();
     sound.onclick = () => {
       enabled = !enabled;
+      try { localStorage.setItem(muteKey, enabled ? '0' : '1'); } catch (_) {}
       sound.setAttribute('aria-pressed', String(enabled));
       playIntro();
     };
