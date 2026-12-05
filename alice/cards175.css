@@ -132,3 +132,15 @@ body.alice-modal .card-intro{visibility:hidden}
 /* V18.4 : aucun titre visible au-dessus des claviers ; croix a droite. */
 .keypad-header{display:flex;align-items:center;justify-content:flex-end;min-height:44px;margin:0 0 4px;}
 .overlay.keypad .keypad-close{flex:0 0 44px;}
+.home-history { display:none }
+@media (orientation:portrait) {
+  #home .home-story { display:none }
+  #home .home-layout { height:100%; min-height:0; justify-content:center }
+  #home .home-stage { max-width:min(100%,calc((100vh - 76px) * .91387)); max-width:min(100%,calc((100dvh - 76px) * .91387)) }
+  .home-history { display:block; flex:none; width:min(66%,300px); height:48px; border:0; background:transparent url(ribbon181.webp) center / 100% 100% no-repeat; color:#56182e; font:bold italic 21px Georgia,serif; cursor:pointer }
+}
+/* Le ruban Retour est dessiné dans le pied de la carte. */
+#aliceReturnDialog .paper-card-body { bottom:calc(29.2% + 4px); padding-block:0 }
+#aliceReturnDialog .paper-content { display:flex; flex-direction:column; flex:1 0 auto; margin:0 }
+#aliceReturnDialog .paper-content p { margin:auto 0; padding-block:4px }
+#aliceReturnDialog .paper-content .paper-button { flex:none; margin:0 }

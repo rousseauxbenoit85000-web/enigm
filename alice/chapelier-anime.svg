@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1672" height="941" viewBox="0 0 1672 941">
+  <defs>
+    <linearGradient id="lid" x2=".2" y2="1" gradientUnits="objectBoundingBox">
+      <stop stop-color="#68402e"/><stop offset=".5" stop-color="#ad7768"/><stop offset=".86" stop-color="#ac8078"/><stop offset="1" stop-color="#543635"/>
+    </linearGradient>
+    <filter id="soft" x="-60%" width="220%" y="-25%" height="150%"><feGaussianBlur stdDeviation="2.1"/></filter>
+  </defs>
+  <style>
+    .vapor,.blink { opacity:0 }
+    @media (prefers-reduced-motion:no-preference) {
+      .vapor { animation: rise 4.8s ease-in-out -1s infinite }
+      .later { animation-delay:-2.3s; animation-duration:5.3s }
+      .cat-wisp { animation-delay:-3.1s; animation-duration:5.6s }
+      .cat-trail { animation-delay:-.8s; animation-duration:4.7s }
+      .blink { animation: blink 12s linear infinite }
+      @keyframes rise {
+        0% { opacity:0; transform:translate(0,0) }
+        24% { opacity:.88 }
+        65% { opacity:.63 }
+        100% { opacity:0; transform:translate(8px,-23px) }
+      }
+      @keyframes blink {
+        0%,32%,34.2%,85%,87.2%,100% { opacity:0; transform:scaleY(0) }
+        32.8%,33.2%,85.8%,86.2% { opacity:1; transform:scaleY(1) }
+      }
+    }
+  </style>
+  <g fill="none" stroke="#fff7ed" stroke-linecap="round" filter="url(#soft)">
+    <path class="vapor" stroke-width="7" d="M292 504c-10-15 12-22 5-38s-17-20-10-33"/>
+    <path class="vapor later" stroke-width="5.5" d="M317 504c12-12-9-24-5-38s15-18 9-30"/>
+    <path class="vapor cat-wisp" stroke-width="7" d="M1211 675c-9-14 13-25 7-39s-15-20-8-33"/>
+    <path class="vapor cat-trail" stroke-width="5.5" d="M1240 675c12-15-9-25-5-38s13-21 7-31"/>
+  </g>
+  <g transform="translate(288 367) rotate(18)">
+    <g class="blink"><path fill="url(#lid)" d="M-19 6Q-5-6 10 1Q17 4 22 11Q2 19-19 6Z"/><path fill="none" stroke="#4c3030" stroke-width="1.6" d="M-19 6Q1 17 21 11"/></g>
+  </g>
+  <g transform="translate(356 393) rotate(16)">
+    <g class="blink"><path fill="url(#lid)" d="M-16 7Q-4-4 9 1Q15 4 18 10Q1 17-16 7Z"/><path fill="none" stroke="#432c28" stroke-width="1.5" d="M-16 7Q0 15 18 10"/></g>
+  </g>
+</svg>
