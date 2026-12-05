@@ -1,0 +1,266 @@
+:root{color-scheme:dark;font:16px "Segoe UI",Roboto,Arial,sans-serif;--gold:#e4ba80}
+*{box-sizing:border-box}[hidden]{display:none!important}
+body{margin:0;min-height:100vh;background:#07101b;color:#f7e7c2}
+main{width:100%;margin:auto}
+.orientation{margin:auto;min-width:0}.orientation.tall{display:none}
+.orientation>svg{display:block;width:min(100%,calc(100dvh * 16 / 9));height:auto;max-height:100dvh;margin:auto}
+#session .orientation>svg{width:min(100%,calc(100dvh * 1440 / 880))}
+@media(orientation:portrait){.orientation.wide{display:none}.orientation.tall{display:block}.orientation>svg{width:min(100%,calc(100dvh * 9 / 16))}#session .orientation>svg{width:min(100%,calc(100dvh * 800 / 1280))}}
+.cmd{cursor:pointer;outline:none}
+.cmd:focus-visible .focus-ring{stroke:#fff4bb;stroke-width:3}
+.cmd:focus-visible text{paint-order:stroke;stroke:#e6bc7e;stroke-width:.7}
+.cmd text,.cmd image{pointer-events:all}
+.cmd{touch-action:manipulation}
+button,select,input{font:inherit;min-height:48px;color:inherit}
+button{color:#f9e5bc;background:linear-gradient(145deg,#243d55,#12243b);border:1px solid #aa8555;border-radius:7px;padding:0 12px;cursor:pointer;touch-action:manipulation;font-weight:650}
+button:focus-visible,input:focus-visible,select:focus-visible,.ob-view:focus-visible{outline:2px solid #ffe4a3;outline-offset:3px}
+input,select{background:#0b1528;border:1px solid #b38552;border-radius:6px;padding:0 9px;width:100%;min-width:0}
+.visually-hidden{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap;border:0}
+#read-card{display:flex;justify-content:center;flex-wrap:wrap;gap:8px;margin:6px auto 10px;padding:0 9px}
+.surface{position:fixed;inset:clamp(0px,1.8vmin,16px);z-index:2;max-width:780px;margin:auto;padding:clamp(9px,2.1vmin,19px);overflow:auto;border:1px solid #b48b52;border-radius:10px;background:#101b2c;box-shadow:0 0 0 100vmax #03070ed9}
+.surface.machine{max-width:1160px;display:grid;grid-template-rows:auto minmax(0,1fr) auto;gap:6px}
+.surface-head{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:8px}
+.surface h2,.surface h3{margin:0;color:#ffe1a0;font-family:Georgia,serif}
+.surface p{line-height:1.55}.surface .local-status{color:#ffcb98;min-height:1.3em}
+.surface iframe{display:block;width:100%;height:100%;min-height:0;border:1px solid #745335;border-radius:7px;background:#101b2c}
+.fields,.options{display:grid;gap:9px;margin:10px 0}.fields label{display:grid;gap:5px}.options{grid-template-columns:repeat(auto-fit,minmax(min(150px,100%),1fr))}
+.keypad{display:grid;grid-template-columns:repeat(3,minmax(48px,1fr));gap:7px;width:min(100%,300px);margin:9px auto}
+.ob-controls{display:flex;justify-content:center;flex-wrap:wrap;gap:7px}
+.ob-view{display:grid;place-items:center;overflow:hidden;touch-action:none;width:100%;height:68dvh;min-height:150px;background:#09101c;border:1px solid #9c7749;border-radius:6px;margin:8px 0}
+.ob-view img{max-width:100%;max-height:100%;min-width:0;min-height:0;width:auto;height:auto;display:block;transform:translate(var(--x),var(--y)) scale(var(--z));touch-action:none;pointer-events:none}
+.ob-view.zoomed{cursor:grab}
+.surface.is-full{max-width:none;inset:0}.surface.is-full .ob-view{height:calc(100dvh - 124px)}
+
+
+/* Size the whole scene and its controls against one viewport, not separately. */
+html,body{width:100%;height:100%;margin:0;overflow:hidden;overscroll-behavior:none}
+body{min-height:0;height:100dvh}
+main{width:100%;height:100%;min-height:0;margin:0}
+#welcome,#session{width:100%;height:100%;min-width:0;min-height:0;overflow:hidden}
+#welcome{display:grid;grid-template-rows:minmax(0,1fr)}
+#session{display:grid;grid-template-rows:minmax(0,1fr) auto}
+#welcome .orientation,#session .orientation{margin:0;width:100%;height:100%;min-width:0;min-height:0;overflow:hidden}
+#welcome .orientation>svg,#session .orientation>svg{display:block;width:100%;height:100%;max-width:100%;max-height:100%;margin:0}
+#session-controls{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:4px 8px;padding:4px max(6px,env(safe-area-inset-right)) max(4px,env(safe-area-inset-bottom)) max(6px,env(safe-area-inset-left))}
+#session-controls #read-card{margin:0;padding:0;gap:4px 6px}
+#session-controls:has(#read-card[hidden]){display:none}
+#session-controls button{min-height:44px;padding:0 10px}
+.surface{overscroll-behavior:contain;scrollbar-width:none}
+.surface::-webkit-scrollbar{display:none}
+@media (orientation:landscape) and (max-height:500px){
+ .surface{inset:4px;padding:7px}
+ .surface-head{margin-bottom:4px}
+ .surface-head button{min-height:42px}
+ .surface .number-form{display:grid;grid-template-columns:minmax(0,1fr) minmax(155px,46%);gap:10px;align-items:start}
+ .surface .number-form .keypad{margin:0 auto;gap:3px;grid-template-columns:repeat(3,minmax(38px,1fr))}
+ .surface .number-form .keypad button{min-height:40px;padding:0 6px}
+}
+
+#session{position:relative;isolation:isolate}
+#session .scene-background{position:absolute;inset:0;z-index:0;pointer-events:none;overflow:hidden}
+#session .game-screen,#session-controls{position:relative;z-index:1}
+/* The welcome screen's double gold rule and Greek-key corners, fitted to the viewport. */
+.session-trim{
+ --trim-edge:clamp(6px,2.4vmin,22px);
+ --trim-gap:clamp(4px,1.33vmin,12px);
+ --trim-corner:clamp(22px,7.1vmin,64px);
+ position:absolute;inset:var(--trim-edge);z-index:2;pointer-events:none;
+ border:clamp(1px,.22vmin,2px) solid #be975b;border-radius:clamp(6px,1.55vmin,14px);
+}
+.session-trim::before{
+ content:"";position:absolute;inset:calc(var(--trim-gap) - 1px);
+ border:1px solid rgba(190,151,91,.39);border-radius:clamp(4px,1.1vmin,10px);
+}
+.session-trim i{
+ position:absolute;width:var(--trim-corner);height:var(--trim-corner);
+ background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-2 -2 68 68'%3E%3Cpath d='M0 64V0h64 M8 46V8h38' fill='none' stroke='%23E1BB7A' stroke-width='3'/%3E%3C/svg%3E") center/contain no-repeat;
+}
+.session-trim i:nth-child(1){top:var(--trim-gap);left:var(--trim-gap)}
+.session-trim i:nth-child(2){top:var(--trim-gap);right:var(--trim-gap);transform:rotate(90deg)}
+.session-trim i:nth-child(3){bottom:var(--trim-gap);right:var(--trim-gap);transform:rotate(180deg)}
+.session-trim i:nth-child(4){bottom:var(--trim-gap);left:var(--trim-gap);transform:rotate(270deg)}
+
+
+/* Same lapis, gold trim and papyrus artwork as the Nil welcome screen. */
+.surface{
+ --nil-bronze:#9f7949;--nil-gold:#e5ba78;--nil-cream:#ffedc5;
+ --nil-margin:clamp(4px,1.8vmin,16px);
+ --nil-paper:url("visual/art-03.webp");--nil-lapis:url("visual/art-02.webp");
+ inset:var(--nil-margin);color:var(--nil-cream);
+ background:radial-gradient(ellipse at 38% 0%,#1d334c 0%,#0d1828 46%,#090f1a 100%);
+ border:1px solid var(--nil-bronze);border-radius:11px;
+ box-shadow:inset 0 0 0 3px #08101b,inset 0 0 0 4px #a8844c77,0 0 0 100vmax #03070ebd;
+ padding:clamp(10px,2.1vmin,19px);
+}
+.surface:not(.machine):not([data-kind="observation-card"]){height:fit-content;max-height:calc(100% - 2 * var(--nil-margin));}
+.surface-head{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,calc(100% - 196px)) minmax(0,1fr);align-items:center;gap:6px;position:relative;text-align:center;padding:0 0 9px;margin:0 0 9px;border-bottom:1px solid #ac8554;}
+.surface-head::after{content:"";position:absolute;left:50%;bottom:-4px;width:7px;height:7px;background:#d3a465;transform:translateX(-50%) rotate(45deg);pointer-events:none}
+.surface .surface-head h2{color:#ffe7b0;font-size:clamp(1.05rem,3vmin,1.65rem);line-height:1.13;overflow-wrap:anywhere}
+.surface h3{color:#e6bf82;font-size:1.05rem}
+.surface p{margin:8px 0}
+.surface .local-status{font-size:.92rem;color:#ffd9a1}
+.surface .local-status:empty{display:none}
+.surface button{
+ background:var(--nil-paper) center / 100% 100% no-repeat;color:#332012;border:0;border-radius:4px;
+ min-width:0;min-height:45px;padding:6px 12px 6px clamp(19px,4vw,36px);
+ font:bold clamp(.82rem,2.5vmin,1.02rem) Georgia,serif;line-height:1.16;
+}
+.surface button:disabled{opacity:.55}
+.surface button:focus-visible{outline-offset:1px}
+.surface .surface-head button{padding:4px 9px;color:#ffe8b7;background:var(--nil-lapis) center / 100% 100% no-repeat;min-height:42px}
+.surface .keypad button{
+ color:#ffedbf;background:linear-gradient(160deg,#203b59,#0b172a);
+ border:1px solid #ac8554;box-shadow:inset 0 0 0 2px #0e1a2c;
+ border-radius:5px;padding:3px 4px;font-size:1.04rem;min-height:43px;
+}
+.surface .keypad .keypad-submit{background:linear-gradient(155deg,#ffe1a0,#ca9859);color:#322116;box-shadow:inset 0 0 0 2px #dcb576;}
+.surface label span{font:bold .92rem Georgia,serif;color:#e8c48a}
+.surface input,.surface select{
+ color:#ffedc5;background:#0a1322;border:1px solid var(--nil-bronze);box-shadow:inset 0 0 0 2px #162238;
+}
+.surface .ob-controls{align-items:center;gap:5px}
+.surface .ob-controls button{padding:3px 10px 3px 20px;min-height:40px}
+.surface .ob-controls output{color:#ffe4a0;padding:0 4px;font-weight:bold}
+.surface[data-kind="observation-card"]{display:grid;grid-template-rows:auto minmax(0,1fr) auto;gap:5px}
+.surface[data-kind="observation-card"] .ob-view{height:auto;min-height:0;margin:0;box-shadow:inset 0 0 0 2px #0f1724}
+.surface.is-full{--nil-margin:0px;inset:0}
+@media (orientation:landscape) and (max-height:500px){
+ .surface{--nil-margin:4px;padding:8px}
+ .surface.is-full{--nil-margin:0px}
+ .surface-head{padding-bottom:5px;margin-bottom:6px}
+ .surface-head button{min-height:36px}
+ .surface .number-form .keypad button{min-height:39px}
+}
+
+
+/* Keep the two-digit card fields centered above its keypad in both orientations. */
+.surface:is([data-kind="hints"],[data-kind="observations"],[data-kind="machines"]) .number-form{display:grid;grid-template-columns:minmax(0,1fr);justify-items:center;gap:6px}
+.surface:is([data-kind="hints"],[data-kind="observations"],[data-kind="machines"]) .number-form .fields{margin:0;text-align:center}
+.surface:is([data-kind="hints"],[data-kind="observations"],[data-kind="machines"],[data-kind="combine"]) .number-form input{
+ width:calc(2ch + 1.75rem);justify-self:center;padding:0 6px;text-align:center;
+ font-variant-numeric:tabular-nums;
+}
+.surface:is([data-kind="hints"],[data-kind="observations"],[data-kind="machines"]) .number-form .keypad{margin:0 auto}
+
+
+/* Suppress pointer highlights without removing keyboard focus. */
+html{-webkit-tap-highlight-color:transparent}
+.cmd:focus:not(:focus-visible),button:focus:not(:focus-visible){outline:none}
+
+.surface .surface-head button{justify-self:start;white-space:nowrap;padding-inline:6px}
+.surface .surface-head h2{grid-column:2}
+
+.surface .hint-status,.surface[data-kind="machines"] .local-status{text-align:center}
+
+.surface[data-kind="combine"] .number-form .fields{width:min(100%,168px);margin-inline:auto;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;text-align:center}
+
+/* Fit the three welcome actions without covering the decorative divider. */
+#welcome.resume-available .wide [data-action="start"]{transform:translateY(-65px)}
+#welcome.resume-available .wide [data-action="new"]{transform:translateY(-75px)}
+#welcome.resume-available .wide [data-action="story"]{transform:translateY(23px)}
+#welcome.resume-available .tall [data-action="start"]{transform:translateY(-67px)}
+#welcome.resume-available .tall [data-action="new"]{transform:translateY(-75px)}
+#welcome.resume-available .tall [data-action="story"]{transform:translateY(31px)}
+
+body:has(.surface.machine:not([hidden])) #session{visibility:hidden}
+
+
+/* Match the welcome screen's gold rules and corner ornaments on Histoire. */
+.surface:is([data-kind="story"],[data-kind="code"],[data-kind="combine"],[data-kind="machines"],[data-kind="hints"],[data-kind="observations"],[data-kind="settings"]){
+ --story-edge:8px;
+ --story-corner:clamp(19px,5vmin,34px);
+ border:clamp(1px,.22vmin,2px) solid #be975b;
+ border-radius:12px;
+ box-shadow:0 0 0 100vmax #03070ebd;
+ padding:clamp(15px,3vmin,25px);
+ background:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2068%2068%22%3E%3Cg%20transform%3D%22rotate(0)%22%3E%3Cpath%20d%3D%22M2%2066V2h64%20M10%2048V10h38%22%20fill%3D%22none%22%20stroke%3D%22%23E1BB7A%22%20stroke-width%3D%223%22%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E") left var(--story-edge) top var(--story-edge) / var(--story-corner) var(--story-corner) no-repeat,
+ url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2068%2068%22%3E%3Cg%20transform%3D%22rotate(90%2034%2034)%22%3E%3Cpath%20d%3D%22M2%2066V2h64%20M10%2048V10h38%22%20fill%3D%22none%22%20stroke%3D%22%23E1BB7A%22%20stroke-width%3D%223%22%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E") right var(--story-edge) top var(--story-edge) / var(--story-corner) var(--story-corner) no-repeat,
+ url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2068%2068%22%3E%3Cg%20transform%3D%22rotate(180%2034%2034)%22%3E%3Cpath%20d%3D%22M2%2066V2h64%20M10%2048V10h38%22%20fill%3D%22none%22%20stroke%3D%22%23E1BB7A%22%20stroke-width%3D%223%22%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E") right var(--story-edge) bottom var(--story-edge) / var(--story-corner) var(--story-corner) no-repeat,
+ url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2068%2068%22%3E%3Cg%20transform%3D%22rotate(270%2034%2034)%22%3E%3Cpath%20d%3D%22M2%2066V2h64%20M10%2048V10h38%22%20fill%3D%22none%22%20stroke%3D%22%23E1BB7A%22%20stroke-width%3D%223%22%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E") left var(--story-edge) bottom var(--story-edge) / var(--story-corner) var(--story-corner) no-repeat,
+ linear-gradient(#be975b63,#be975b63) center top 7px / calc(100% - 24px) 1px no-repeat,
+ linear-gradient(#be975b63,#be975b63) center bottom 7px / calc(100% - 24px) 1px no-repeat,
+ linear-gradient(#be975b63,#be975b63) left 7px center / 1px calc(100% - 24px) no-repeat,
+ linear-gradient(#be975b63,#be975b63) right 7px center / 1px calc(100% - 24px) no-repeat,
+ radial-gradient(ellipse at 38% 0%,#1d334c 0%,#0d1828 46%,#090f1a 100%);
+}
+
+.surface[data-kind="code"] .number-form{display:grid;grid-template-columns:minmax(0,1fr);justify-items:center;gap:6px}
+.surface[data-kind="code"] .number-form .fields{margin:0;text-align:center}
+.surface[data-kind="code"] .number-form input{width:calc(4ch + 1.75rem);justify-self:center;padding:0 6px;text-align:center;font-variant-numeric:tabular-nums}
+.surface[data-kind="code"] .number-form .keypad{margin:0 auto}
+
+.surface:is([data-kind="story"],.with-return-footer){display:grid;grid-template-rows:auto minmax(0,1fr) auto;overflow:hidden}
+.surface:is([data-kind="story"],[data-kind="quit"],.with-return-footer) .surface-head{grid-template-columns:minmax(0,1fr)}
+.surface:is([data-kind="story"],[data-kind="quit"],.with-return-footer) .surface-head h2{grid-column:1}
+.surface :is(.story-body,.surface-body){min-height:0;overflow:auto;overscroll-behavior:contain}
+.surface .story-body p:first-child{margin-top:0}
+.surface .story-footer{display:grid;grid-template-columns:112px;justify-content:center;padding-top:8px}
+.surface .story-footer button{width:112px;min-height:44px;padding:4px 12px;color:#ffe8b7;background:var(--nil-lapis) center / 100% 100% no-repeat}
+
+/* Let the story size to its text; only the reading area scrolls at the cap. */
+.surface[data-kind="story"]:not([hidden]){
+ display:flex;
+ flex-direction:column;
+ height:max-content;
+ max-height:min(74dvh,270px);
+}
+.surface[data-kind="story"] :is(.surface-head,.story-footer){flex:none}
+.surface[data-kind="story"] .story-body{flex:0 1 auto}
+.surface[data-kind="story"] .story-body p:last-child{margin-bottom:0}
+@media (orientation:landscape){
+ .surface[data-kind="story"]:not([hidden]){max-height:min(74dvh,250px)}
+}
+
+/* Keep the static artwork behind dialogs without competing animated layers. */
+body:has(.surface:not([hidden])) .effect{display:none}
+
+/* Numeric popups use a bounded, ordinary overlay, not a viewport-sized shadow
+   or a fixed element centered by intrinsic height. Keep the form mounted during rotation. */
+#number-overlay {
+ position:fixed;inset:0;z-index:3;display:grid;place-items:center;
+ padding:8px;background:#03070ebd;
+}
+#number-overlay>.surface.numeric {
+ position:relative;inset:auto;margin:0;
+ width:min(100%,276px);height:auto;max-height:100%;padding:12px;
+ display:flex;flex-direction:column;overflow:hidden;box-shadow:none;
+ --story-edge:5px;--story-corner:17px;
+}
+#number-overlay .surface-head {flex:none;margin-bottom:5px;padding-bottom:5px}
+#number-overlay .surface-head h2 {font-size:1.15rem;line-height:1.2}
+#number-overlay .surface-body {flex:0 1 auto;min-height:0;overflow:auto}
+#number-overlay .number-form {
+ display:grid;grid-template-columns:minmax(0,1fr);
+ align-items:center;justify-items:center;gap:4px;padding:2px;
+}
+#number-overlay .fields {margin:0;text-align:center;gap:6px}
+#number-overlay .fields label {gap:3px}
+#number-overlay .fields input {min-height:38px}
+#number-overlay .keypad {
+ grid-template-columns:repeat(3,minmax(0,1fr));gap:4px;width:min(100%,198px);margin:0;
+}
+#number-overlay .keypad button {min-height:44px;padding:2px;font-size:.95rem}
+#number-overlay .keypad .keypad-submit {font-size:.78rem}
+#number-overlay .surface-body>.local-status {margin:3px 4px 1px;text-align:center;line-height:1.25}
+#number-overlay .story-footer {flex:none;padding-top:5px}
+@media (orientation:landscape) {
+ #number-overlay>.surface.numeric {width:min(100%,354px)}
+ #number-overlay .number-form {grid-template-columns:minmax(0,1fr) minmax(0,155px);gap:6px}
+}
+@media (orientation:landscape) and (max-height:310px) and (min-width:500px) {
+ #number-overlay>.surface.numeric {width:min(100%,420px)}
+ #number-overlay .number-form {grid-template-columns:minmax(0,1fr) minmax(0,228px)}
+ #number-overlay .keypad {width:100%;grid-template-columns:repeat(4,minmax(0,1fr))}
+}
+
+/* Compact Options in portrait, without shrinking touch targets. */
+@media (orientation:portrait){
+ .surface[data-kind="settings"]:not([hidden]){
+  box-sizing:border-box;width:min(304px,calc(100% - 24px));padding:12px 14px;
+  --story-edge:5px;--story-corner:19px;
+ }
+ .surface[data-kind="settings"] .surface-head{padding-bottom:6px;margin-bottom:5px}
+ .surface[data-kind="settings"] .options{grid-template-columns:repeat(auto-fit,minmax(min(114px,100%),1fr));gap:6px;margin:3px 0}
+ .surface[data-kind="settings"] .options button{min-height:44px;padding:4px 8px 4px 22px}
+ .surface[data-kind="settings"] .story-footer{padding-top:5px}
+}
