@@ -1,6 +1,13 @@
 #welcome.cerberus-welcome {
-  display: grid;
-  place-content: center;
+  position: fixed;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 103;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  left: 0;
   padding: 0;
   background: #070d10;
   overflow: auto;
@@ -8,19 +15,20 @@
 #welcome.cerberus-welcome[hidden] { display: none; }
 .cerberus-welcome .welcome-layout {
   position: relative;
-  width: min(100vw, 56.2799dvh);
-  aspect-ratio: 941 / 1672;
+  width: 100%;
+  max-width: 56.2799vh;
+  flex: 0 0 auto;
 }
-.welcome-scene, .welcome-console { position: absolute; inset: 0; }
-.welcome-scene { overflow: hidden; }
+.welcome-console { position: absolute; top: 0; right: 0; bottom: 0; left: 0; }
+.welcome-scene { position: relative; overflow: hidden; }
 .welcome-scene img, .welcome-scene canvas {
-  position: absolute;
-  inset: 0;
   width: 100%;
   height: auto;
   display: block;
 }
-.welcome-scene canvas { pointer-events: none; }
+.welcome-scene canvas { position: absolute; top: 0; left: 0; pointer-events: none; }
+.welcome-scene .welcome-landscape-art,
+.welcome-scene .welcome-landscape-effects { display: none; }
 #welcome .welcome-hotspot {
   position: absolute;
   width: calc(var(--w) * 1%);
@@ -40,44 +48,91 @@
 #welcome .welcome-hotspot:active { background: #b7ffe740; box-shadow: inset 0 0 15px #8affca99; }
 #welcome .welcome-hotspot:focus-visible { outline: 3px solid #e0fff7; outline-offset: -3px; }
 #welcome .welcome-hotspot:disabled { background: #07151465; cursor: default; }
-#welcome:not([hidden]) ~ #enigm-return { display: none; }
-#welcome-settings {
-  color: #e2fff4;
-  background: #101c20;
-  border: 1px solid #70bdb5;
-  border-radius: 8px;
-  max-width: min(92vw, 420px);
-  max-height: 90dvh;
-  overflow: auto;
+
+
+@media (orientation: portrait) {
+  /* Join the artwork above and below the former 94 px button row. */
+  .cerberus-welcome .welcome-layout { max-width: 67.6006vh; }
+  .welcome-scene::before {
+    content: '';
+    display: block;
+    padding-top: 147.9277%;
+  }
+  .welcome-scene img { position: absolute; top: 0; left: 0; }
+  .welcome-scene::after {
+    content: '';
+    position: absolute;
+    inset: 72.4138% 0 0;
+    background: url('accueil-v221.png') center 85.5590% / 100% auto no-repeat;
+  }
+  .welcome-scene canvas { z-index: 1; }
+  .welcome-console { z-index: 2; }
+  #welcome.cerberus-welcome #resumeMission {
+    background: transparent;
+    box-shadow: none;
+  }
+  #welcome.cerberus-welcome #resumeMission:disabled {
+    opacity: 1;
+    background: transparent;
+  }
+  #welcome.cerberus-welcome #resumeMission:disabled::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    left: 0;
+    pointer-events: none;
+    background: url('accueil-v221.png') 51.5712% 69.3075% / 235.25% 2423.19% no-repeat;
+    clip-path: polygon(5% 0, 94% 0, 99% 22%, 100% 78%, 95% 100%, 4% 100%, 0 80%, 0 25%);
+    filter: grayscale(.85) brightness(.82);
+  }
+  #welcome .welcome-hotspot span { display: none; }
 }
-#welcome-settings::backdrop { background: #030708c9; }
-#welcome-settings button { display: block; width: 100%; margin-top: 8px; }
+
 @media (orientation: landscape) {
+  #welcome.cerberus-welcome {
+    overflow: hidden;
+    background: #070d10 url('accueil-paysage.webp') center / cover no-repeat;
+  }
   .cerberus-welcome .welcome-layout {
-    display: grid;
-    grid-template-columns: 941fr 570fr;
-    align-items: center;
-    width: min(100vw, 230dvh);
-    aspect-ratio: auto;
+    width: 100%;
+    min-width: 177.683vh;
+    max-width: 210vh;
   }
-  .welcome-scene { position: relative; aspect-ratio: 941 / 805; }
-  .welcome-console {
-    position: relative;
-    aspect-ratio: 570 / 627;
-    background: url('accueil-v221.png') 48.52% 76.56% / 165.088% 266.667% no-repeat;
+  .welcome-scene > img:not(.welcome-landscape-art),
+  .welcome-scene > canvas:not(.welcome-landscape-effects),
+  #welcome .welcome-hotspot span { display: none; }
+  .welcome-scene .welcome-landscape-art,
+  .welcome-scene .welcome-landscape-effects { display: block; }
+  #welcome .welcome-play { left: 37.2%; top: 52.3%; width: 23.8%; height: 10%; }
+  #welcome #resumeMission { left: 38%; top: 63.6%; width: 22.4%; height: 6.4%; }
+  #welcome #welcome-open-settings { left: 37.4%; top: 70.7%; width: 23.8%; height: 6.8%; }
+  #welcome .welcome-return { left: 37%; top: 78%; width: 25.1%; height: 7.7%; }
+  #welcome.cerberus-welcome #resumeMission:disabled {
+    opacity: 1;
+    background: #0c171338;
+    box-shadow: none;
   }
-  #welcome .welcome-hotspot {
-    left: calc(var(--lx) * 1%);
-    top: calc(var(--ly) * 1%);
-    width: calc(var(--lw) * 1%);
-    height: calc(var(--lh) * 1%);
+  #welcome.cerberus-welcome #resumeMission:not(:disabled) {
+    background: transparent;
+    box-shadow: none;
   }
-}
-
-
-#welcome.cerberus-welcome #resumeMission { background: transparent; box-shadow: none; }
-#welcome.cerberus-welcome #resumeMission:disabled { background: #07151465; }
-#welcome.cerberus-welcome #resumeMission:active:not(:disabled) {
-  background: #b7ffe740;
-  box-shadow: inset 0 0 15px #8affca99;
+  #welcome.cerberus-welcome #resumeMission:not(:disabled)::before {
+    /* Relight the original pixels across the button face, including its lettering. */
+    content: '';
+    position: absolute;
+    inset: 0;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    pointer-events: none;
+    background: url('accueil-paysage.webp') 48.9691% 67.9487% / 446.4286% 1562.5% no-repeat;
+    clip-path: polygon(5% 10%, 95% 10%, 98% 26%, 99% 72%, 95% 88%, 5% 88%, 1% 72%, 2% 26%);
+    filter: brightness(1.65) saturate(1.08);
+  }
+  #welcome.cerberus-welcome #resumeMission:not(:disabled):active::before {
+    filter: brightness(1.85) saturate(1.08);
+  }
 }
